@@ -3616,6 +3616,17 @@
     sp500: '5,920'
   };
 
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str).replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;'
+    }[tag] || tag));
+  }
+
   function appendAiMessage(role, text, chips = []) {
     const container = document.getElementById('ai-copilot-messages');
     if (!container) return;
