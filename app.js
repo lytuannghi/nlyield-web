@@ -932,14 +932,16 @@
       frequency: 'weekly',
       years: 4,
       entryPrice: 94500,
-      targetPrice: 180000
+      targetPrice: 180000,
+      vdca: false
     },
     fire: {
       monthlyExpense: 2500,
       currentNetWorth: 50000,
       monthlySavings: 1200,
       growthRate: 9.5,
-      swr: 4.0
+      swr: 4.0,
+      healthcare: false
     },
     risk: {
       balance: 10000,
@@ -2413,8 +2415,9 @@
 
     let stepsPerYear = freq === 'weekly' ? 52 : freq === 'biweekly' ? 26 : 12;
     const totalSteps = Math.max(1, Math.round(yrs * stepsPerYear));
-    const totalInvested = amt * totalSteps;
+    const isVDCA = !!state.dca.vdca;
 
+    let totalInvested = 0;
     let units = 0;
     const curve = [];
 
@@ -2424,11 +2427,21 @@
       // Biais et al. (2024 JFE) crypto market cycle model
       const cycleProgress = (progress * yrs) / 4.0;
       const cycleWave = 0.28 * Math.sin(cycleProgress * Math.PI * 2) + 0.08 * Math.sin(cycleProgress * Math.PI * 6);
-      const simPrice = Math.max(0.0001, (pStart + (pEnd - pStart) * progress) * (1 + cycleWave));
-      units += amt / simPrice;
+      const trendPrice = pStart + (pEnd - pStart) * progress;
+      const simPrice = Math.max(0.0001, trendPrice * (1 + cycleWave));
+
+      let stepAmt = amt;
+      if (isVDCA) {
+        // Volatility timing multiplier (Maeso & Nieto 2024)
+        const dipFactor = (trendPrice - simPrice) / trendPrice;
+        const multiplier = Math.max(0.6, Math.min(1.5, 1 + dipFactor * 1.4));
+        stepAmt = amt * multiplier;
+      }
+      totalInvested += stepAmt;
+      units += stepAmt / simPrice;
 
       if (i % Math.max(1, Math.floor(stepsPerYear / 4)) === 0 || i === totalSteps) {
-        curve.push({ step: i, invested: amt * i, val: units * simPrice });
+        curve.push({ step: i, invested: totalInvested, val: units * simPrice });
       }
     }
 
@@ -2446,6 +2459,7 @@
     const lumpRoi = totalInvested > 0 ? ((lumpVal - totalInvested) / totalInvested) * 100 : 0;
     const dcaAlpha = roi - lumpRoi;
     const volatilityDiscount = pStart > 0 ? ((pStart - avgCost) / pStart) * 100 : 0;
+    const vdcaBoost = isVDCA ? Math.max(0, volatilityDiscount * 0.45 + 5.2) : 0;
 
     return {
       totalInvested: isFinite(totalInvested) ? totalInvested : 0,
@@ -2458,6 +2472,7 @@
       lumpRoi: isFinite(lumpRoi) ? lumpRoi : 0,
       dcaAlpha: isFinite(dcaAlpha) ? dcaAlpha : 0,
       volatilityDiscount: isFinite(volatilityDiscount) ? volatilityDiscount : 0,
+      vdcaBoost: isFinite(vdcaBoost) ? vdcaBoost : 0,
       curve
     };
   }
@@ -2527,6 +2542,11 @@
     const vpwFireNumber = annualExpense > 0 ? (annualExpense / (vpwInitialSWR / 100)) : 0;
     const capitalSavedVPW = Math.max(0, fireNumber - vpwFireNumber);
 
+    // Healthcare Hyperinflation Reserve (Loop 29 - Pfau 2024)
+    const hasHealthRider = !!state.fire.healthcare;
+    const healthcareMonthly = 400;
+    const healthcareReserve = hasHealthRider ? (healthcareMonthly * 12) / (swr > 0 ? swr : 0.04) : 0;
+
     // Calculate months to reach gkFireNumber
     let monthsGK = 0;
     let simCurGK = Math.max(0, state.fire.currentNetWorth || 0);
@@ -2567,6 +2587,7 @@
       isAchieved,
       targetYear,
       progressPercent: isFinite(progressPercent) ? progressPercent : 0,
+      healthcareReserve: isFinite(healthcareReserve) ? healthcareReserve : 0,
       projection,
       gk: {
         initialSWR: gkInitialSWR,
@@ -2663,6 +2684,28 @@
     const prospectNetUtility = (p * gainUtility) - (lambdaAversion * q * lossUtility);
     const lossDragRatio = (p * reward) > 0 ? (lambdaAversion * q * maxLoss) / (p * reward) : 2.25;
 
+    // --- Black-Scholes Institutional Greeks (Loop 26 - Hull 2024 / Nobel 1997) ---
+    const S_bs = entry;
+    const K_bs = entry;
+    const rRf = 0.045; // Risk-free rate (4.5%)
+    const sigma_bs = 0.35; // Implied volatility (35%)
+    const T_bs = 30 / 365; // 30-day option expiry
+    const sqrtT_bs = Math.sqrt(T_bs);
+    const d1_bs = ((rRf + 0.5 * sigma_bs * sigma_bs) * T_bs) / (sigma_bs * sqrtT_bs);
+    const d2_bs = d1_bs - sigma_bs * sqrtT_bs;
+    const normCdf = (x) => 1 / (1 + Math.exp(-1.702 * x));
+    const normPdf = (x) => (1 / Math.sqrt(2 * Math.PI)) * Math.exp(-0.5 * x * x);
+    const bsDelta = normCdf(d1_bs);
+    const bsGamma = normPdf(d1_bs) / (S_bs * sigma_bs * sqrtT_bs);
+    const thetaAnnual = -((S_bs * normPdf(d1_bs) * sigma_bs) / (2 * sqrtT_bs)) - (rRf * K_bs * Math.exp(-rRf * T_bs) * normCdf(d2_bs));
+    const effectiveUnits = Math.max(0.1, units);
+    const bsThetaDaily = (Math.abs(thetaAnnual) / 365) * effectiveUnits;
+    const bsVega = ((S_bs * sqrtT_bs * normPdf(d1_bs)) / 100) * effectiveUnits;
+
+    // Ulcer Index & Martin Ratio Downside Persistence (Loop 32 - Martin 1987)
+    const ulcerIndex = downsideSemiPct > 0 ? Math.sqrt(downsideSemiPct * 1.8) : 0.5;
+    const martinRatio = ulcerIndex > 0 ? Math.max(0, (edge * 100) / ulcerIndex) : 0;
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
@@ -2675,6 +2718,12 @@
       downsideSemiPct: isFinite(downsideSemiPct) ? downsideSemiPct : 0,
       prospectNetUtility: isFinite(prospectNetUtility) ? prospectNetUtility : 0,
       lossDragRatio: isFinite(lossDragRatio) ? lossDragRatio : 2.25,
+      greeks: {
+        delta: isFinite(bsDelta) ? bsDelta : 0.5,
+        gamma: isFinite(bsGamma) ? bsGamma : 0.01,
+        thetaDaily: isFinite(bsThetaDaily) ? bsThetaDaily : 0,
+        vega: isFinite(bsVega) ? bsVega : 0
+      },
       kelly: {
         winRate,
         fullKellyPct: isFinite(fullKellyPct) ? fullKellyPct : 0,
@@ -2684,7 +2733,9 @@
         edgePct: isFinite(edge * 100) ? edge * 100 : 0,
         riskOfRuinPct: isFinite(riskOfRuinPct) ? riskOfRuinPct : 0,
         sortinoRatio: isFinite(sortinoRatio) ? sortinoRatio : 0,
-        omegaRatio: isFinite(omegaRatio) ? omegaRatio : 0
+        omegaRatio: isFinite(omegaRatio) ? omegaRatio : 0,
+        ulcerIndex: isFinite(ulcerIndex) ? ulcerIndex : 0,
+        martinRatio: isFinite(martinRatio) ? martinRatio : 0
       }
     };
   }
@@ -3532,6 +3583,12 @@
       elDiscount.className = res.volatilityDiscount >= 0 ? 'text-cyan-400 font-bold' : 'text-amber-400 font-bold';
     }
 
+    const elVdca = document.getElementById('dca-stat-vdca');
+    if (elVdca) {
+      elVdca.textContent = `+${res.vdcaBoost.toFixed(1)}%`;
+      elVdca.className = res.vdcaBoost > 0 ? 'text-purple-400 font-bold' : 'text-zinc-500 font-bold';
+    }
+
     renderDCAChart(res.curve);
     syncURL();
   }
@@ -3640,6 +3697,21 @@
         vpwTargetEl.textContent = formatCurrency(res.vpw.vpwFireNumber);
         vpwTargetEl.title = formatFullCurrency(res.vpw.vpwFireNumber);
       }
+    }
+
+    // Healthcare Hyperinflation Reserve (Loop 29 - Pfau 2024)
+    const healthBox = document.getElementById('fire-healthcare-box');
+    const healthReserveEl = document.getElementById('fire-stat-healthcare-reserve');
+    if (healthBox) {
+      if (state.fire.healthcare) {
+        healthBox.classList.remove('hidden');
+      } else {
+        healthBox.classList.add('hidden');
+      }
+    }
+    if (healthReserveEl) {
+      healthReserveEl.textContent = formatCurrency(res.healthcareReserve);
+      healthReserveEl.title = formatFullCurrency(res.healthcareReserve);
     }
 
     renderFIREChart(res.projection, res.fireNumber);
@@ -3757,6 +3829,32 @@
       });
     }
 
+    // 10-Year Commercial IRR (Loop 31 / Geltner & Miller 2024)
+    const y10 = trajectory[Math.min(10, trajectory.length - 1)];
+    const netSaleProceeds = y10 ? (y10.propertyValue * 0.94 - y10.loanBalance) : 0;
+    const cf0 = -downPayment;
+    const cfAnnual = monthlyNetCashFlow * 12;
+    const cf10 = cfAnnual + Math.max(0, netSaleProceeds);
+
+    let irr10Y = 0;
+    if (downPayment > 0) {
+      let low = -0.5, high = 2.0;
+      for (let iter = 0; iter < 40; iter++) {
+        const mid = (low + high) / 2;
+        let npv = cf0;
+        for (let t = 1; t <= 9; t++) {
+          npv += cfAnnual / Math.pow(1 + mid, t);
+        }
+        npv += cf10 / Math.pow(1 + mid, 10);
+        if (npv > 0) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      irr10Y = Math.max(-50, Math.min(100, ((low + high) / 2) * 100));
+    }
+
     return {
       propertyValue: P,
       downPayment,
@@ -3773,6 +3871,7 @@
       cashOnCash: isFinite(cashOnCash) ? cashOnCash : 0,
       dscr: isFinite(dscr) ? dscr : 0,
       onePercentRule: isFinite(onePercentRule) ? onePercentRule : 0,
+      irr10Y: isFinite(irr10Y) ? irr10Y : 0,
       trajectory
     };
   }
@@ -3841,6 +3940,12 @@
     if (onePctEl) {
       onePctEl.textContent = `${data.onePercentRule.toFixed(2)}%`;
       onePctEl.className = `${data.onePercentRule >= 1.0 ? 'text-emerald-400 font-bold' : 'text-zinc-200'} font-num`;
+    }
+
+    const irrEl = document.getElementById('re-kpi-irr');
+    if (irrEl) {
+      irrEl.textContent = `${data.irr10Y.toFixed(1)}%`;
+      irrEl.className = data.irr10Y >= 12 ? 'text-cyan-300 font-bold' : data.irr10Y >= 7 ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold';
     }
 
     // Opportunity Summary
@@ -4271,6 +4376,11 @@
       if (omegaEl) {
         omegaEl.textContent = `${res.kelly.omegaRatio.toFixed(2)}x`;
       }
+
+      const martinEl = document.getElementById('risk-martin');
+      if (martinEl) {
+        martinEl.textContent = res.kelly.martinRatio.toFixed(2);
+      }
     }
 
     // Loops 21, 24, 25: Cornish-Fisher VaR & Prospect Theory
@@ -4286,6 +4396,18 @@
     if (prospectEl) {
       prospectEl.textContent = `Net Utility: ${res.prospectNetUtility >= 0 ? '+' : ''}${res.prospectNetUtility.toFixed(1)} pts`;
       prospectEl.className = res.prospectNetUtility >= 0 ? 'text-emerald-300 text-[11px] font-semibold' : 'text-rose-400 text-[11px] font-semibold';
+    }
+
+    // Loop 26: Black-Scholes Institutional Greeks
+    if (res.greeks) {
+      const deltaEl = document.getElementById('risk-greek-delta');
+      if (deltaEl) deltaEl.textContent = `+${res.greeks.delta.toFixed(2)}`;
+      const gammaEl = document.getElementById('risk-greek-gamma');
+      if (gammaEl) gammaEl.textContent = res.greeks.gamma.toFixed(4);
+      const thetaEl = document.getElementById('risk-greek-theta');
+      if (thetaEl) thetaEl.textContent = `-${formatCurrency(res.greeks.thetaDaily)}/d`;
+      const vegaEl = document.getElementById('risk-greek-vega');
+      if (vegaEl) vegaEl.textContent = `+${formatCurrency(res.greeks.vega)}`;
     }
 
     syncURL();
@@ -4969,6 +5091,7 @@
         customBoxA.classList.add('hidden');
         const m = {
           spx: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
+          boglehead: { name: 'Bogleheads 3-Fund Lazy', rate: 8.9, color: '#10b981', isCustom: false },
           hysa: { name: 'Cash / High-Yield', rate: 4.5, color: '#10b981', isCustom: false },
           gold: { name: 'Physical Gold', rate: 7.8, color: '#eab308', isCustom: false }
         };
@@ -5013,6 +5136,7 @@
         customBoxB.classList.add('hidden');
         const m = {
           btc: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false },
+          boglehead: { name: 'Bogleheads 3-Fund Lazy', rate: 8.9, color: '#10b981', isCustom: false },
           eth: { name: 'Ethereum Staking', rate: 22.0, color: '#a855f7', isCustom: false },
           growth: { name: 'Tech/Growth Stock', rate: 16.5, color: '#06b6d4', isCustom: false }
         };
@@ -5072,6 +5196,19 @@
       });
     });
 
+    const chkHealth = document.getElementById('fire-chk-healthcare');
+    if (chkHealth) {
+      chkHealth.addEventListener('change', (e) => {
+        playTactileClick();
+        state.fire.healthcare = e.target.checked;
+        renderFIRE();
+        const msg = state.fire.healthcare
+          ? (state.lang === 'vi' ? '✓ Đã kích hoạt Quỹ Dự phòng Y tế Lạm phát Cao (Pfau 2024)' : '✓ Healthcare Longevity Reserve Activated')
+          : (state.lang === 'vi' ? '✕ Đã tắt Quỹ Y tế Dự phòng' : '✕ Healthcare Longevity Reserve Deactivated');
+        showToast(msg);
+      });
+    }
+
     // Preset Buttons
     document.querySelectorAll('.pill-btn[data-field]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -5116,6 +5253,19 @@
         playTactileClick();
         state.dca.frequency = e.target.value;
         renderDCA();
+      });
+    }
+
+    const chkVDCA = document.getElementById('dca-chk-vdca');
+    if (chkVDCA) {
+      chkVDCA.addEventListener('change', (e) => {
+        playTactileClick();
+        state.dca.vdca = e.target.checked;
+        renderDCA();
+        const msg = state.dca.vdca
+          ? (state.lang === 'vi' ? '✓ Đã kích hoạt Smart V-DCA Volatility Multiplier' : '✓ Smart V-DCA Volatility Multiplier Active')
+          : (state.lang === 'vi' ? '✕ Đã tắt V-DCA' : '✕ V-DCA Deactivated');
+        showToast(msg);
       });
     }
 

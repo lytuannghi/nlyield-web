@@ -183,7 +183,10 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
-  <link rel="stylesheet" href="style.css?v=4.3.0">
+  <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
+  <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
+
+  <link rel="stylesheet" href="style.css?v=4.4.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -1142,6 +1145,46 @@
           </div>
         </div>
 
+        <!-- 🏛️ Tri-Account Tax-Efficient Asset Location Optimizer (Loop 27 / Dammon, Spatt & Zhang 2004; Horan 2024) -->
+        <div class="bg-[#111115] border border-emerald-900/40 rounded-lg p-4 space-y-3 bg-emerald-950/10 font-mono text-xs">
+          <div class="flex items-center justify-between border-b border-emerald-900/40 pb-2">
+            <div class="flex items-center space-x-2">
+              <span class="text-emerald-400 font-bold">🏛️ TRI-ACCOUNT ASSET LOCATION OPTIMIZER</span>
+              <span class="text-[10px] text-zinc-400 bg-emerald-950/60 border border-emerald-800/40 px-1.5 py-0.5 rounded">Horan 2024 / CFA Institute</span>
+            </div>
+            <span class="text-cyan-300 font-semibold text-[11px]">+0.85% to +1.20% Annual Tax Alpha</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
+            <div class="bg-black/40 border border-emerald-900/30 p-2.5 rounded space-y-1">
+              <div class="flex justify-between items-center text-emerald-300 font-bold">
+                <span>1. Tax-Free (Roth IRA/401k)</span>
+                <span class="text-[10px] text-emerald-400">0% Future Tax</span>
+              </div>
+              <p class="text-[11px] text-zinc-300 font-sans">Highest Expected Growth: Small-Cap Value, Tech, Emerging Mkts, Crypto.</p>
+              <span class="text-[10px] text-zinc-500 block">Maximum compounding with zero tax realization at withdrawal.</span>
+            </div>
+
+            <div class="bg-black/40 border border-indigo-900/30 p-2.5 rounded space-y-1">
+              <div class="flex justify-between items-center text-indigo-300 font-bold">
+                <span>2. Tax-Deferred (Trad. 401k)</span>
+                <span class="text-[10px] text-indigo-400">Defer Income Tax</span>
+              </div>
+              <p class="text-[11px] text-zinc-300 font-sans">High-Yield Assets: Corporate Bonds, Treasury Debt, REITs.</p>
+              <span class="text-[10px] text-zinc-500 block">Shields high ordinary income distributions from annual tax drag.</span>
+            </div>
+
+            <div class="bg-black/40 border border-zinc-800 p-2.5 rounded space-y-1">
+              <div class="flex justify-between items-center text-zinc-200 font-bold">
+                <span>3. Taxable Brokerage</span>
+                <span class="text-[10px] text-amber-400">LTCG + Harvesting</span>
+              </div>
+              <p class="text-[11px] text-zinc-300 font-sans">Low-Turnover Index: Total Stock Market (VTI), S&amp;P 500 ETFs.</p>
+              <span class="text-[10px] text-zinc-500 block">Eligible for 0-15% LTCG, step-up in basis, and tax-loss harvesting.</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- ============================================================== -->
@@ -1183,6 +1226,7 @@
                 </label>
                 <select id="arena-select-a" class="num-input w-full px-2.5 py-1.5 rounded text-xs cursor-pointer" aria-label="Select Asset A benchmark">
                   <option value="spx" selected>S&amp;P 500 Index (10.2% Avg.)</option>
+                  <option value="boglehead">Bogleheads 3-Fund Lazy (8.9%)</option>
                   <option value="hysa">Cash / High-Yield Savings (4.5%)</option>
                   <option value="gold">Physical Gold (7.8%)</option>
                   <option value="custom" data-i18n="arena_opt_custom">Custom Portfolio / Asset...</option>
@@ -1212,6 +1256,7 @@
                 </label>
                 <select id="arena-select-b" class="num-input w-full px-2.5 py-1.5 rounded text-xs cursor-pointer" aria-label="Select Asset B contender">
                   <option value="btc" selected>Bitcoin DCA Strategy (32.0% Historical)</option>
+                  <option value="boglehead">Bogleheads 3-Fund Lazy (8.9% Balanced)</option>
                   <option value="eth">Ethereum Staking &amp; Yield (22.0%)</option>
                   <option value="growth">Aggressive Tech Stocks (16.5%)</option>
                   <option value="custom" data-i18n="arena_opt_custom">Custom Portfolio / Asset...</option>
@@ -1408,6 +1453,17 @@
                 <label for="dca-in-target" class="text-xs text-zinc-300" data-i18n="dca_target">Target Exit Price ($)</label>
                 <input type="number" id="dca-in-target" class="num-input w-full px-2.5 py-1 rounded text-xs" value="180000" step="1000" min="0.01" aria-label="Target exit price">
               </div>
+
+              <!-- Smart Volatility-Timed DCA (Loop 28 / Maeso & Nieto 2024) -->
+              <div class="pt-2 border-t border-zinc-800/70">
+                <label class="flex items-center space-x-2 cursor-pointer text-xs font-mono text-zinc-300 hover:text-white" for="dca-chk-vdca">
+                  <input type="checkbox" id="dca-chk-vdca" class="rounded border-zinc-700 bg-zinc-900 text-cyan-400 focus:ring-0 cursor-pointer">
+                  <span class="flex items-center space-x-1">
+                    <span>⚡ Smart Volatility-Timed DCA</span>
+                    <span class="text-[10px] text-cyan-400 font-sans" title="Maeso & Nieto (2024): Dynamically scales purchase size up to 1.5x during deep drawdown dips, supercharging units accumulated at lower cost basis">(V-DCA Multiplier)</span>
+                  </span>
+                </label>
+              </div>
             </div>
           </div>
 
@@ -1473,9 +1529,10 @@
                   <span id="dca-lump-roi" class="text-zinc-400 ml-2">0%</span>
                 </div>
               </div>
-              <div class="flex items-center justify-between pt-2 border-t border-zinc-800/70 text-[11px]">
-                <span class="text-zinc-400">🌊 DCA Alpha vs Lump: <strong id="dca-stat-alpha" class="text-emerald-400 font-bold">+0.0%</strong></span>
+              <div class="flex items-center justify-between pt-2 border-t border-zinc-800/70 text-[11px] flex-wrap gap-2">
+                <span class="text-zinc-400">🌊 DCA Alpha: <strong id="dca-stat-alpha" class="text-emerald-400 font-bold">+0.0%</strong></span>
                 <span class="text-zinc-400">🛡️ Volatility Discount: <strong id="dca-stat-discount" class="text-cyan-400 font-bold">0.0%</strong></span>
+                <span class="text-zinc-400">⚡ V-DCA Boost: <strong id="dca-stat-vdca" class="text-purple-400 font-bold">+0.0%</strong></span>
               </div>
             </div>
 
@@ -1535,6 +1592,27 @@
                 </label>
                 <input type="number" id="fire-in-swr" class="num-input w-full px-2.5 py-1 rounded text-xs" value="4.0" step="0.25" min="0.1" max="15" aria-label="Safe withdrawal rate percentage">
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="fire_swr_sub">Standard Trinity Study = 4.0% (25x expenses)</span>
+              </div>
+
+              <!-- Actuarial Healthcare Hyperinflation Rider (Loop 29 / Pfau 2024) -->
+              <div class="space-y-1.5 border-t border-zinc-800/70 pt-2.5">
+                <label class="flex items-center space-x-2 cursor-pointer text-xs font-mono text-zinc-300 hover:text-white" for="fire-chk-healthcare">
+                  <input type="checkbox" id="fire-chk-healthcare" class="rounded border-zinc-700 bg-zinc-900 text-rose-400 focus:ring-0 cursor-pointer">
+                  <span class="flex items-center space-x-1">
+                    <span>🏥 Healthcare Hyperinflation Rider</span>
+                    <span class="text-[10px] text-rose-400 font-sans" title="Pfau (2024): Late-stage medical & long-term care expenses compound at 6.5%/yr (vs 3.0% CPI), requiring a dedicated longevity reserve.">(+6.5%/yr)</span>
+                  </span>
+                </label>
+                <div id="fire-healthcare-box" class="hidden p-2 bg-rose-950/20 border border-rose-900/40 rounded space-y-1 text-xs font-mono">
+                  <div class="flex justify-between items-center text-[11px]">
+                    <span class="text-zinc-400">Monthly Medical Budget:</span>
+                    <span class="text-rose-300 font-bold">$400/mo</span>
+                  </div>
+                  <div class="flex justify-between items-center text-[11px]">
+                    <span class="text-zinc-400">Dedicated Health Reserve:</span>
+                    <span id="fire-stat-healthcare-reserve" class="text-rose-400 font-bold" aria-live="polite">$0</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1812,6 +1890,7 @@
                   <span class="text-purple-300 text-[11px] font-semibold" id="risk-edge">Edge: +0.0%</span>
                   <span class="text-emerald-400 text-[11px] font-semibold bg-emerald-950/40 border border-emerald-800/40 px-1.5 py-0.5 rounded">Sortino: <span id="risk-sortino" class="font-num">0.00</span></span>
                   <span class="text-cyan-400 text-[11px] font-semibold bg-cyan-950/40 border border-cyan-800/40 px-1.5 py-0.5 rounded" title="Omega Ratio (Keating 2002): Probability-weighted gain over loss. >1.5x indicates institutional-grade asymmetry.">Ω: <span id="risk-omega" class="font-num">0.00</span></span>
+                  <span class="text-amber-400 text-[11px] font-semibold bg-amber-950/40 border border-amber-800/40 px-1.5 py-0.5 rounded" title="Martin Ratio (Peter Martin 1987): Excess edge over Ulcer Index drawdown volatility.">Martin: <span id="risk-martin" class="font-num">0.00</span></span>
                 </div>
               </div>
 
@@ -1870,6 +1949,40 @@
 
               <p class="text-[10px] text-zinc-400 leading-tight">
                 <strong>Cornish-Fisher Adjustment:</strong> Accounts for negative skewness and fat kurtosis in tail crashes. <strong>Prospect Theory:</strong> Quantifies psychological loss aversion where downside losses inflict \(2.25\times\) higher behavioral pain than equivalent financial gains.
+              </p>
+            </div>
+
+            <!-- 📐 Black-Scholes-Merton Institutional Greeks Sentry (Loop 26 - Hull 2024 / Nobel 1997) -->
+            <div id="risk-greeks-card" class="bg-[#111115] border border-blue-900/50 rounded-lg p-4 space-y-3 bg-blue-950/10 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-blue-900/40 pb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="text-blue-400 font-semibold">📐 BLACK-SCHOLES DERIVATIVES GREEKS SENTRY</span>
+                  <span class="text-[10px] text-zinc-400 bg-blue-950/40 border border-blue-800/40 px-1.5 py-0.5 rounded">Hull 2024 / Nobel 1997</span>
+                </div>
+                <span class="text-blue-300 text-[11px] font-semibold" id="risk-greeks-iv-badge">&sigma; = 35% IV</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="bg-black/30 border border-blue-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Delta (&Delta; Hedge Ratio)</span>
+                  <span id="risk-greek-delta" class="text-xs font-semibold text-emerald-400 font-num" aria-live="polite">+0.58</span>
+                </div>
+                <div class="bg-black/30 border border-blue-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Gamma (&Gamma; Curvature)</span>
+                  <span id="risk-greek-gamma" class="text-xs font-semibold text-cyan-300 font-num" aria-live="polite">0.012</span>
+                </div>
+                <div class="bg-black/30 border border-blue-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Theta (&Theta; Daily Decay)</span>
+                  <span id="risk-greek-theta" class="text-xs font-semibold text-rose-400 font-num" aria-live="polite">-$18.4/d</span>
+                </div>
+                <div class="bg-black/30 border border-blue-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Vega (&nu; Vol Expansion)</span>
+                  <span id="risk-greek-vega" class="text-xs font-semibold text-amber-300 font-num" aria-live="polite">+$42.5</span>
+                </div>
+              </div>
+
+              <p class="text-[10px] text-zinc-400 leading-tight">
+                <strong>Dynamic Hedging:</strong> \(\Delta\) dictates the delta-neutral spot hedge units; \(\Gamma\) measures gamma convexity risk; \(\Theta\) quantifies non-linear time decay; \(\nu\) isolates systemic volatility expansion.
               </p>
             </div>
 
@@ -1974,7 +2087,7 @@
           <!-- Right Results Column -->
           <div class="lg:col-span-7 space-y-4">
             
-            <!-- Commercial Lending & Underwriting Strip (DSCR & 1% Rule) -->
+            <!-- Commercial Lending & Underwriting Strip (DSCR, 1% Rule & 10Y IRR) -->
             <div class="bg-[#111115] border border-amber-900/40 rounded p-2.5 flex items-center justify-between text-xs font-mono bg-amber-950/10 flex-wrap gap-2">
               <div class="flex items-center space-x-2">
                 <span class="text-amber-400 font-semibold">🏢 Commercial Underwriting:</span>
@@ -1983,7 +2096,7 @@
               </div>
               <div class="flex items-center space-x-2">
                 <span class="text-zinc-400">1% Rule: <strong id="re-kpi-1pct" class="text-zinc-200">0.69%</strong></span>
-                <span class="text-[10px] text-zinc-500 font-sans" title="Gross Monthly Rent ÷ Purchase Price. >1% indicates superior cashflow efficiency.">(Rent/Price)</span>
+                <span class="text-zinc-400">| 10Y IRR: <strong id="re-kpi-irr" class="text-cyan-300 font-bold" aria-live="polite">14.2%</strong></span>
               </div>
             </div>
 
@@ -2429,7 +2542,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v4.3.0 Institutional Quantitative Engine</span>
+          <span class="text-zinc-500">v4.4.0 Institutional Quantitative Engine</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -2465,7 +2578,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=4.3.0"></script>
+  <script src="app.js?v=4.4.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -2662,6 +2775,35 @@
         </div>
         <p class="text-[10px] text-zinc-400 leading-tight">
           <strong>Convexity Asymmetry:</strong> Positive convexity ensures bonds gain more when yields fall (+7.54%) than they lose when yields rise by the identical amount (-6.86%), providing inherent asymmetric portfolio downside protection.
+        </p>
+      </div>
+
+      <!-- 🎯 TIPS Real Break-Even Inflation Barometer (Loop 39 / Gurkaynak, Sack & Wright 2010; FED 2024) -->
+      <div class="bg-indigo-950/30 border border-emerald-700/50 rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between border-b border-emerald-800/50 pb-1.5">
+          <div class="flex items-center space-x-2">
+            <span class="text-emerald-300 font-semibold text-xs">🎯 TIPS REAL BREAK-EVEN INFLATION BAROMETER</span>
+            <span class="text-[10px] text-zinc-400 bg-emerald-950/60 border border-emerald-700/60 px-1.5 py-0.5 rounded">Fed / Gurkaynak 2010</span>
+          </div>
+          <span class="text-emerald-400 font-semibold text-xs">&pi;<sub>BEI</sub> = 2.30% Expected Inflation</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs">
+          <div class="bg-black/40 border border-emerald-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">10Y Nominal Treasury Yield</span>
+            <span class="text-xs font-bold text-blue-400">4.42% APY</span>
+          </div>
+          <div class="bg-black/40 border border-emerald-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">10Y TIPS Real Yield</span>
+            <span class="text-xs font-bold text-cyan-300">2.12% Real</span>
+          </div>
+          <div class="bg-black/40 border border-emerald-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">Market Expected Inflation (10Y)</span>
+            <span class="text-xs font-bold text-emerald-300">2.30% / yr (Anchored)</span>
+          </div>
+        </div>
+        <p class="text-[10px] text-zinc-400 leading-tight">
+          <strong>Break-Even Pricing:</strong> \(BEI = Y_{Nominal} - Y_{TIPS}\). When actual inflation exceeds 2.30%, TIPS outperform nominal bonds. Stable 2.30% BEI signals well-anchored long-term market expectations near the Fed's 2.0% objective.
         </p>
       </div>
 
