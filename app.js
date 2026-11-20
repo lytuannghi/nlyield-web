@@ -1608,6 +1608,15 @@
         }
       }
     }
+
+    // ⚡ Debt Avalanche vs Snowball Velocity Advantage (Loops 66-67)
+    const interestSaved = Math.max(0, res.interestB - res.interestA);
+    const elVelAdv = document.getElementById('debt-velocity-advantage');
+    if (elVelAdv) elVelAdv.textContent = `Avalanche Advantage: +${formatCurrency(interestSaved)} Saved`;
+    const elAvKpi = document.getElementById('debt-avalanche-kpi');
+    if (elAvKpi) elAvKpi.textContent = `Saves ${formatCurrency(interestSaved)} in total interest drag`;
+    const elSnKpi = document.getElementById('debt-snowball-kpi');
+    if (elSnKpi) elSnKpi.textContent = `Trades ${formatCurrency(interestSaved)} interest for psychological momentum`;
   }
 
   function openDebtModal() {
@@ -1935,6 +1944,18 @@
         survEl.className = 'text-[10px] text-rose-400 font-mono';
       }
     }
+
+    // 🧬 Gompertz-Makeham Actuarial Longevity & RMD Acceleration (Loops 61-62)
+    const curAgeVal = Math.max(15, Math.min(85, parseInt(state.lifestage.currentAge, 10) || 24));
+    const lnC = Math.log(1.10);
+    const H85 = 0.0007 * Math.max(0, 85 - curAgeVal) + (0.00005 / lnC) * (Math.pow(1.10, 85) - Math.pow(1.10, curAgeVal));
+    const prob85 = Math.max(1.0, Math.min(99.0, Math.exp(-H85) * 100));
+    const expectAge = Math.min(102, Math.max(curAgeVal + 5, 84.6 + (curAgeVal > 65 ? (curAgeVal - 65) * 0.35 : 0)));
+
+    const elLifeExp = document.getElementById('life-actuarial-expect');
+    if (elLifeExp) elLifeExp.textContent = `Life Expectancy: ${expectAge.toFixed(1)} Yrs`;
+    const elProb85 = document.getElementById('life-prob-85');
+    if (elProb85) elProb85.textContent = `${prob85.toFixed(1)}%`;
 
     // Populate Table
     const tbody = document.getElementById('life-table-body');
@@ -4075,6 +4096,24 @@
         verdictBadge.className = "text-[10px] px-2 py-0.5 rounded font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
       }
     }
+
+    // 🏢 Institutional Underwriting Triple-Shield (Loops 63-65 - CapEx Sinking Fund, 27.5Y MACRS, 1031 Arbitrage)
+    const P_val = Math.max(1000, state.realestate.propertyValue || 350000);
+    const capexAnnual = P_val * 0.01;
+    const capexMonthly = capexAnnual / 12;
+    const macrsDeprecAnnual = (P_val * 0.80) / 27.5;
+    const yr30Equity = y30 ? y30.equity : (P_val - data.loanPrincipal);
+    const taxDeferred1031 = yr30Equity * 0.238; // 20% LTCG + 3.8% NIIT
+    const totalAnnualShield = capexAnnual + macrsDeprecAnnual;
+
+    const elCapex = document.getElementById('re-capex-fund');
+    if (elCapex) elCapex.textContent = `${formatMoney(capexMonthly)}/mo`;
+    const elMacrs = document.getElementById('re-macrs-shield');
+    if (elMacrs) elMacrs.textContent = `${formatMoney(macrsDeprecAnnual)}/yr`;
+    const el1031 = document.getElementById('re-1031-defer');
+    if (el1031) el1031.textContent = formatMoney(taxDeferred1031);
+    const elShieldTot = document.getElementById('re-total-annual-shield');
+    if (elShieldTot) elShieldTot.textContent = `Annual Tax & Capital Shield: ${formatMoney(totalAnnualShield)}/yr`;
 
     // Render Table Body
     const tbody = document.getElementById('re-table-body');
