@@ -1591,7 +1591,7 @@
       if (res.strategyBWins) {
         bannerEl.className = "rounded-lg p-3.5 border text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-emerald-950/20 border-emerald-500/40";
         tagEl.className = "font-semibold uppercase tracking-wider text-[11px] block text-emerald-400";
-        tagEl.textContent = state.lang === 'vi' ? '🏆 LỢI THẾ TÀI SẢN VƯỢT TRỘI' : '🏆 WEALTH ADVANTAGE DETECTED';
+        tagEl.textContent = state.lang === 'vi' ? 'ƯU THẾ DÒNG TIỀN ĐẦU TƯ' : 'INVESTMENT COMPOUNDING ADVANTAGE';
         if (state.lang === 'vi') {
           textEl.innerHTML = `Chiến lược B (Đầu tư chênh lệch) tạo ra <strong class="text-emerald-300 font-semibold">+${formatCurrency(absDiff)}</strong> tài sản hơn so với Trả nợ sớm sau ${years} năm!`;
         } else {
@@ -1600,7 +1600,7 @@
       } else {
         bannerEl.className = "rounded-lg p-3.5 border text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border-amber-500/40";
         tagEl.className = "font-semibold uppercase tracking-wider text-[11px] block text-amber-400";
-        tagEl.textContent = state.lang === 'vi' ? '🛡️ ƯU TIÊN TRẢ DỨT NỢ' : '🛡️ DEBT PAYOFF ADVANTAGE';
+        tagEl.textContent = state.lang === 'vi' ? 'ƯU TIÊN THANH TOÁN DỨT NỢ' : 'DEBT REDUCTION PRIORITY';
         if (state.lang === 'vi') {
           textEl.innerHTML = `Chiến lược A (Trả dứt nợ sớm) giúp tiết kiệm lãi và vượt hơn đầu tư <strong class="text-amber-300 font-semibold">+${formatCurrency(absDiff)}</strong> tài sản ròng!`;
         } else {
