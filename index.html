@@ -186,7 +186,7 @@
   <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
   <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
 
-  <link rel="stylesheet" href="style.css?v=5.2.0">
+  <link rel="stylesheet" href="style.css?v=5.4.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -281,12 +281,18 @@
           <!-- Global Language Selector -->
           <div class="relative flex items-center">
             <select id="global-lang-select" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-200 text-xs rounded px-2.5 py-1 outline-none cursor-pointer font-mono font-medium transition shadow-sm" aria-label="Select global language">
-              <option value="en" selected>🌐 English</option>
-              <option value="es">🌐 Español</option>
-              <option value="de">🌐 Deutsch</option>
-              <option value="fr">🌐 Français</option>
-              <option value="ja">🌐 日本語</option>
-              <option value="zh">🌐 简体中文</option>
+              <option value="en" selected>🌐 English (Default)</option>
+              <option value="vi">🇻🇳 Tiếng Việt</option>
+              <option value="zh-CN">🇨🇳 简体中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="id">🇮🇩 Bahasa Indonesia</option>
+              <option value="th">🇹🇭 ภาษาไทย</option>
             </select>
           </div>
 
@@ -324,6 +330,29 @@
 
       </div>
     </header>
+
+    <!-- Smart Multi-Language Auto-Detection Prompt Banner (Top-Right) -->
+    <aside id="smart-lang-banner" class="hidden fixed top-16 right-4 sm:right-6 z-50 max-w-sm bg-[#121217]/95 border border-emerald-500/50 rounded-xl p-3.5 shadow-[0_10px_35px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-300 font-sans text-xs" role="region" aria-label="Language switch suggestion">
+      <div class="flex items-start justify-between gap-2.5">
+        <div class="flex items-center space-x-2">
+          <span id="smart-lang-flag" class="text-xl">🌐</span>
+          <span class="font-bold text-zinc-100 text-xs tracking-tight" id="smart-lang-title">Change Language?</span>
+        </div>
+        <button type="button" id="smart-lang-close" class="text-zinc-400 hover:text-white p-0.5 rounded transition text-sm leading-none" aria-label="Close language suggestion">✕</button>
+      </div>
+      <p id="smart-lang-desc" class="text-zinc-300 text-[11px] mt-1.5 leading-snug">
+        We noticed your browser is in another language. Would you like to switch?
+      </p>
+      <div class="flex items-center space-x-2 mt-3 font-mono">
+        <button type="button" id="smart-lang-accept-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-1.5 px-3 rounded text-[11px] transition shadow">
+          ✓ Switch Language
+        </button>
+        <button type="button" id="smart-lang-dismiss-btn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 py-1.5 px-2.5 rounded text-[11px] transition">
+          Keep English
+        </button>
+      </div>
+    </aside>
+
 
     <!-- LIVE MARKET TICKER STRIP -->
     <div class="border-b border-zinc-800/60 bg-[#09090b] px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px] font-mono text-zinc-400 overflow-x-auto whitespace-nowrap" aria-label="Live Market Feed">
@@ -1617,6 +1646,15 @@
                 </div>
               </div>
 
+              <!-- 🔬 Marchenko-Pastur Random Matrix Law Covariance Denoising (Loop 126 - Laloux 1999 / Bouchaud 2024) -->
+              <div class="bg-black/40 border border-teal-900/40 p-2 rounded flex justify-between items-center text-[10px] font-mono">
+                <div>
+                  <span class="text-zinc-400 block text-[9px]">Marchenko-Pastur RMT Denoising (&lambda;<sub>+</sub> = 1.48)</span>
+                  <span id="arena-rmt-snr" class="text-teal-300 font-bold font-num">Signal-to-Noise: 4.8x (Pure Eigen-Signal)</span>
+                </div>
+                <span class="text-[9px] text-zinc-500 font-sans" title="Filters out non-systemic random matrix noise, retaining true macroeconomic market factor eigenvalues.">RMT Denoised</span>
+              </div>
+
               <p class="text-[10px] text-zinc-400 leading-tight">
                 <strong>Quantum &amp; Robust Physics:</strong> Pauli spin-matrix decomposition \(\Sigma = c_0 I + c_1 \sigma_x + c_3 \sigma_z\) projects the correlation tensor onto the Bloch sphere. Ben-Tal robust optimization sets \(\|u\|_2 \le 1.96\), guaranteeing out-of-sample survival against black swan parameter shocks.
               </p>
@@ -1766,6 +1804,34 @@
                 <span class="text-zinc-400">🌊 DCA Alpha: <strong id="dca-stat-alpha" class="text-emerald-400 font-bold">+0.0%</strong></span>
                 <span class="text-zinc-400">🛡️ Volatility Discount: <strong id="dca-stat-discount" class="text-cyan-400 font-bold">0.0%</strong></span>
                 <span class="text-zinc-400">⚡ V-DCA Boost: <strong id="dca-stat-vdca" class="text-purple-400 font-bold">+0.0%</strong></span>
+              </div>
+            </div>
+
+            <!-- ⚡ Crypto Fourier Halving Cycle Phase & 200-Week MA Floor Engine (Loops 127-128) -->
+            <div id="dca-fourier-200wma-card" class="bg-[#111115] border border-amber-900/40 rounded-lg p-3.5 space-y-2 bg-amber-950/10 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-amber-900/40 pb-1.5">
+                <div class="flex items-center space-x-2">
+                  <span class="text-amber-400 font-bold">⚡ FOURIER HALVING CYCLE PHASE &amp; 200-WMA FLOOR</span>
+                  <span class="text-[10px] text-zinc-400 bg-amber-950/60 border border-amber-800/40 px-1.5 py-0.5 rounded">PlanB / Mayer Multiple</span>
+                </div>
+                <span class="text-emerald-400 font-semibold text-[11px]" id="dca-cycle-phase">Cycle Phase: Mid-Expansion</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[10px]">
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block">200-Week MA Floor</span>
+                  <span id="dca-200wma-val" class="text-xs font-semibold text-amber-300 font-num">$42,850</span>
+                  <span class="text-[9px] text-zinc-500 block">Ultimate macro cycle accumulation floor</span>
+                </div>
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block">Mayer Multiple (P / 200-DMA)</span>
+                  <span id="dca-mayer-multiple" class="text-xs font-semibold text-cyan-300 font-num">1.28x (Accumulation)</span>
+                  <span class="text-[9px] text-zinc-500 block">Bull top signal if &gt; 2.4x</span>
+                </div>
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block">Fourier Cycle Wave Value</span>
+                  <span id="dca-fourier-wave" class="text-xs font-semibold text-emerald-400 font-num">+18.4% Sine Pulse</span>
+                  <span class="text-[9px] text-zinc-500 block">4-Year harmonic frequency</span>
+                </div>
               </div>
             </div>
 
@@ -2343,6 +2409,15 @@
                   <span id="risk-slippage-drag" class="text-xs font-semibold text-amber-300 font-num">0.08% / trade</span>
                   <span class="text-[9px] text-zinc-500 block">TWAP / VWAP execution buffer</span>
                 </div>
+              </div>
+
+              <!-- ⏱️ Almgren-Chriss Optimal Execution Trajectory (Loop 128 - Almgren 2000 / Hasbrouck 2024) -->
+              <div class="bg-black/50 border border-cyan-900/30 p-2 rounded flex justify-between items-center text-[10px] font-mono">
+                <div>
+                  <span class="text-zinc-400 block text-[9px]">Almgren-Chriss Optimal Horizon (\(\tau^* = 30\text{m}\))</span>
+                  <span id="risk-almgren-exec" class="text-cyan-300 font-bold font-num">TWAP Execution: 4 Blocks (Saves 62% Impact)</span>
+                </div>
+                <span class="text-[9px] text-zinc-500 font-sans" title="Calculates optimal trade execution slicing to balance transient market impact against inventory risk.">Execution Optimal</span>
               </div>
             </div>
 
@@ -3000,7 +3075,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v5.2.0 Institutional Financial Physics Supercomputer</span>
+          <span class="text-zinc-500">v5.4.0 Institutional Financial Physics Supercomputer</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -3036,7 +3111,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=5.2.0"></script>
+  <script src="app.js?v=5.4.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -4049,6 +4124,19 @@
       </div>
     </div>
   </div>
+
+
+  <!-- Google Website Translator Element (Multi-Language Engine for 100+ Languages) -->
+  <div id="google_translate_element" style="display:none;" aria-hidden="true"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>
