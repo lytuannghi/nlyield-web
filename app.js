@@ -3659,6 +3659,15 @@
     container.scrollTop = container.scrollHeight;
   }
 
+  function switchTab(tabName) {
+    const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+    if (btn) {
+      btn.click();
+    } else if (typeof setTab === 'function') {
+      setTab(tabName);
+    }
+  }
+
   function processAiCopilotCommand(input) {
     const raw = input.trim();
     if (!raw) return;
