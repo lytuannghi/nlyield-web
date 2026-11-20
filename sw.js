@@ -1,17 +1,14 @@
-// NLYield Service Worker v6 — Complete Offline Workstation Performance
-const CACHE_NAME = 'nlyield-cache-v6';
+// NLYield Service Worker v7 — Network-First Precision Workstation
+const CACHE_NAME = 'nlyield-cache-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
   './style.css',
-  './app.js?v=3.5.3',
+  './app.js',
   './manifest.json',
-  './icon.svg',
-  'https://cdn.tailwindcss.com',
-  'https://cdn.jsdelivr.net/npm/chart.js',
-  'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
+  './icon.svg'
 ];
 
 self.addEventListener('install', (e) => {
@@ -40,6 +37,7 @@ self.addEventListener('activate', (e) => {
   self.clients.claim();
 });
 
+// Network-First with Offline Cache Fallback (Ensures users always get instant updates)
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
 
@@ -49,19 +47,21 @@ self.addEventListener('fetch', (e) => {
   }
 
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(e.request).then((networkRes) => {
+    fetch(e.request)
+      .then((networkRes) => {
         if (networkRes && networkRes.status === 200) {
           const resClone = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
         }
         return networkRes;
-      }).catch(() => {
-        if (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html')) {
-          return caches.match('./index.html');
-        }
-      });
-    })
+      })
+      .catch(() => {
+        return caches.match(e.request).then((cached) => {
+          if (cached) return cached;
+          if (e.request.headers.get('accept') && e.request.headers.get('accept').includes('text/html')) {
+            return caches.match('./index.html');
+          }
+        });
+      })
   );
 });
