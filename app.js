@@ -3693,7 +3693,7 @@
     }
 
     // 2. Check for Life Navigator parameters (Age, Savings, Retirement Target)
-    const ageMatch = lower.match(/(?:age|tuổi|yo)\s*[:=]?\s*(\d{2})/) || lower.match(/(\d{2})\s*(?:tuổi|yo|years old)/);
+    const ageMatch = lower.match(/(?:i am|am|age|tuổi|tôi|mình|yo)\s*[:=]?\s*(\d{2})/) || lower.match(/(\d{2})\s*(?:tuổi|yo|years old)/);
     const freedomMatch = lower.match(/(?:retire|nghỉ hưu|freedom|tự do|target)\s*(?:at|tuổi|năm)?\s*[:=]?\s*(\d{2})/);
 
     let detectedAge = null;
@@ -3714,19 +3714,27 @@
       switchTab('lifestage');
       actionsTaken.push('Switched to Life Navigator Tab');
 
-      const ageSlider = document.getElementById('lifestage-age-slider');
-      const freedomSlider = document.getElementById('lifestage-freedom-slider');
+      const ageSlider = document.getElementById('life-range-age');
+      const ageIn = document.getElementById('life-in-age');
+      const freedomSlider = document.getElementById('life-range-freedom');
+      const freedomIn = document.getElementById('life-in-freedom');
 
-      if (detectedAge && ageSlider) {
-        ageSlider.value = detectedAge;
-        const curAgeVal = document.getElementById('lifestage-current-age-val');
-        if (curAgeVal) curAgeVal.textContent = detectedAge;
+      if (detectedAge) {
+        if (ageSlider) {
+          ageSlider.value = detectedAge;
+          ageSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (ageIn) ageIn.value = detectedAge;
+        if (state && state.lifestage) state.lifestage.currentAge = detectedAge;
         actionsTaken.push(`Current Age set to ${detectedAge}`);
       }
-      if (detectedFreedom && freedomSlider) {
-        freedomSlider.value = detectedFreedom;
-        const freeAgeVal = document.getElementById('lifestage-freedom-age-val');
-        if (freeAgeVal) freeAgeVal.textContent = detectedFreedom;
+      if (detectedFreedom) {
+        if (freedomSlider) {
+          freedomSlider.value = detectedFreedom;
+          freedomSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (freedomIn) freedomIn.value = detectedFreedom;
+        if (state && state.lifestage) state.lifestage.freedomAge = detectedFreedom;
         actionsTaken.push(`Freedom Age Target set to ${detectedFreedom}`);
       }
 
@@ -3734,8 +3742,8 @@
         computeLifeStage();
       }
 
-      const curAge = ageSlider ? ageSlider.value : (detectedAge || 25);
-      const targetAge = freedomSlider ? freedomSlider.value : (detectedFreedom || 55);
+      const curAge = (ageSlider ? parseInt(ageSlider.value, 10) : detectedAge) || 24;
+      const targetAge = (freedomSlider ? parseInt(freedomSlider.value, 10) : detectedFreedom) || 55;
       const yearsLeft = Math.max(0, targetAge - curAge);
 
       responseText = `<strong>[Autonomous Life Navigator Strategy Activated]</strong><br>
