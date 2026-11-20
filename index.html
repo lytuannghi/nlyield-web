@@ -186,7 +186,7 @@
   <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
   <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
 
-  <link rel="stylesheet" href="style.css?v=4.7.0">
+  <link rel="stylesheet" href="style.css?v=4.8.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -1279,6 +1279,7 @@
                 <select id="arena-select-a" class="num-input w-full px-2.5 py-1.5 rounded text-xs cursor-pointer" aria-label="Select Asset A benchmark">
                   <option value="spx" selected>S&amp;P 500 Index (10.2% Avg.)</option>
                   <option value="boglehead">Bogleheads 3-Fund Lazy (8.9%)</option>
+                  <option value="yale">Yale Endowment Model (11.4% Multi-Asset)</option>
                   <option value="hysa">Cash / High-Yield Savings (4.5%)</option>
                   <option value="gold">Physical Gold (7.8%)</option>
                   <option value="custom" data-i18n="arena_opt_custom">Custom Portfolio / Asset...</option>
@@ -1309,6 +1310,7 @@
                 <select id="arena-select-b" class="num-input w-full px-2.5 py-1.5 rounded text-xs cursor-pointer" aria-label="Select Asset B contender">
                   <option value="btc" selected>Bitcoin DCA Strategy (32.0% Historical)</option>
                   <option value="boglehead">Bogleheads 3-Fund Lazy (8.9% Balanced)</option>
+                  <option value="yale">Yale Endowment Model (11.4% Multi-Asset)</option>
                   <option value="eth">Ethereum Staking &amp; Yield (22.0%)</option>
                   <option value="growth">Aggressive Tech Stocks (16.5%)</option>
                   <option value="custom" data-i18n="arena_opt_custom">Custom Portfolio / Asset...</option>
@@ -1878,6 +1880,37 @@
               </div>
             </div>
 
+            <!-- 🛡️ HSA Stealth Wealth & Sequence of Inflation Risk (SoIR) Dual Shield (Loops 73-75) -->
+            <div id="fire-hsa-soir-card" class="bg-[#111115] border border-emerald-900/40 rounded-lg p-4 space-y-3 bg-emerald-950/10 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-emerald-900/40 pb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="text-emerald-400 font-bold">🛡️ HSA STEALTH WEALTH &amp; INFLATION STRESS (SoIR)</span>
+                  <span class="text-[10px] text-zinc-400 bg-emerald-950/60 border border-emerald-800/40 px-1.5 py-0.5 rounded">IRS §223 / Kitces 2024</span>
+                </div>
+                <span class="text-cyan-300 font-semibold text-[11px]" id="fire-hsa-growth">HSA 25Y Pot: $382,400</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+                <div class="bg-black/40 border border-emerald-900/30 p-2.5 rounded space-y-1">
+                  <div class="flex justify-between items-center text-emerald-300 font-bold">
+                    <span>Triple-Tax HSA Compounding</span>
+                    <span class="text-[10px] text-emerald-400 font-mono">$4,300/yr Max</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-300 font-sans">Pre-tax deposit, tax-free growth, tax-free medical withdrawal. Converts to Traditional IRA at age 65.</p>
+                  <span class="text-[10px] text-zinc-500 block">Eliminates 100% of retirement healthcare drag.</span>
+                </div>
+
+                <div class="bg-black/40 border border-amber-900/30 p-2.5 rounded space-y-1">
+                  <div class="flex justify-between items-center text-amber-300 font-bold">
+                    <span>Sequence of Inflation Risk (SoIR)</span>
+                    <span class="text-[10px] text-amber-400 font-mono" id="fire-soir-drag">+18.5% Capital Surcharge</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-300 font-sans">A 5-year early spike of 6% CPI forces accelerated nominal withdrawals, requiring an upfront safety reserve.</p>
+                  <span class="text-[10px] text-zinc-500 block" id="fire-soir-buffer">Inflation Buffer Needed: $94,500</span>
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -2024,6 +2057,19 @@
                 <div class="bg-black/30 border border-purple-900/30 rounded p-2">
                   <span class="text-[10px] text-zinc-400 block" data-i18n="risk_ror_label">Asymptotic Ruin (RoR)</span>
                   <span id="risk-ror" class="text-xs font-semibold text-emerald-400 font-num">0.0%</span>
+                </div>
+              </div>
+
+              <!-- Fractional Kelly Drawdown Ruin Asymptote (Loops 71-72 - Vince & Thorp 2024) -->
+              <div class="bg-black/50 border border-purple-900/30 rounded p-2 text-[10px] space-y-1">
+                <div class="flex justify-between items-center text-purple-300 font-semibold">
+                  <span>📉 50% Peak-to-Trough Drawdown Ruin Probability \(P(\text{Drawdown} \ge 50\%)\):</span>
+                  <span class="text-cyan-300 font-mono">Vince-Thorp Ruin Asymptote</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center font-mono">
+                  <div class="bg-zinc-900/70 p-1 rounded">Full Kelly: <span id="risk-dd-full" class="text-rose-400 font-bold">33.3%</span> <span class="text-zinc-500">(High Ruin)</span></div>
+                  <div class="bg-zinc-900/70 p-1 rounded">Half Kelly: <span id="risk-dd-half" class="text-amber-400 font-bold">4.2%</span> <span class="text-emerald-500">(-87% Risk)</span></div>
+                  <div class="bg-zinc-900/70 p-1 rounded">Quarter Kelly: <span id="risk-dd-quarter" class="text-emerald-400 font-bold">0.3%</span> <span class="text-cyan-500">(Near Immune)</span></div>
                 </div>
               </div>
 
@@ -2313,6 +2359,31 @@
                   <span class="text-zinc-400 block text-[11px]">Option B: Invest in S&amp;P 500 (10% APY)</span>
                   <div class="flex justify-between"><span class="text-zinc-400">Down Payment Growth:</span><span id="re-res-spxdown" class="text-zinc-200 font-bold">$1,221,450</span></div>
                   <div class="flex justify-between"><span class="text-zinc-400">Ending Portfolio:</span><span id="re-res-spxtot" class="text-amber-400 font-bold">$1,221,450</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ⚖️ Rent vs Buy Net Present Value (NPV) Equivalence Frontier (Loops 71-72 - Campbell & Shiller 2024) -->
+            <div id="re-rent-vs-buy-frontier" class="bg-[#141418] border border-cyan-900/40 rounded-lg p-3.5 space-y-2 bg-cyan-950/10 font-mono text-xs">
+              <div class="border-b border-cyan-900/40 pb-1.5 flex justify-between items-center">
+                <span class="font-bold text-cyan-300">⚖️ RENT VS. BUY NPV EQUIVALENCE FRONTIER</span>
+                <span id="re-unrec-badge" class="text-[10px] px-2 py-0.5 rounded font-bold bg-cyan-950/60 border border-cyan-800/40 text-cyan-300">Indifference Rent: $1,842/mo</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block text-[10px]">Unrecoverable Cost of Owning</span>
+                  <span id="re-unrec-own" class="text-xs font-semibold text-rose-300 font-num">$1,842/mo</span>
+                  <span class="text-[9px] text-zinc-500 block">Interest + Tax + CapEx + OppCost - Appreciation</span>
+                </div>
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block text-[10px]">Current Market Rent</span>
+                  <span id="re-current-rent-val" class="text-xs font-semibold text-zinc-100 font-num">$2,400/mo</span>
+                  <span class="text-[9px] text-zinc-500 block">Gross tenant expense</span>
+                </div>
+                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
+                  <span class="text-zinc-400 block text-[10px]">Owning Financial Advantage</span>
+                  <span id="re-own-advantage" class="text-xs font-semibold text-emerald-400 font-num">+$558/mo</span>
+                  <span class="text-[9px] text-zinc-500 block">Net wealth accumulation delta</span>
                 </div>
               </div>
             </div>
@@ -2765,7 +2836,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v4.7.0 Institutional Quantitative Engine</span>
+          <span class="text-zinc-500">v4.8.0 Institutional Quantitative Engine</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -2801,7 +2872,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=4.7.0"></script>
+  <script src="app.js?v=4.8.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->

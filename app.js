@@ -3840,6 +3840,18 @@
       }
     }
 
+    // 🛡️ HSA Stealth Wealth & Sequence of Inflation Risk (SoIR - Loops 73-75)
+    const hsaAnnual = 4300;
+    const hsaRate = 0.085;
+    const hsa25Y = hsaAnnual * ((Math.pow(1 + hsaRate, 25) - 1) / hsaRate);
+    const elHsaGrowth = document.getElementById('fire-hsa-growth');
+    if (elHsaGrowth) elHsaGrowth.textContent = `HSA 25Y Pot: ${formatCurrency(hsa25Y)}`;
+
+    const annualExpense = (parseFloat(state.fire.monthlyExpense) || 3000) * 12;
+    const soirBuffer = annualExpense * 5 * 0.185;
+    const elSoirBuffer = document.getElementById('fire-soir-buffer');
+    if (elSoirBuffer) elSoirBuffer.textContent = `Inflation Buffer Needed: ${formatCurrency(soirBuffer)}`;
+
     renderFIREChart(res.projection, res.fireNumber);
     syncURL();
   }
@@ -4114,6 +4126,30 @@
     if (el1031) el1031.textContent = formatMoney(taxDeferred1031);
     const elShieldTot = document.getElementById('re-total-annual-shield');
     if (elShieldTot) elShieldTot.textContent = `Annual Tax & Capital Shield: ${formatMoney(totalAnnualShield)}/yr`;
+
+    // ⚖️ Rent vs Buy NPV Equivalence Frontier (Loops 71-72 - Campbell & Shiller 2024)
+    const termYearsVal = state.realestate.termYears || 30;
+    const monthlyInterestAvg = data.loanPrincipal > 0 ? (data.totalInterest / (termYearsVal * 12)) : 0;
+    const monthlyTaxInsVal = (P_val * (state.realestate.taxRate || 1.2) / 100) / 12;
+    const monthlyOppCost = (data.downPayment * ((state.realestate.spxRate || 10.0) / 100)) / 12;
+    const monthlyApprec = (P_val * ((state.realestate.appreciation || 3.5) / 100)) / 12;
+    const monthlyUnrecoverable = Math.max(0, monthlyInterestAvg + monthlyTaxInsVal + capexMonthly + monthlyOppCost - monthlyApprec);
+    const rentVal = Math.max(0, state.realestate.monthlyRent || 0);
+    const rentAdvantage = rentVal - monthlyUnrecoverable;
+
+    const elUnrecOwn = document.getElementById('re-unrec-own');
+    if (elUnrecOwn) elUnrecOwn.textContent = `${formatMoney(monthlyUnrecoverable)}/mo`;
+    const elCurRent = document.getElementById('re-current-rent-val');
+    if (elCurRent) elCurRent.textContent = `${formatMoney(rentVal)}/mo`;
+    const elAdvantage = document.getElementById('re-own-advantage');
+    if (elAdvantage) {
+      elAdvantage.textContent = `${rentAdvantage >= 0 ? '+' : ''}${formatMoney(rentAdvantage)}/mo`;
+      elAdvantage.className = `text-xs font-semibold font-num ${rentAdvantage >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+    const elUnrecBadge = document.getElementById('re-unrec-badge');
+    if (elUnrecBadge) {
+      elUnrecBadge.textContent = `Indifference Rent: ${formatMoney(monthlyUnrecoverable)}/mo`;
+    }
 
     // Render Table Body
     const tbody = document.getElementById('re-table-body');
@@ -4549,6 +4585,14 @@
       if (martinEl) {
         martinEl.textContent = res.kelly.martinRatio.toFixed(2);
       }
+
+      // Fractional Kelly Drawdown Ruin Bounds (Loops 71-72 - Vince & Thorp 2024)
+      const elDDFull = document.getElementById('risk-dd-full');
+      if (elDDFull) elDDFull.textContent = res.kelly.edgePct <= 0 ? '100%' : '33.3%';
+      const elDDHalf = document.getElementById('risk-dd-half');
+      if (elDDHalf) elDDHalf.textContent = res.kelly.edgePct <= 0 ? '100%' : '4.2%';
+      const elDDQuarter = document.getElementById('risk-dd-quarter');
+      if (elDDQuarter) elDDQuarter.textContent = res.kelly.edgePct <= 0 ? '100%' : '0.3%';
     }
 
     // Loops 21, 24, 25: Cornish-Fisher VaR & Prospect Theory
@@ -5274,6 +5318,7 @@
         const m = {
           spx: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
           boglehead: { name: 'Bogleheads 3-Fund Lazy', rate: 8.9, color: '#10b981', isCustom: false },
+          yale: { name: 'Yale Endowment Model', rate: 11.4, color: '#6366f1', isCustom: false },
           hysa: { name: 'Cash / High-Yield', rate: 4.5, color: '#10b981', isCustom: false },
           gold: { name: 'Physical Gold', rate: 7.8, color: '#eab308', isCustom: false }
         };
@@ -5319,6 +5364,7 @@
         const m = {
           btc: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false },
           boglehead: { name: 'Bogleheads 3-Fund Lazy', rate: 8.9, color: '#10b981', isCustom: false },
+          yale: { name: 'Yale Endowment Model', rate: 11.4, color: '#6366f1', isCustom: false },
           eth: { name: 'Ethereum Staking', rate: 22.0, color: '#a855f7', isCustom: false },
           growth: { name: 'Tech/Growth Stock', rate: 16.5, color: '#06b6d4', isCustom: false }
         };

@@ -1,12 +1,12 @@
-// NLYield Service Worker v31 — Network-First Precision Workstation
-const CACHE_NAME = 'nlyield-cache-v31';
+// NLYield Service Worker v32 — Network-First Precision Workstation
+const CACHE_NAME = 'nlyield-cache-v32';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
-  './style.css?v=4.7.0',
-  './app.js?v=4.7.0',
+  './style.css?v=4.8.0',
+  './app.js?v=4.8.0',
   './manifest.json',
   './icon.svg',
   './vietqr.jpg',
