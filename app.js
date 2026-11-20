@@ -1,0 +1,3133 @@
+/**
+ * YieldLens — Full-Suite Financial Computational Workstation
+ * Modules: Compound & Volatility Bands, Tax Drag, Rule of 72, DCA, Risk Sizing, Arena Comparison & Custom Builder, FIRE Retirement, Multi-Language, Audio Tactile & Executive PDF Print.
+ */
+
+(function () {
+  'use strict';
+
+  // --- Translation Dictionary (English & Tiếng Việt) ---
+  const I18N = {
+    en: {
+      tab_compound: "Compound",
+      tab_arena: "Asset Arena",
+      tab_dca: "Crypto DCA",
+      tab_fire: "FIRE Freedom",
+      tab_risk: "Risk Sizing",
+      btn_install: "+ Install App",
+      btn_export_png: "Export Card (PNG)",
+      btn_print_pdf: "🖨️ PDF Report",
+      btn_share: "Copy Link",
+      btn_export_csv: "CSV",
+      saved_scenarios: "Saved Planning Slots",
+      btn_save_scenario: "+ Save to Slot",
+      slot_conservative: "Conservative (6%)",
+      slot_spx: "S&P 500 Baseline",
+      slot_growth: "Aggressive (15%)",
+      milestone_badge: "Milestone Achievement",
+      toast_saved: "✓ Scenario saved to Slot",
+      toast_loaded: "✓ Scenario loaded:",
+      btn_debt_arbitrage: "Debt vs. Invest Arbitrage",
+      arbitrage_badge: "Opportunity Cost Tool →",
+      btn_export_json: "📥 JSON",
+      btn_import_json: "📤 Import",
+      debt_modal_title: "Debt Payoff vs. Investing Arbitrage",
+      debt_modal_sub: "Calculate opportunity cost: Pay loan early vs. invest extra in index funds",
+      debt_presets_label: "Presets:",
+      debt_p1: "Student Loan (6.5% vs 10%)",
+      debt_p2: "Auto Loan (7.5% vs 10%)",
+      debt_p3: "Credit Card (19.9% vs 10%)",
+      debt_p4: "Mortgage (3.8% vs 10%)",
+      debt_balance: "Current Loan Balance",
+      debt_apr: "Loan Interest Rate (APR %)",
+      debt_minpmt: "Required Min. Payment",
+      debt_budget: "Total Monthly Cashflow Budget",
+      debt_apy: "Expected Investment Return (APY %)",
+      debt_years: "Simulation Horizon (Years)",
+      debt_spread_label: "Arbitrage Spread:",
+      strat_a_title: "Strategy A: Aggressive Payoff",
+      strat_a_sub: "Debt First",
+      strat_b_title: "Strategy B: Invest Difference",
+      strat_b_sub: "Compound Growth",
+      strat_payoff_time: "Debt Paid Off In:",
+      strat_interest_paid: "Total Loan Interest:",
+      strat_invest_val: "Investments at End:",
+      strat_net_worth: "Ending Net Worth:",
+      debt_insight: "Rule of Thumb: When investment APY exceeds debt APR by > 2-3%, investing the surplus historically maximizes long-term net worth. Conversely, paying off high-interest debt (e.g. > 10% APR) provides a risk-free, guaranteed return.",
+      toast_export_json: "✓ Scenarios Backup (.json) Exported!",
+      toast_import_json: "✓ Scenarios Successfully Restored from JSON!",
+      sound_muted: "Muted",
+      sound_on: "Sound On",
+      cur_label: "CUR:",
+      live_markets: "LIVE MARKETS:",
+      auto_refresh: "Auto-refreshes every 60s",
+      compound_params: "COMPOUND PARAMETERS",
+      continuous_math: "Continuous Math",
+      initial_deposit: "Initial Deposit",
+      monthly_deposit: "Monthly Contribution",
+      annual_rate: "Annual Return (APY %)",
+      rule72_label: "Rule of 72",
+      time_horizon: "Time Horizon (Years)",
+      inflation_rate: "Annual Inflation Rate (CPI %)",
+      tax_drag_label: "Capital Gains Tax Drag",
+      stat_deposits: "Deposits",
+      stat_principal_sub: "Principal invested",
+      stat_nominal: "Nominal Value",
+      stat_aftertax: "After-Tax Net",
+      stat_real: "Real Value",
+      stat_real_sub: "Today's power",
+      stat_cpi_lost: "CPI Erosion",
+      stat_cpi_lost_sub: "Eroded by CPI",
+      cpi_reality_title: "Purchasing Power Reality (CPI Decay)",
+      cpi_retained_label: "Purchasing power retained:",
+      chart_title: "Portfolio Trajectory",
+      vol_bands_toggle: "± Volatility Bands",
+      vol_scenario_range: "Market Scenario Range:",
+      vol_expected: "Expected: ",
+      vol_range: "Range: ",
+      legend_nominal: "Nominal",
+      legend_bull: "Bull (+20%)",
+      legend_bear: "Bear (-20%)",
+      legend_aftertax: "After-Tax",
+      legend_real: "Real (CPI)",
+      legend_deposits: "Deposits",
+      table_title: "ANNUAL BREAKDOWN & TAX DRAG SCHEDULE",
+      table_sub: "Compounded Monthly (n=12)",
+      compounding_frequency: "Compounding Frequency",
+      tip_frequency: "How frequently investment gains compound. Daily compounding yields the highest mathematical APY; monthly is the traditional institutional standard.",
+      view_line: "Line View",
+      view_donut: "Allocation Donut",
+      donut_principal: "Principal Deposits",
+      donut_compound: "Compound Growth",
+      donut_inflation: "Inflation Erosion",
+      donut_tax: "Tax Drag",
+      nominal_pool: "Gross Pool",
+      th_period: "Period",
+      th_deposits: "Total Deposits",
+      th_nominal: "Nominal Value",
+      th_aftertax: "After-Tax Net",
+      th_real: "Real Value (CPI)",
+      th_gain: "Capital Gain",
+      th_taxdrag: "Tax Drag",
+      th_inflost: "Inflation Lost",
+      arena_params: "HEAD-TO-HEAD PARAMETERS",
+      arena_monthly: "Monthly Investment Amount",
+      arena_years: "Investment Horizon (Years)",
+      arena_asset_a: "Asset A (Baseline Benchmark)",
+      arena_asset_b: "Asset B (Contender Strategy)",
+      arena_opt_custom: "Custom Portfolio / Asset...",
+      custom_name: "Asset Name:",
+      custom_rate: "Expected APY (%):",
+      arena_invested: "Capital Contributed",
+      arena_invested_sub: "Equal capital base",
+      arena_a_val: "Asset A Final Value",
+      arena_b_val: "Asset B Final Value",
+      arena_outcome: "Head-to-Head Outcome:",
+      arena_comp_sub: "Compounded Monthly",
+      arena_chart_title: "Comparative Wealth Acceleration Curve",
+      dca_title: "DCA ACCUMULATION",
+      dca_wave_sub: "Wave Simulation",
+      dca_load_live: "Load Live Asset Price:",
+      dca_amount: "Periodic Allocation ($)",
+      dca_freq: "Purchase Frequency",
+      dca_years: "Accumulation Duration (Years)",
+      dca_start: "Starting Asset Price ($)",
+      dca_target: "Target Exit Price ($)",
+      dca_spent: "Total Spent",
+      dca_spent_sub: "Deposited",
+      dca_units: "Units Owned",
+      dca_units_sub: "Accumulated",
+      dca_avg_cost: "Avg. Cost Basis",
+      dca_cost_sub: "Breakeven level",
+      dca_final: "Final Value",
+      dca_lump: "Lump-Sum Alternative (Day 1 All-In)",
+      dca_lump_sub: "If 100% capital was deployed immediately:",
+      dca_chart_title: "DCA Accumulation Waveform",
+      fire_title: "FIRE RETIREMENT PARAMETERS",
+      fire_expense: "Desired Monthly Living Expenses ($)",
+      fire_expense_sub: "What you need each month to live free",
+      fire_networth: "Current Invested Net Worth ($)",
+      fire_savings: "Monthly Contribution / Savings ($)",
+      fire_growth: "Expected Portfolio Growth (APY %)",
+      fire_swr: "Safe Withdrawal Rate (SWR %)",
+      fire_swr_sub: "Standard Trinity Study = 4.0% (25x expenses)",
+      fire_target: "Your FIRE Number",
+      fire_target_sub: "Target to quit working",
+      fire_time: "Time to Freedom",
+      fire_progress: "Progress Completed",
+      fire_progress_sub: "Toward 100% freedom",
+      fire_path: "Journey to Financial Independence:",
+      fire_milestone: "Milestone Path",
+      fire_chart_title: "Net Worth Growth vs. FIRE Freedom Threshold",
+      risk_title: "RISK PARAMETERS",
+      risk_balance: "Trading Account Size ($)",
+      risk_pct: "Risk Per Trade (%)",
+      risk_entry: "Entry Price ($)",
+      risk_sl: "Stop-Loss Price ($)",
+      risk_tp: "Take-Profit Target ($)",
+      risk_max_loss: "Max Risk ($)",
+      risk_loss_sub: "Loss at stop",
+      risk_gain: "Potential Gain ($)",
+      risk_reward_sub: "Profit at target",
+      risk_rr_label: "Risk : Reward",
+      risk_rr_sub: "Ratio",
+      risk_pos_size: "Position Size (Units):",
+      risk_notional: "Total Notional Position Value:",
+      risk_be_win: "Break-Even Win Rate Required",
+      partner_label: "Partner",
+      partner_desc: "Automate recurring DCA & compound yields on Tier-1 Global Exchanges",
+      partner_link: "View Integrations →",
+      footer_sub: "NLYield © 2026 · Built by Nghi Ly (NLY) · Client-side computational finance suite.",
+      hotkeys: "Hotkeys: [1] Compound [2] Arena [3] DCA [4] FIRE [5] Risk",
+      // Tooltips
+      tip_rule72: "A simplified formula (72 ÷ APY) estimating the years required for your investment to double at a constant return without extra deposits.",
+      tip_cpi: "Consumer Price Index — the annual loss in fiat currency purchasing power, discounting future nominal dollars back to today's value.",
+      tip_tax: "Estimated tax on accumulated capital gains upon realization. Compares Tax-Exempt accounts (Roth/401k) against taxable accounts subject to Long-Term or Short-Term capital gains.",
+      tip_nominal: "Future paper dollar value before adjusting for taxes or purchasing power decline.",
+      tip_aftertax: "True take-home portfolio after paying estimated capital gains tax on accumulated profits.",
+      tip_real: "Inflation-adjusted purchasing power measured in today's constant dollars.",
+      tip_cpi_lost: "Total loss in real purchasing power caused by cumulative inflation over the horizon.",
+      tip_volatility: "Monte Carlo-inspired simulation modeling market tailwinds (+20% APY Bull) and adverse market drawdowns (-20% APY Bear).",
+      tip_arena_a: "The reference baseline asset to test your alternative strategy against.",
+      tip_arena_b: "The challenger investment strategy or asset class being compared.",
+      tip_dca_amount: "Amount invested on every automated purchase cycle regardless of asset price fluctuations.",
+      tip_avg_cost: "The volume-weighted average price paid per unit across all recurring purchase waves.",
+      tip_lumpsum: "Benchmark showing hypothetical performance if 100% of capital had been deployed on Day 1 rather than smoothed over time.",
+      tip_fire_expense: "Your target monthly spending budget in financial freedom to cover housing, healthcare, lifestyle, and taxes.",
+      tip_swr: "The annual percentage withdrawn from your nest egg. Based on Trinity Study research, 4% is historically sustainable for 30+ years (25x annual expenses).",
+      tip_fire_target: "Total invested capital required to fund 100% of your living expenses in perpetuity.",
+      tip_lean_fire: "Covers bare minimum survival expenses (~75% of baseline).",
+      tip_fat_fire: "Provides abundant, luxury spending freedom (~150% of baseline).",
+      tip_risk_entry: "Your planned buy/execution price for entering the position.",
+      tip_risk_sl: "The price at which you cut the loss to strictly enforce your maximum risk dollar cap.",
+      tip_risk_tp: "The price objective where you exit to harvest profits.",
+      tip_rr: "Asymmetry ratio comparing maximum risk to expected upside reward. A 1:2 ratio means risking $1 to make $2.",
+      tip_be_win: "The mathematical minimum percentage of trades you must win at this Risk:Reward ratio to avoid capital loss (1 ÷ (1 + R:R))."
+    },
+    vi: {
+      tab_compound: "Lãi kép",
+      tab_arena: "Đấu trường tài sản",
+      tab_dca: "Tích lũy DCA",
+      tab_fire: "Tự do FIRE",
+      tab_risk: "Quản trị rủi ro",
+      btn_install: "+ Cài đặt App",
+      btn_export_png: "Xuất ảnh (PNG)",
+      btn_print_pdf: "🖨️ Báo cáo PDF",
+      btn_share: "Sao chép link",
+      btn_export_csv: "Tải CSV",
+      saved_scenarios: "Kịch bản đã lưu",
+      btn_save_scenario: "+ Lưu vào Ô",
+      slot_conservative: "Thận trọng (6%)",
+      slot_spx: "S&P 500 Chuẩn",
+      slot_growth: "Tăng trưởng (15%)",
+      milestone_badge: "Cột mốc thành tựu",
+      toast_saved: "✓ Đã lưu kịch bản vào Ô",
+      toast_loaded: "✓ Đã tải kịch bản:",
+      btn_debt_arbitrage: "Trọng tài Trả nợ vs. Đầu tư",
+      arbitrage_badge: "Công cụ Chi phí Cơ hội →",
+      btn_export_json: "📥 JSON",
+      btn_import_json: "📤 Nhập",
+      debt_modal_title: "Trọng tài Trả nợ Sớm vs. Đầu tư",
+      debt_modal_sub: "Tính chi phí cơ hội: Trả dứt nợ sớm vs. Đầu tư khoản chênh lệch vào quỹ chỉ số",
+      debt_presets_label: "Mẫu sẵn:",
+      debt_p1: "Khoản vay sinh viên (6.5% vs 10%)",
+      debt_p2: "Vay mua ô tô (7.5% vs 10%)",
+      debt_p3: "Nợ thẻ tín dụng (19.9% vs 10%)",
+      debt_p4: "Vay mua nhà (3.8% vs 10%)",
+      debt_balance: "Số dư nợ hiện tại",
+      debt_apr: "Lãi suất vay (APR %)",
+      debt_minpmt: "Khoản trả góp tối thiểu",
+      debt_budget: "Tổng ngân sách trả nợ & đầu tư / tháng",
+      debt_apy: "Lợi nhuận đầu tư kỳ vọng (APY %)",
+      debt_years: "Kỳ hạn mô phỏng (Năm)",
+      debt_spread_label: "Chênh lệch lợi suất:",
+      strat_a_title: "Chiến lược A: Trả nợ quyết liệt",
+      strat_a_sub: "Xóa nợ trước",
+      strat_b_title: "Chiến lược B: Đầu tư chênh lệch",
+      strat_b_sub: "Lãi kép song song",
+      strat_payoff_time: "Hết nợ sau:",
+      strat_interest_paid: "Tổng lãi vay đã trả:",
+      strat_invest_val: "Tài sản đầu tư cuối kỳ:",
+      strat_net_worth: "Tài sản ròng cuối kỳ:",
+      debt_insight: "Quy tắc kinh nghiệm: Khi lợi nhuận đầu tư vượt lãi vay > 2-3%, đầu tư phần dôi dư giúp tối đa hóa tài sản dài hạn. Ngược lại, trả dứt nợ lãi cao (> 10%) mang lại lợi nhuận chắc chắn không rủi ro.",
+      toast_export_json: "✓ Đã xuất sao lưu kịch bản (.json)!",
+      toast_import_json: "✓ Đã nhập thành công kịch bản từ file JSON!",
+      sound_muted: "Tắt âm",
+      sound_on: "Bật âm",
+      cur_label: "TIỀN TỆ:",
+      live_markets: "THỊ TRƯỜNG:",
+      auto_refresh: "Tự làm mới mỗi 60s",
+      compound_params: "THÔNG SỐ LÃI KÉP",
+      continuous_math: "Toán liên tục",
+      initial_deposit: "Vốn ban đầu",
+      monthly_deposit: "Nạp thêm hàng tháng",
+      annual_rate: "Lợi nhuận kỳ vọng (APY %)",
+      rule72_label: "Quy tắc 72",
+      time_horizon: "Kỳ hạn đầu tư (Năm)",
+      inflation_rate: "Tỷ lệ lạm phát (CPI %)",
+      tax_drag_label: "Thuế lãi vốn & Hao hụt",
+      stat_deposits: "Tiền gốc",
+      stat_principal_sub: "Vốn đã đóng",
+      stat_nominal: "Giá trị danh nghĩa",
+      stat_aftertax: "Thực nhận sau thuế",
+      stat_real: "Sức mua thực tế",
+      stat_real_sub: "Quy đổi hiện tại",
+      stat_cpi_lost: "Hao mòn lạm phát",
+      stat_cpi_lost_sub: "Mất do CPI",
+      cpi_reality_title: "Thực tế sức mua (Hao mòn do CPI)",
+      cpi_retained_label: "Tỷ lệ sức mua còn lại:",
+      chart_title: "Quỹ đạo danh mục",
+      vol_bands_toggle: "± Dải biến động",
+      vol_scenario_range: "Biên độ kịch bản thị trường:",
+      vol_expected: "Kỳ vọng: ",
+      vol_range: "Biên độ: ",
+      legend_nominal: "Danh nghĩa",
+      legend_bull: "Thị trường tăng (+20%)",
+      legend_bear: "Thị trường giảm (-20%)",
+      legend_aftertax: "Sau thuế",
+      legend_real: "Thực tế (CPI)",
+      legend_deposits: "Tiền gốc",
+      table_title: "BẢNG PHÂN BỔ HÀNG NĂM & HAO HỤT THUẾ",
+      table_sub: "Tính lãi kép hàng tháng (n=12)",
+      th_period: "Kỳ",
+      th_deposits: "Tổng tiền gửi",
+      th_nominal: "Danh nghĩa",
+      th_aftertax: "Sau thuế",
+      th_real: "Sức mua (CPI)",
+      th_gain: "Lãi gộp",
+      th_taxdrag: "Thuế lãi vốn",
+      th_inflost: "Mất do CPI",
+      arena_params: "THÔNG SỐ ĐỐI ĐẦU",
+      arena_monthly: "Đầu tư hàng tháng",
+      arena_years: "Kỳ hạn đầu tư (Năm)",
+      arena_asset_a: "Tài sản A (Tiêu chuẩn gốc)",
+      arena_asset_b: "Tài sản B (Chiến lược đối thủ)",
+      arena_opt_custom: "Danh mục / Tài sản tùy chỉnh...",
+      custom_name: "Tên tài sản:",
+      custom_rate: "Lợi nhuận APY (%):",
+      arena_invested: "Tổng vốn bỏ ra",
+      arena_invested_sub: "Vốn đóng ngang nhau",
+      arena_a_val: "Giá trị cuối Tài sản A",
+      arena_b_val: "Giá trị cuối Tài sản B",
+      arena_outcome: "Kết quả đối đầu:",
+      arena_comp_sub: "Lãi kép hàng tháng",
+      arena_chart_title: "Đường cong tăng tốc tài sản so sánh",
+      dca_title: "TÍCH LŨY TRUNG BÌNH GIÁ (DCA)",
+      dca_wave_sub: "Mô phỏng chu kỳ sóng",
+      dca_load_live: "Tải giá trực tiếp:",
+      dca_amount: "Số tiền mua định kỳ ($)",
+      dca_freq: "Tần suất mua",
+      dca_years: "Thời gian tích lũy (Năm)",
+      dca_start: "Giá khởi điểm ($)",
+      dca_target: "Giá mục tiêu chốt ($)",
+      dca_spent: "Tổng chi phí",
+      dca_spent_sub: "Đã đầu tư",
+      dca_units: "Số coin sở hữu",
+      dca_units_sub: "Đã gom",
+      dca_avg_cost: "Giá vốn trung bình",
+      dca_cost_sub: "Mức hòa vốn",
+      dca_final: "Giá trị cuối",
+      dca_lump: "So sánh Tất tay Ngày 1 (Lump-Sum)",
+      dca_lump_sub: "Nếu gom 100% vốn ngay từ ngày đầu:",
+      dca_chart_title: "Sóng tích lũy tài sản DCA",
+      fire_title: "THÔNG SỐ TỰ DO TÀI CHÍNH (FIRE)",
+      fire_expense: "Chi tiêu sinh hoạt hàng tháng ($)",
+      fire_expense_sub: "Số tiền cần mỗi tháng để sống tự do",
+      fire_networth: "Tài sản đầu tư hiện có ($)",
+      fire_savings: "Tiết kiệm nạp thêm mỗi tháng ($)",
+      fire_growth: "Lợi nhuận danh mục kỳ vọng (%)",
+      fire_swr: "Tỷ lệ rút an toàn (SWR %)",
+      fire_swr_sub: "Nghiên cứu Trinity chuẩn = 4.0% (25x chi tiêu)",
+      fire_target: "Con số Tự do FIRE",
+      fire_target_sub: "Mục tiêu để ngừng làm việc",
+      fire_time: "Thời gian tới Tự do",
+      fire_progress: "Tiến độ đạt được",
+      fire_progress_sub: "Tới độc lập tài chính",
+      fire_path: "Hành trình tới Tự do Tài chính:",
+      fire_milestone: "Lộ trình cột mốc",
+      fire_chart_title: "Tăng trưởng tài sản vs Ngưỡng tự do FIRE",
+      risk_title: "THÔNG SỐ QUẢN TRỊ RỦI RO",
+      risk_balance: "Quy mô tài khoản giao dịch ($)",
+      risk_pct: "Mức chấp nhận rủi ro / lệnh (%)",
+      risk_entry: "Giá vào lệnh (Entry) ($)",
+      risk_sl: "Giá cắt lỗ (Stop-Loss) ($)",
+      risk_tp: "Giá chốt lời (Take-Profit) ($)",
+      risk_max_loss: "Rủi ro tối đa ($)",
+      risk_loss_sub: "Mất nếu chạm stop",
+      risk_gain: "Lợi nhuận tiềm năng ($)",
+      risk_reward_sub: "Lãi nếu chạm target",
+      risk_rr_label: "Tỷ lệ R:R",
+      risk_rr_sub: "Tỷ lệ Lời : Lỗ",
+      risk_pos_size: "Khối lượng vào lệnh:",
+      risk_notional: "Tổng giá trị vị thế danh nghĩa:",
+      risk_be_win: "Tỷ lệ thắng hòa vốn yêu cầu",
+      partner_label: "Đối tác",
+      partner_desc: "Tự động hóa tích lũy DCA & tối ưu lợi nhuận trên các sàn giao dịch hàng đầu",
+      partner_link: "Xem tích hợp →",
+      footer_sub: "NLYield © 2026 · Phát triển bởi Lý Tuấn Nghi (NLY) · Bộ công cụ tính toán tài chính độc lập trên trình duyệt.",
+      hotkeys: "Phím tắt: [1] Lãi kép [2] Đối đầu [3] DCA [4] FIRE [5] Rủi ro",
+      // Tooltips
+      tip_rule72: "Công thức đơn giản (72 ÷ APY) ước tính số năm cần thiết để khoản đầu tư nhân đôi mà không cần nạp thêm vốn.",
+      tip_cpi: "Chỉ số giá tiêu dùng CPI — mức độ mất giá của tiền tệ hàng năm, chiết khấu giá trị tương lai về sức mua hôm nay.",
+      tip_tax: "Thuế ước tính trên phần lãi vốn tích lũy khi chốt lời. So sánh tài khoản miễn thuế với tài khoản chịu thuế lãi vốn ngắn hoặc dài hạn.",
+      tip_nominal: "Tổng số tiền danh nghĩa trên giấy tờ trong tương lai trước khi trừ thuế và lạm phát.",
+      tip_aftertax: "Số tiền thực nhận về tay sau khi đã hoàn thành nghĩa vụ thuế trên phần lợi nhuận.",
+      tip_real: "Sức mua thực tế của tài sản sau khi đã trừ đi tác động làm xói mòn giá trị của lạm phát.",
+      tip_cpi_lost: "Tổng số tiền bị hao mòn sức mua do lạm phát tích lũy qua các năm.",
+      tip_volatility: "Mô phỏng Monte Carlo theo 2 kịch bản: Thị trường thuận lợi (Bull +20% APY) và Thị trường bất lợi (Bear -20% APY).",
+      tip_arena_a: "Tài sản chuẩn dùng làm thước đo đối chiếu (ví dụ: S&P 500, Tiền gửi, Vàng).",
+      tip_arena_b: "Chiến lược hoặc tài sản đối thủ muốn kiểm tra hiệu suất vượt trội.",
+      tip_dca_amount: "Khoản tiền đầu tư cố định đều đặn theo từng chu kỳ bất kể giá tài sản lên hay xuống.",
+      tip_avg_cost: "Mức giá mua trung bình theo khối lượng sau nhiều đợt gom hàng liên tục.",
+      tip_lumpsum: "Thước đo so sánh nếu gom toàn bộ 100% tiền vốn mua một lần ngay ngày đầu tiên thay vì mua rải rác.",
+      tip_fire_expense: "Chi tiêu sinh hoạt hàng tháng bạn cần khi nghỉ hưu để trang trải mọi chi phí cuộc sống.",
+      tip_swr: "Tỷ lệ phần trăm rút ra hàng năm từ khối tài sản mà không lo cạn vốn trong hơn 30 năm (chuẩn Trinity là 4%).",
+      tip_fire_target: "Tổng tài sản đầu tư cần có để chi trả 100% sinh hoạt phí trọn đời mà không cần đi làm.",
+      tip_lean_fire: "Mức tự do tối thiểu chỉ vừa đủ trang trải các nhu cầu sinh tồn cơ bản (~75% mức chuẩn).",
+      tip_fat_fire: "Mức tự do dư dả cho phép chi tiêu thoải mái và hưởng thụ cuộc sống phong phú (~150% mức chuẩn).",
+      tip_risk_entry: "Mức giá dự kiến bạn sẽ khớp lệnh mở vị thế giao dịch.",
+      tip_risk_sl: "Mức giá bắt buộc phải cắt lỗ để khống chế tối đa số tiền mất không vượt quá mức định sẵn.",
+      tip_risk_tp: "Mức giá mục tiêu bạn sẽ đóng lệnh để hiện thực hóa lợi nhuận.",
+      tip_rr: "Tỷ lệ so sánh giữa khoản tiền sẵn sàng mất (rủi ro) với khoản tiền kỳ vọng kiếm được (lợi nhuận).",
+      tip_be_win: "Tỷ lệ lệnh thắng tối thiểu cần đạt với mức R:R này để tài khoản không bị lỗ vốn về dài hạn.",
+      compounding_frequency: "Tần suất ghép lãi",
+      tip_frequency: "Tần suất tính lãi kép và cộng dồn vào vốn gốc. Tính lãi hàng ngày đem lại APY cao nhất; hàng tháng là chuẩn tài chính phổ thông.",
+      view_line: "Đường tăng trưởng",
+      view_donut: "Biểu đồ Donut",
+      donut_principal: "Vốn gốc nạp",
+      donut_compound: "Lãi kép sinh ra",
+      donut_inflation: "Mất giá do lạm phát",
+      donut_tax: "Hao hụt thuế",
+      nominal_pool: "Tổng quy mô"
+    },
+    es: {
+      tab_compound: "Interés Compuesto",
+      tab_arena: "Comparador de Activos",
+      tab_dca: "Crypto DCA",
+      tab_fire: "Libertad FIRE",
+      tab_risk: "Gestión de Riesgo",
+      btn_install: "+ Instalar App",
+      btn_export_png: "Exportar Tarjeta (PNG)",
+      btn_print_pdf: "🖨️ Informe PDF",
+      btn_share: "Copiar Enlace",
+      btn_export_csv: "CSV",
+      saved_scenarios: "Escenarios Guardados",
+      btn_save_scenario: "+ Guardar Escenario",
+      slot_conservative: "Conservador (6%)",
+      slot_spx: "S&P 500 Base",
+      slot_growth: "Agresivo (15%)",
+      milestone_badge: "Hito Financiero",
+      toast_saved: "✓ Escenario guardado",
+      toast_loaded: "✓ Escenario cargado:",
+      btn_debt_arbitrage: "Arbitraje Deuda vs Inversión",
+      arbitrage_badge: "Coste de Oportunidad →",
+      cur_label: "MONEDA:",
+      compound_params: "PARÁMETROS DE COMPUESTO",
+      initial_deposit: "Depósito Inicial",
+      monthly_deposit: "Aportación Mensual",
+      annual_rate: "Rendimiento Anual (APY %)",
+      rule72_label: "Regla del 72",
+      time_horizon: "Horizonte Temporal (Años)",
+      inflation_rate: "Tasa de Inflación (IPC %)",
+      tax_drag_label: "Arrastre Fiscal Ganancias",
+      stat_deposits: "Depósitos",
+      stat_principal_sub: "Capital invertido",
+      stat_nominal: "Valor Nominal",
+      stat_aftertax: "Neto Tras Impuestos",
+      stat_real: "Valor Real (IPC)",
+      stat_real_sub: "Poder adquisitivo actual",
+      stat_cpi_lost: "Erosión IPC",
+      stat_cpi_lost_sub: "Erosionado por inflación",
+      chart_title: "Trayectoria del Portafolio",
+      vol_bands_toggle: "± Bandas de Volatilidad",
+      legend_nominal: "Nominal",
+      legend_bull: "Alcista (+20%)",
+      legend_bear: "Bajista (-20%)",
+      legend_aftertax: "Tras Impuestos",
+      legend_real: "Real (IPC)",
+      legend_deposits: "Depósitos",
+      table_title: "DESGLOSE ANUAL Y AMORTIZACIÓN FISCAL",
+      table_sub: "Compuesto Mensual (n=12)",
+      th_period: "Periodo",
+      th_deposits: "Depósitos Totales",
+      th_nominal: "Valor Nominal",
+      th_aftertax: "Neto Tras Impuestos",
+      th_real: "Valor Real (IPC)",
+      compounding_frequency: "Frecuencia de Capitalización",
+      tip_frequency: "Frecuencia con la que los intereses se calculan y se abonan al capital. La capitalización diaria genera el mayor rendimiento anual efectivo (APY).",
+      view_line: "Vista Línea",
+      view_donut: "Donut de Asignación",
+      donut_principal: "Depósitos Principales",
+      donut_compound: "Crecimiento Compuesto",
+      donut_inflation: "Erosión Inflacionaria",
+      donut_tax: "Arrastre Fiscal",
+      nominal_pool: "Fondo Bruto"
+    },
+    de: {
+      tab_compound: "Zinseszins",
+      tab_arena: "Asset-Vergleich",
+      tab_dca: "Krypto-DCA",
+      tab_fire: "FIRE-Freiheit",
+      tab_risk: "Risikomanagement",
+      btn_install: "+ App Installieren",
+      btn_export_png: "Karte Exportieren (PNG)",
+      btn_print_pdf: "🖨️ PDF-Bericht",
+      btn_share: "Link Kopieren",
+      btn_export_csv: "CSV",
+      saved_scenarios: "Gespeicherte Szenarien",
+      btn_save_scenario: "+ In Slot Speichern",
+      slot_conservative: "Konservativ (6%)",
+      slot_spx: "S&P 500 Basis",
+      slot_growth: "Wachstum (15%)",
+      milestone_badge: "Meilenstein Erreicht",
+      toast_saved: "✓ Szenario gespeichert",
+      toast_loaded: "✓ Szenario geladen:",
+      btn_debt_arbitrage: "Schulden vs. Investition",
+      arbitrage_badge: "Opportunitätskosten →",
+      cur_label: "WÄHRUNG:",
+      compound_params: "ZINSESZINS-PARAMETER",
+      initial_deposit: "Anfangseinlage",
+      monthly_deposit: "Monatlicher Sparbeitrag",
+      annual_rate: "Jahresrendite (APY %)",
+      rule72_label: "72er-Regel",
+      time_horizon: "Zeithorizont (Jahre)",
+      inflation_rate: "Inflationsrate (VPI %)",
+      tax_drag_label: "Steuerabzug auf Kapitalerträge",
+      stat_deposits: "Einzahlungen",
+      stat_principal_sub: "Investiertes Kapital",
+      stat_nominal: "Nominalwert",
+      stat_aftertax: "Nach Steuern Netto",
+      stat_real: "Realer Wert (VPI)",
+      stat_real_sub: "Heutige Kaufkraft",
+      stat_cpi_lost: "VPI-Verlust",
+      stat_cpi_lost_sub: "Durch Inflation verloren",
+      chart_title: "Portfolio-Entwicklung",
+      vol_bands_toggle: "± Volatilitätsbänder",
+      legend_nominal: "Nominal",
+      legend_bull: "Bull (+20%)",
+      legend_bear: "Bear (-20%)",
+      legend_aftertax: "Nach Steuern",
+      legend_real: "Real (VPI)",
+      legend_deposits: "Einzahlungen",
+      table_title: "JÄHRLICHE AUFSCHLÜSSELUNG & STEUERBELASTUNG",
+      table_sub: "Monatlich verzinst (n=12)",
+      th_period: "Periode",
+      th_deposits: "Gesamteinlagen",
+      th_nominal: "Nominalwert",
+      th_aftertax: "Nach Steuern Netto",
+      th_real: "Realer Wert (VPI)",
+      compounding_frequency: "Zinseszins-Frequenz",
+      tip_frequency: "Häufigkeit, mit der Zinsen berechnet und dem Kapital gutgeschrieben werden. Tägliche Verzinsung maximiert den effektiven Jahreszins (APY).",
+      view_line: "Linienansicht",
+      view_donut: "Allokations-Donut",
+      donut_principal: "Haupteinlagen",
+      donut_compound: "Zinseszinseffekt",
+      donut_inflation: "Inflationsverlust",
+      donut_tax: "Steuerabzug",
+      nominal_pool: "Bruttopool"
+    },
+    fr: {
+      tab_compound: "Intérêts Composés",
+      tab_arena: "Comparateur d'Actifs",
+      tab_dca: "Crypto DCA",
+      tab_fire: "Liberté FIRE",
+      tab_risk: "Gestion du Risque",
+      btn_install: "+ Installer l'App",
+      btn_export_png: "Exporter la Carte (PNG)",
+      btn_print_pdf: "🖨️ Rapport PDF",
+      btn_share: "Copier le Lien",
+      btn_export_csv: "CSV",
+      saved_scenarios: "Scénarios Enregistrés",
+      btn_save_scenario: "+ Enregistrer",
+      slot_conservative: "Conservateur (6%)",
+      slot_spx: "S&P 500 Référence",
+      slot_growth: "Agressif (15%)",
+      milestone_badge: "Étape Franchise",
+      toast_saved: "✓ Scénario enregistré",
+      toast_loaded: "✓ Scénario chargé :",
+      btn_debt_arbitrage: "Arbitrage Dette vs Investissement",
+      arbitrage_badge: "Coût d'Opportunité →",
+      cur_label: "DEVISE:",
+      compound_params: "PARAMÈTRES D'INTÉRÊTS COMPOSÉS",
+      initial_deposit: "Dépôt Initial",
+      monthly_deposit: "Versement Mensuel",
+      annual_rate: "Rendement Annuel (APY %)",
+      rule72_label: "Règle de 72",
+      time_horizon: "Horizon Temporel (Années)",
+      inflation_rate: "Taux d'Inflation (IPC %)",
+      tax_drag_label: "Frottement Fiscal (Plus-values)",
+      stat_deposits: "Dépôts",
+      stat_principal_sub: "Capital investi",
+      stat_nominal: "Valeur Nominale",
+      stat_aftertax: "Net Après Impôts",
+      stat_real: "Valeur Réelle (IPC)",
+      stat_real_sub: "Pouvoir d'achat actuel",
+      stat_cpi_lost: "Érosion IPC",
+      stat_cpi_lost_sub: "Érodé par l'inflation",
+      chart_title: "Trajectoire du Portefeuille",
+      vol_bands_toggle: "± Bandes de Volatilité",
+      legend_nominal: "Nominal",
+      legend_bull: "Haussier (+20%)",
+      legend_bear: "Baissier (-20%)",
+      legend_aftertax: "Après Impôts",
+      legend_real: "Réel (IPC)",
+      legend_deposits: "Dépôts",
+      table_title: "VENTILATION ANNUELLE & CALENDRIER FISCAL",
+      table_sub: "Capitalisation Mensuelle (n=12)",
+      th_period: "Période",
+      th_deposits: "Dépôts Totaux",
+      th_nominal: "Valeur Nominale",
+      th_aftertax: "Net Après Impôts",
+      th_real: "Valeur Réelle (IPC)",
+      compounding_frequency: "Fréquence de Capitalisation",
+      tip_frequency: "Fréquence à laquelle les intérêts sont calculés et ajoutés au capital. La capitalisation quotidienne offre le rendement annuel effectif (APY) le plus élevé.",
+      view_line: "Vue Courbe",
+      view_donut: "Donut d'Allocation",
+      donut_principal: "Dépôts Principaux",
+      donut_compound: "Croissance Composée",
+      donut_inflation: "Érosion de l'Inflation",
+      donut_tax: "Frottement Fiscal",
+      nominal_pool: "Masse Brute"
+    },
+    ja: {
+      tab_compound: "複利シミュレーター",
+      tab_arena: "資産比較アリーナ",
+      tab_dca: "暗号資産DCA",
+      tab_fire: "FIRE早期リタイア",
+      tab_risk: "リスク管理",
+      btn_install: "+ アプリをインストール",
+      btn_export_png: "カード画像出力 (PNG)",
+      btn_print_pdf: "🖨️ PDFレポート",
+      btn_share: "リンクをコピー",
+      btn_export_csv: "CSV",
+      saved_scenarios: "保存済みシナリオ",
+      btn_save_scenario: "+ スロットに保存",
+      slot_conservative: "堅実運用 (6%)",
+      slot_spx: "S&P 500基準",
+      slot_growth: "積極運用 (15%)",
+      milestone_badge: "マイルストーン達成",
+      toast_saved: "✓ シナリオを保存しました",
+      toast_loaded: "✓ シナリオを読み込みました:",
+      btn_debt_arbitrage: "繰上返済 vs 投資裁定",
+      arbitrage_badge: "機会費用ツール →",
+      cur_label: "通貨:",
+      compound_params: "複利計算パラメーター",
+      initial_deposit: "初期投資額",
+      monthly_deposit: "毎月の積立額",
+      annual_rate: "想定利回り (APY %)",
+      rule72_label: "72の法則",
+      time_horizon: "運用期間 (年)",
+      inflation_rate: "年間インフレ率 (CPI %)",
+      tax_drag_label: "譲渡益課税コスト",
+      stat_deposits: "元本積立総額",
+      stat_principal_sub: "投資元本",
+      stat_nominal: "名目資産額",
+      stat_aftertax: "税引後手取額",
+      stat_real: "実質購買力価値",
+      stat_real_sub: "現在価値基準",
+      stat_cpi_lost: "インフレ目減り",
+      stat_cpi_lost_sub: "物価上昇による損失",
+      chart_title: "ポートフォリオ推移曲線",
+      vol_bands_toggle: "± ボラティリティ帯",
+      legend_nominal: "名目額",
+      legend_bull: "強気 (+20%)",
+      legend_bear: "弱気 (-20%)",
+      legend_aftertax: "税引後",
+      legend_real: "実質 (CPI調整後)",
+      legend_deposits: "元本",
+      table_title: "年次内訳 & 税務影響スケジュール",
+      table_sub: "毎月複利計算 (n=12)",
+      th_period: "年数",
+      th_deposits: "積立元本累計",
+      th_nominal: "名目資産評価額",
+      th_aftertax: "税引後手取額",
+      th_real: "実質購買力価値",
+      compounding_frequency: "複利計算頻度",
+      tip_frequency: "利息が計算され元本に組み入れられる頻度。日次複利計算が最も高い実効年間利回り（APY）を生み出します。",
+      view_line: "ライン曲線",
+      view_donut: "配分ドーナツ",
+      donut_principal: "投入元本",
+      donut_compound: "複利成長益",
+      donut_inflation: "インフレ目減り",
+      donut_tax: "税負担コスト",
+      nominal_pool: "総資産プール"
+    },
+    zh: {
+      tab_compound: "复利计算",
+      tab_arena: "资产对决",
+      tab_dca: "加密定投",
+      tab_fire: "FIRE自由",
+      tab_risk: "仓位风控",
+      btn_install: "+ 安装应用",
+      btn_export_png: "导出卡片 (PNG)",
+      btn_print_pdf: "🖨️ 打印PDF报告",
+      btn_share: "复制分享链接",
+      btn_export_csv: "导出CSV",
+      saved_scenarios: "预设规划方案",
+      btn_save_scenario: "+ 存入卡槽",
+      slot_conservative: "稳健配置 (6%)",
+      slot_spx: "标普500基准",
+      slot_growth: "进取成长 (15%)",
+      milestone_badge: "里程碑达成",
+      toast_saved: "✓ 方案已保存至卡槽",
+      toast_loaded: "✓ 已载入方案：",
+      btn_debt_arbitrage: "偿债 vs 投资套利",
+      arbitrage_badge: "机会成本工具 →",
+      cur_label: "货币:",
+      compound_params: "复利核心参数",
+      initial_deposit: "期初本金",
+      monthly_deposit: "每月定投追加",
+      annual_rate: "年化预期回报 (APY %)",
+      rule72_label: "72法则倍增估算",
+      time_horizon: "投资周期 (年)",
+      inflation_rate: "年通胀率 (CPI %)",
+      tax_drag_label: "资本利得税损耗",
+      stat_deposits: "累计本金投入",
+      stat_principal_sub: "实缴本金基数",
+      stat_nominal: "名义账面总值",
+      stat_aftertax: "税后实际净值",
+      stat_real: "真实购买力 (扣通胀)",
+      stat_real_sub: "现值购买力",
+      stat_cpi_lost: "通胀购买力侵蚀",
+      stat_cpi_lost_sub: "物价上涨损耗",
+      chart_title: "资产财富增长曲线",
+      vol_bands_toggle: "± 市场波动带",
+      legend_nominal: "名义总值",
+      legend_bull: "牛市 (+20%)",
+      legend_bear: "熊市 (-20%)",
+      legend_aftertax: "税后净值",
+      legend_real: "真实价值 (CPI)",
+      legend_deposits: "本金投入",
+      table_title: "年度明细表与税收损耗测算",
+      table_sub: "按月复利计算 (n=12)",
+      th_period: "期数",
+      th_deposits: "本金总额",
+      th_nominal: "名义账面总值",
+      th_aftertax: "税后净值",
+      th_real: "真实购买力价值",
+      compounding_frequency: "复利计算频率",
+      tip_frequency: "利息计算并计入本金滚存的频率。每日复利可产生最高的实际有效年化收益率（APY）。",
+      view_line: "增长曲线",
+      view_donut: "资产分配甜甜圈",
+      donut_principal: "本金总投入",
+      donut_compound: "复利增长收益",
+      donut_inflation: "通胀购买力侵蚀",
+      donut_tax: "税收损耗",
+      nominal_pool: "总资产池"
+    }
+  };
+
+    // --- Saved Scenarios Defaults ---
+  const DEFAULT_SCENARIOS = {
+    1: { name: 'Conservative (6%)', initialDeposit: 10000, monthlyDeposit: 300, annualRate: 6.0, years: 15, inflationRate: 2.5, taxRate: 15 },
+    2: { name: 'S&P 500 Baseline', initialDeposit: 10000, monthlyDeposit: 500, annualRate: 10.2, years: 10, inflationRate: 3.2, taxRate: 15 },
+    3: { name: 'Aggressive (15%)', initialDeposit: 10000, monthlyDeposit: 1000, annualRate: 15.0, years: 8, inflationRate: 3.2, taxRate: 20 }
+  };
+
+  // --- Core State ---
+  const state = {
+    activeTab: 'compound',
+    currency: 'USD',
+    currencySymbol: '$',
+    currencyRate: 1,
+    lang: localStorage.getItem('yieldlens_lang') || 'en',
+    soundEnabled: localStorage.getItem('yieldlens_sound') === 'true',
+    activeSlot: 2,
+    scenarios: (function () {
+      try {
+        const saved = localStorage.getItem('yieldlens_scenarios');
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SCENARIOS));
+    })(),
+    lastMilestoneCrossed: null,
+    prices: {
+      BTC: { price: 94500, change: 2.4 },
+      ETH: { price: 3450, change: 1.8 },
+      SOL: { price: 190, change: 4.2 },
+      SPX: { price: 5920, change: 0.6 },
+      GOLD: { price: 2650, change: 0.3 }
+    },
+    compound: {
+      initialDeposit: 10000,
+      monthlyDeposit: 500,
+      annualRate: 10.2,
+      years: 10,
+      inflationRate: 3.2,
+      taxRate: 15,
+      showVolatilityBands: false,
+      frequency: 12,
+      chartView: 'line'
+    },
+    arena: {
+      monthly: 500,
+      years: 10,
+      assetA: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
+      assetB: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false }
+    },
+    dca: {
+      amount: 100,
+      frequency: 'weekly',
+      years: 4,
+      entryPrice: 94500,
+      targetPrice: 180000
+    },
+    fire: {
+      monthlyExpense: 2500,
+      currentNetWorth: 50000,
+      monthlySavings: 1200,
+      growthRate: 9.5,
+      swr: 4.0
+    },
+    risk: {
+      balance: 10000,
+      riskPercent: 1.5,
+      entry: 94500,
+      stopLoss: 91000,
+      takeProfit: 108000
+    }
+  };
+
+  const CURRENCIES = {
+    USD: { symbol: '$', rate: 1.0, name: 'US Dollar', flag: '🇺🇸' },
+    EUR: { symbol: '€', rate: 0.92, name: 'Euro', flag: '🇪🇺' },
+    GBP: { symbol: '£', rate: 0.79, name: 'British Pound', flag: '🇬🇧' },
+    JPY: { symbol: '¥', rate: 155.0, name: 'Japanese Yen', flag: '🇯🇵' },
+    CAD: { symbol: 'CA$', rate: 1.36, name: 'Canadian Dollar', flag: '🇨🇦' },
+    AUD: { symbol: 'AU$', rate: 1.52, name: 'Australian Dollar', flag: '🇦🇺' },
+    CHF: { symbol: 'CHF', rate: 0.89, name: 'Swiss Franc', flag: '🇨🇭' },
+    CNY: { symbol: '¥', rate: 7.23, name: 'Chinese Yuan', flag: '🇨🇳' },
+    INR: { symbol: '₹', rate: 83.5, name: 'Indian Rupee', flag: '🇮🇳' },
+    BRL: { symbol: 'R$', rate: 5.25, name: 'Brazilian Real', flag: '🇧🇷' },
+    SGD: { symbol: 'S$', rate: 1.35, name: 'Singapore Dollar', flag: '🇸🇬' },
+    HKD: { symbol: 'HK$', rate: 7.82, name: 'Hong Kong Dollar', flag: '🇭🇰' },
+    KRW: { symbol: '₩', rate: 1370.0, name: 'South Korean Won', flag: '🇰🇷' },
+    MXN: { symbol: 'Mex$', rate: 17.1, name: 'Mexican Peso', flag: '🇲🇽' },
+    AED: { symbol: 'AED', rate: 3.67, name: 'UAE Dirham', flag: '🇦🇪' },
+    SAR: { symbol: 'SAR', rate: 3.75, name: 'Saudi Riyal', flag: '🇸🇦' },
+    TRY: { symbol: '₺', rate: 32.5, name: 'Turkish Lira', flag: '🇹🇷' },
+    SEK: { symbol: 'kr', rate: 10.6, name: 'Swedish Krona', flag: '🇸🇪' },
+    NOK: { symbol: 'kr', rate: 10.8, name: 'Norwegian Krone', flag: '🇳🇴' },
+    NZD: { symbol: 'NZ$', rate: 1.64, name: 'New Zealand Dollar', flag: '🇳🇿' },
+    IDR: { symbol: 'Rp', rate: 16250.0, name: 'Indonesian Rupiah', flag: '🇮🇩' },
+    THB: { symbol: '฿', rate: 36.8, name: 'Thai Baht', flag: '🇹🇭' },
+    ZAR: { symbol: 'R', rate: 18.5, name: 'South African Rand', flag: '🇿🇦' },
+    VND: { symbol: '₫', rate: 25400.0, name: 'Vietnamese Dong', flag: '🇻🇳' }
+  };
+
+  // Chart instances & Audio
+  let compoundChart = null;
+  let compoundDonutChart = null;
+  let arenaChart = null;
+  let dcaChart = null;
+  let fireChart = null;
+  let deferredInstallPrompt = null;
+  let audioCtx = null;
+  let lastSliderTick = 0;
+
+  // --- Web Audio Tactile Mechanical Click ---
+  function playTactileClick() {
+    if (!state.soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(850, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.012);
+
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.013);
+    } catch (e) {}
+  }
+
+  function playSliderTick() {
+    const now = Date.now();
+    if (now - lastSliderTick > 35) {
+      lastSliderTick = now;
+      playTactileClick();
+    }
+  }
+  // --- Web Audio Milestone Harmonic Chime ---
+  function playMilestoneChime() {
+    if (!state.soundEnabled) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+
+      // Note 1: C5 (523.25 Hz)
+      const osc1 = audioCtx.createOscillator();
+      const gain1 = audioCtx.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(523.25, now);
+      gain1.gain.setValueAtTime(0.08, now);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc1.connect(gain1);
+      gain1.connect(audioCtx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.17);
+
+      // Note 2: G5 (783.99 Hz)
+      const osc2 = audioCtx.createOscillator();
+      const gain2 = audioCtx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(783.99, now + 0.12);
+      gain2.gain.setValueAtTime(0.1, now + 0.12);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+      osc2.connect(gain2);
+      gain2.connect(audioCtx.destination);
+      osc2.start(now + 0.12);
+      osc2.stop(now + 0.46);
+    } catch (e) {}
+  }
+
+
+  // --- Translation Helper ---
+  function t(key) {
+    const dict = I18N[state.lang] || I18N.en;
+    return dict[key] || I18N.en[key] || key;
+  }
+
+  function applyLanguage(lang) {
+    state.lang = lang;
+    localStorage.setItem('yieldlens_lang', lang);
+
+    // Update Global Language Selector dropdown
+    const langSelect = document.getElementById('global-lang-select');
+    if (langSelect && langSelect.value !== lang) {
+      langSelect.value = lang;
+    }
+
+    // Update Legacy Language Buttons if present
+    const enBtn = document.getElementById('btn-lang-en');
+    const viBtn = document.getElementById('btn-lang-vi');
+    if (enBtn && viBtn) {
+      enBtn.classList.toggle('text-white', lang === 'en');
+      enBtn.classList.toggle('bg-zinc-800', lang === 'en');
+      enBtn.classList.toggle('font-semibold', lang === 'en');
+      enBtn.classList.toggle('text-zinc-400', lang !== 'en');
+
+      viBtn.classList.toggle('text-white', lang === 'vi');
+      viBtn.classList.toggle('bg-zinc-800', lang === 'vi');
+      viBtn.classList.toggle('font-semibold', lang === 'vi');
+      viBtn.classList.toggle('text-zinc-400', lang !== 'vi');
+    }
+
+    // Translate all [data-i18n]
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      const translated = t(k);
+      if (translated) el.textContent = translated;
+    });
+
+    // Translate all [data-i18n-tip]
+    document.querySelectorAll('[data-i18n-tip]').forEach(el => {
+      const k = el.dataset.i18nTip;
+      const translated = t(k);
+      if (translated) el.textContent = translated;
+    });
+
+    // Re-render UI components with localized text
+    renderCompound();
+    renderArena();
+    renderDCA();
+    renderFIRE();
+    renderRisk();
+    renderDebtArbitrage();
+    updateSoundUI();
+  }
+
+  function updateSoundUI() {
+    const iconEl = document.getElementById('sound-icon');
+    const labelEl = document.getElementById('sound-label');
+    const toggleBtn = document.getElementById('btn-sound-toggle');
+    if (!toggleBtn) return;
+    if (state.soundEnabled) {
+      if (iconEl) iconEl.textContent = '🔊';
+      if (labelEl) labelEl.textContent = t('sound_on');
+      toggleBtn.classList.add('active');
+    } else {
+      if (iconEl) iconEl.textContent = '🔇';
+      if (labelEl) labelEl.textContent = t('sound_muted');
+      toggleBtn.classList.remove('active');
+    }
+  }
+
+  // --- Formatting Helpers with Extreme Number & NaN Guards ---
+  function formatCurrency(val, precision = 0) {
+    if (val === undefined || val === null || isNaN(val) || !isFinite(val)) {
+      return `${state.currencySymbol}0`;
+    }
+    const converted = val * state.currencyRate;
+    const sym = state.currencySymbol;
+    const zeroDec = ['VND', 'JPY', 'KRW', 'IDR'];
+    if (zeroDec.includes(state.currency)) {
+      return `${sym}${Math.round(converted).toLocaleString()}`;
+    }
+    return `${sym}${converted.toLocaleString(undefined, {
+      minimumFractionDigits: precision,
+      maximumFractionDigits: precision
+    })}`;
+  }
+
+  function formatShort(val) {
+    if (val === undefined || val === null || isNaN(val) || !isFinite(val)) {
+      return `${state.currencySymbol}0`;
+    }
+    const converted = val * state.currencyRate;
+    const sym = state.currencySymbol;
+    const abs = Math.abs(converted);
+    if (abs >= 1_000_000_000_000) return `${sym}${(converted / 1_000_000_000_000).toFixed(1)}T`;
+    if (abs >= 1_000_000_000) return `${sym}${(converted / 1_000_000_000).toFixed(1)}B`;
+    if (abs >= 1_000_000) return `${sym}${(converted / 1_000_000).toFixed(1)}M`;
+    if (abs >= 1_000) return `${sym}${(converted / 1_000).toFixed(0)}k`;
+    return `${sym}${Math.round(converted)}`;
+  }
+
+  function formatUnits(units) {
+    if (units === undefined || units === null || isNaN(units) || !isFinite(units)) return '0 Units';
+    if (units >= 1_000_000) return `${(units / 1_000_000).toFixed(2)}M Units`;
+    if (units >= 10_000) return `${(units / 1_000).toFixed(1)}k Units`;
+    if (units >= 1) return `${units.toFixed(2)} Units`;
+    if (units >= 0.0001) return `${units.toFixed(4)} Units`;
+    return `${units.toFixed(6)} Units`;
+  }
+
+  
+  // --- Scenario Comparison Saved Slots Helpers ---
+  function updateSlotLabels() {
+    for (let i = 1; i <= 3; i++) {
+      const nameEl = document.getElementById(`slot-name-${i}`);
+      if (nameEl && state.scenarios[i]) {
+        nameEl.textContent = state.scenarios[i].name;
+      }
+    }
+  }
+
+  function loadScenario(slotNum) {
+    playTactileClick();
+    const sc = state.scenarios[slotNum];
+    if (!sc) return;
+    state.activeSlot = slotNum;
+    state.compound.initialDeposit = sc.initialDeposit;
+    state.compound.monthlyDeposit = sc.monthlyDeposit;
+    state.compound.annualRate = sc.annualRate;
+    state.compound.years = sc.years;
+    state.compound.inflationRate = sc.inflationRate;
+    state.compound.taxRate = sc.taxRate;
+
+    // Sync input elements & range sliders
+    const pairs = [
+      ['in-principal', 'rng-principal', sc.initialDeposit],
+      ['in-monthly', 'rng-monthly', sc.monthlyDeposit],
+      ['in-rate', 'rng-rate', sc.annualRate],
+      ['in-years', 'rng-years', sc.years],
+      ['in-inf', 'rng-inf', sc.inflationRate],
+      ['in-tax', 'rng-tax', sc.taxRate]
+    ];
+    pairs.forEach(([inpId, rngId, val]) => {
+      const inp = document.getElementById(inpId);
+      const rng = document.getElementById(rngId);
+      if (inp) inp.value = val;
+      if (rng) {
+        rng.value = val;
+        rng.setAttribute('aria-valuenow', val);
+      }
+    });
+
+    // Update tax pill active state
+    document.querySelectorAll('.tax-pill').forEach(btn => {
+      btn.classList.toggle('active', parseFloat(btn.dataset.tax) === sc.taxRate);
+    });
+
+    // Update slot active buttons
+    for (let i = 1; i <= 3; i++) {
+      const btn = document.getElementById(`slot-btn-${i}`);
+      if (btn) btn.classList.toggle('active', i === slotNum);
+    }
+
+    renderCompound();
+    showToast(`${t('toast_loaded')} ${sc.name}`);
+  }
+
+  function saveCurrentScenario() {
+    playTactileClick();
+    const slotPrompt = state.lang === 'vi'
+      ? 'Lưu kịch bản vào Ô số mấy? (Nhập 1, 2, hoặc 3):'
+      : 'Save current scenario to which Slot? (Enter 1, 2, or 3):';
+    const slotInput = prompt(slotPrompt, state.activeSlot ? state.activeSlot.toString() : '1');
+    if (!slotInput) return;
+    const slotNum = parseInt(slotInput, 10);
+    if (![1, 2, 3].includes(slotNum)) {
+      alert(state.lang === 'vi' ? 'Vui lòng chọn ô 1, 2, hoặc 3.' : 'Invalid slot. Please choose 1, 2, or 3.');
+      return;
+    }
+
+    const defaultName = state.scenarios[slotNum] ? state.scenarios[slotNum].name : `Scenario ${slotNum}`;
+    const namePrompt = state.lang === 'vi' ? 'Đặt tên cho kịch bản:' : 'Enter scenario name:';
+    const newName = prompt(namePrompt, defaultName);
+    if (!newName || !newName.trim()) return;
+
+    state.scenarios[slotNum] = {
+      name: newName.trim(),
+      initialDeposit: state.compound.initialDeposit,
+      monthlyDeposit: state.compound.monthlyDeposit,
+      annualRate: state.compound.annualRate,
+      years: state.compound.years,
+      inflationRate: state.compound.inflationRate,
+      taxRate: state.compound.taxRate
+    };
+
+    try {
+      localStorage.setItem('yieldlens_scenarios', JSON.stringify(state.scenarios));
+    } catch (e) {}
+
+    state.activeSlot = slotNum;
+    updateSlotLabels();
+
+    for (let i = 1; i <= 3; i++) {
+      const btn = document.getElementById(`slot-btn-${i}`);
+      if (btn) btn.classList.toggle('active', i === slotNum);
+    }
+
+    showToast(`${t('toast_saved')} ${slotNum}: "${newName.trim()}"`);
+  }
+
+  
+  // --- JSON Backup & Restore for Saved Scenarios ---
+  function exportScenariosJSON() {
+    playTactileClick();
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.scenarios, null, 2));
+    const link = document.createElement('a');
+    link.setAttribute('href', dataStr);
+    link.setAttribute('download', 'NLYield_Scenarios_Backup.json');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast(t('toast_export_json'));
+  }
+
+  function importScenariosJSON(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (typeof parsed !== 'object' || parsed === null) throw new Error('Invalid format');
+        let validSlots = 0;
+        for (let i = 1; i <= 3; i++) {
+          if (parsed[i] && typeof parsed[i] === 'object' && parsed[i].name) {
+            state.scenarios[i] = {
+              name: String(parsed[i].name).slice(0, 40),
+              initialDeposit: Math.max(0, parseFloat(parsed[i].initialDeposit) || 0),
+              monthlyDeposit: Math.max(0, parseFloat(parsed[i].monthlyDeposit) || 0),
+              annualRate: Math.max(0, parseFloat(parsed[i].annualRate) || 0),
+              years: Math.max(1, Math.min(100, Math.round(parseFloat(parsed[i].years) || 10))),
+              inflationRate: Math.max(-50, Math.min(100, parseFloat(parsed[i].inflationRate) || 0)),
+              taxRate: Math.max(0, Math.min(100, parseFloat(parsed[i].taxRate) || 0))
+            };
+            validSlots++;
+          }
+        }
+        if (validSlots === 0) throw new Error('No valid slots found');
+
+        localStorage.setItem('yieldlens_scenarios', JSON.stringify(state.scenarios));
+        updateSlotLabels();
+        loadScenario(state.activeSlot || 1);
+        showToast(t('toast_import_json'));
+      } catch (err) {
+        alert(state.lang === 'vi' ? 'File JSON không đúng định dạng sao lưu YieldLens.' : 'Invalid YieldLens Scenarios JSON file format.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // --- Debt Payoff vs. Investing Arbitrage Engine ---
+  function computeDebtArbitrage(balance, apr, minPmt, budget, apy, years) {
+    const bal = Math.max(0, parseFloat(balance) || 0);
+    const debtApr = Math.max(0, parseFloat(apr) || 0);
+    const rd = (debtApr / 100) / 12;
+    const ri = (Math.max(0, parseFloat(apy) || 0) / 100) / 12;
+    const minP = Math.max(1, parseFloat(minPmt) || 1);
+    const bgt = Math.max(minP, parseFloat(budget) || minP);
+    const totalMonths = Math.max(1, Math.min(50, Math.round(parseFloat(years) || 1))) * 12;
+
+    // Strategy A: Aggressive Payoff (Pay full budget toward debt until 0, then invest all)
+    let DA = bal;
+    let VA = 0.0;
+    let IA = 0.0;
+    let monthsToPayA = null;
+
+    for (let m = 1; m <= totalMonths; m++) {
+      VA = VA * (1 + ri);
+      if (DA > 0) {
+        const interest = DA * rd;
+        IA += interest;
+        const due = DA + interest;
+        const pmt = Math.min(bgt, due);
+        DA = due - pmt;
+        const surplus = bgt - pmt;
+        VA += surplus;
+        if (DA <= 0.001 && monthsToPayA === null) {
+          DA = 0;
+          monthsToPayA = m;
+        }
+      } else {
+        VA += bgt;
+      }
+    }
+    if (monthsToPayA === null) monthsToPayA = totalMonths;
+    const netWorthA = VA - DA;
+
+    // Strategy B: Minimum Payment + Invest Difference
+    let DB = bal;
+    let VB = 0.0;
+    let IB = 0.0;
+    const extraInvest = Math.max(0, bgt - minP);
+    let monthsToPayB = null;
+
+    for (let m = 1; m <= totalMonths; m++) {
+      VB = VB * (1 + ri);
+      if (DB > 0) {
+        const interest = DB * rd;
+        IB += interest;
+        const due = DB + interest;
+        const pmt = Math.min(minP, due);
+        DB = due - pmt;
+        const surplus = minP - pmt;
+        VB += extraInvest + surplus;
+        if (DB <= 0.001 && monthsToPayB === null) {
+          DB = 0;
+          monthsToPayB = m;
+        }
+      } else {
+        VB += bgt;
+      }
+    }
+    if (monthsToPayB === null) monthsToPayB = totalMonths;
+    const netWorthB = VB - DB;
+
+    const diff = netWorthB - netWorthA;
+    const spread = (parseFloat(apy) || 0) - debtApr;
+
+    return {
+      timeA: (monthsToPayA / 12),
+      isDebtFreeA: DA <= 0.01,
+      interestA: IA,
+      investA: VA,
+      netWorthA,
+      timeB: (monthsToPayB / 12),
+      isDebtFreeB: DB <= 0.01,
+      interestB: IB,
+      investB: VB,
+      netWorthB,
+      diff,
+      spread,
+      strategyBWins: diff >= 0
+    };
+  }
+
+  function renderDebtArbitrage() {
+    const bal = document.getElementById('debt-in-balance')?.value;
+    const apr = document.getElementById('debt-in-apr')?.value;
+    const minPmt = document.getElementById('debt-in-minpmt')?.value;
+    const budget = document.getElementById('debt-in-budget')?.value;
+    const apy = document.getElementById('debt-in-apy')?.value;
+    const years = document.getElementById('debt-in-years')?.value;
+
+    if (!bal || !apr || !budget) return;
+
+    const res = computeDebtArbitrage(bal, apr, minPmt, budget, apy, years);
+    const yrsLabel = state.lang === 'vi' ? 'Năm' : 'Years';
+
+    // Strategy A UI
+    const timeAEl = document.getElementById('strat-a-time');
+    const intAEl = document.getElementById('strat-a-interest');
+    const invAEl = document.getElementById('strat-a-invest');
+    const nwAEl = document.getElementById('strat-a-networth');
+    if (timeAEl) timeAEl.textContent = res.isDebtFreeA ? `${res.timeA.toFixed(1)} ${yrsLabel}` : `>${years} ${yrsLabel}`;
+    if (intAEl) intAEl.textContent = formatCurrency(res.interestA);
+    if (invAEl) invAEl.textContent = formatCurrency(res.investA);
+    if (nwAEl) nwAEl.textContent = formatCurrency(res.netWorthA);
+
+    // Strategy B UI
+    const timeBEl = document.getElementById('strat-b-time');
+    const intBEl = document.getElementById('strat-b-interest');
+    const invBEl = document.getElementById('strat-b-invest');
+    const nwBEl = document.getElementById('strat-b-networth');
+    if (timeBEl) timeBEl.textContent = res.isDebtFreeB ? `${res.timeB.toFixed(1)} ${yrsLabel}` : `>${years} ${yrsLabel}`;
+    if (intBEl) intBEl.textContent = formatCurrency(res.interestB);
+    if (invBEl) invBEl.textContent = formatCurrency(res.investB);
+    if (nwBEl) nwBEl.textContent = formatCurrency(res.netWorthB);
+
+    // Spread & Verdict Banner
+    const spreadEl = document.getElementById('debt-spread-val');
+    if (spreadEl) {
+      spreadEl.textContent = `${res.spread >= 0 ? '+' : ''}${res.spread.toFixed(1)}% APY`;
+      spreadEl.className = res.spread >= 0 ? 'text-sm font-semibold text-emerald-400 font-num' : 'text-sm font-semibold text-rose-400 font-num';
+    }
+
+    const bannerEl = document.getElementById('debt-verdict-banner');
+    const tagEl = document.getElementById('debt-verdict-tag');
+    const textEl = document.getElementById('debt-verdict-text');
+
+    if (bannerEl && tagEl && textEl) {
+      const absDiff = Math.abs(res.diff);
+      if (res.strategyBWins) {
+        bannerEl.className = "rounded-lg p-3.5 border text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-emerald-950/20 border-emerald-500/40";
+        tagEl.className = "font-semibold uppercase tracking-wider text-[11px] block text-emerald-400";
+        tagEl.textContent = state.lang === 'vi' ? '🏆 LỢI THẾ TÀI SẢN VƯỢT TRỘI' : '🏆 WEALTH ADVANTAGE DETECTED';
+        if (state.lang === 'vi') {
+          textEl.innerHTML = `Chiến lược B (Đầu tư chênh lệch) tạo ra <strong class="text-emerald-300 font-semibold">+${formatCurrency(absDiff)}</strong> tài sản hơn so với Trả nợ sớm sau ${years} năm!`;
+        } else {
+          textEl.innerHTML = `Strategy B (Investing Extra) beats Paying Off Early by <strong class="text-emerald-300 font-semibold">+${formatCurrency(absDiff)}</strong> over ${years} Years!`;
+        }
+      } else {
+        bannerEl.className = "rounded-lg p-3.5 border text-xs font-mono flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border-amber-500/40";
+        tagEl.className = "font-semibold uppercase tracking-wider text-[11px] block text-amber-400";
+        tagEl.textContent = state.lang === 'vi' ? '🛡️ ƯU TIÊN TRẢ DỨT NỢ' : '🛡️ DEBT PAYOFF ADVANTAGE';
+        if (state.lang === 'vi') {
+          textEl.innerHTML = `Chiến lược A (Trả dứt nợ sớm) giúp tiết kiệm lãi và vượt hơn đầu tư <strong class="text-amber-300 font-semibold">+${formatCurrency(absDiff)}</strong> tài sản ròng!`;
+        } else {
+          textEl.innerHTML = `Strategy A (Debt Payoff First) yields <strong class="text-amber-300 font-semibold">+${formatCurrency(absDiff)}</strong> more net worth than volatile investing!`;
+        }
+      }
+    }
+  }
+
+  function openDebtModal() {
+    playTactileClick();
+    const modal = document.getElementById('debt-arbitrage-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      renderDebtArbitrage();
+    }
+  }
+
+  function closeDebtModal() {
+    playTactileClick();
+    const modal = document.getElementById('debt-arbitrage-modal');
+    if (modal) {
+      modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast-notification');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'translate-y-4');
+    }, 2400);
+  }
+
+  // --- Rule of 72 Helper ---
+  function computeRuleOf72(apy) {
+    if (isNaN(apy) || !isFinite(apy) || apy <= 0) {
+      return { years: null, text: state.lang === 'vi' ? 'N/A (Lãi ≤ 0%)' : 'N/A (Growth ≤ 0%)' };
+    }
+    const yrs = 72 / apy;
+    const suffix = state.lang === 'vi' ? 'năm để nhân đôi vốn' : 'Years to double';
+    if (yrs < 0.1) {
+      return { years: yrs, text: state.lang === 'vi' ? '< 0.1 năm' : '< 0.1 yrs (Rapid)' };
+    }
+    return { years: yrs, text: `~${yrs.toFixed(1)} ${suffix}` };
+  }
+
+  // --- Live API Fetcher ---
+  async function fetchLiveMarketData() {
+    try {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+      if (!res.ok) throw new Error('API limit');
+      const data = await res.json();
+      if (data.bitcoin) {
+        state.prices.BTC = { price: data.bitcoin.usd, change: data.bitcoin.usd_24h_change || 0 };
+        state.prices.ETH = { price: data.ethereum.usd, change: data.ethereum.usd_24h_change || 0 };
+        state.prices.SOL = { price: data.solana.usd, change: data.solana.usd_24h_change || 0 };
+      }
+    } catch (e) {
+      try {
+        const bRes = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
+        const bData = await bRes.json();
+        if (bData.price) state.prices.BTC.price = parseFloat(bData.price);
+      } catch (err) {}
+    }
+    renderTickerUI();
+  }
+
+  
+  // --- Live Forex API Fetcher (open.er-api.com) with Resilient Fallback ---
+  async function fetchLiveForexRates() {
+    try {
+      const res = await fetch('https://open.er-api.com/v6/latest/USD');
+      if (!res.ok) throw new Error('Forex API response error');
+      const data = await res.json();
+      if (data && data.rates) {
+        const r = data.rates;
+        for (const [code, info] of Object.entries(CURRENCIES)) {
+          if (r[code] && isFinite(r[code]) && r[code] > 0) {
+            info.rate = r[code];
+          }
+        }
+
+        if (CURRENCIES[state.currency]) {
+          state.currencyRate = CURRENCIES[state.currency].rate;
+        }
+
+        // Update modal grid if open
+        const modal = document.getElementById('currency-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          const searchInp = document.getElementById('currency-search-input');
+          renderCurrencyGrid(searchInp ? searchInp.value : '');
+        }
+
+        if (state.activeTab === 'compound') renderCompound();
+        else if (state.activeTab === 'arena') renderArena();
+        else if (state.activeTab === 'dca') renderDCA();
+        else if (state.activeTab === 'fire') renderFIRE();
+        else if (state.activeTab === 'risk') renderRisk();
+      }
+    } catch (e) {
+      // Resilient fallback to predefined hardcoded rates
+    }
+  }
+
+  function renderTickerUI() {
+    const btcEl = document.getElementById('ticker-btc');
+    const ethEl = document.getElementById('ticker-eth');
+    const solEl = document.getElementById('ticker-sol');
+    if (btcEl) btcEl.textContent = `$${Math.round(state.prices.BTC.price).toLocaleString()} (${state.prices.BTC.change >= 0 ? '+' : ''}${state.prices.BTC.change.toFixed(1)}%)`;
+    if (ethEl) ethEl.textContent = `$${Math.round(state.prices.ETH.price).toLocaleString()}`;
+    if (solEl) solEl.textContent = `$${Math.round(state.prices.SOL.price).toLocaleString()}`;
+  }
+
+  // --- URL State Management ---
+  function syncURL() {
+    const p = new URLSearchParams();
+    p.set('tab', state.activeTab);
+    p.set('cur', state.currency);
+    p.set('lang', state.lang);
+    window.history.replaceState(null, '', '#' + p.toString());
+  }
+
+  // --- Mathematical Engines ---
+
+  // 1. Compound, Volatility Bands, Tax Drag & Inflation
+  function computeCompound() {
+    const P = Math.max(0, state.compound.initialDeposit || 0);
+    const PMT = Math.max(0, state.compound.monthlyDeposit || 0);
+    const r = (state.compound.annualRate || 0) / 100;
+    const t = Math.max(1, Math.min(100, Math.round(state.compound.years || 1)));
+    const inf = Math.max(-0.5, Math.min(1.0, (state.compound.inflationRate || 0) / 100));
+    const taxRate = Math.max(0, Math.min(1.0, (state.compound.taxRate || 0) / 100));
+    const freq = state.compound.frequency || 12;
+
+    const breakdown = [];
+    let currentNominal = P;
+    let currentBull = P;
+    let currentBear = P;
+    let totalDeposited = P;
+
+    const initialGains = Math.max(0, currentNominal - totalDeposited);
+    const initialTax = initialGains * taxRate;
+    const initialAfterTax = currentNominal - initialTax;
+
+    breakdown.push({
+      year: 0,
+      deposited: totalDeposited,
+      nominal: currentNominal,
+      bull: currentBull,
+      bear: currentBear,
+      real: currentNominal,
+      afterTax: initialAfterTax,
+      taxLost: initialTax,
+      profit: 0,
+      inflationLost: 0
+    });
+
+    for (let yr = 1; yr <= t; yr++) {
+      if (freq === 365) {
+        // Daily compounding across monthly contribution cycles
+        const dailyRate = r / 365;
+        const dailyBull = (r * 1.2) / 365;
+        const dailyBear = Math.max(0, r * 0.8) / 365;
+        const monthMultiplier = Math.pow(1 + dailyRate, 365 / 12);
+        const bullMultiplier = Math.pow(1 + dailyBull, 365 / 12);
+        const bearMultiplier = Math.pow(1 + dailyBear, 365 / 12);
+
+        for (let m = 0; m < 12; m++) {
+          currentNominal = currentNominal * monthMultiplier + PMT;
+          currentBull = currentBull * bullMultiplier + PMT;
+          currentBear = currentBear * bearMultiplier + PMT;
+          totalDeposited += PMT;
+        }
+      } else if (freq === 4) {
+        // Quarterly compounding (4 quarters/year)
+        const qRate = r / 4;
+        const qBull = (r * 1.2) / 4;
+        const qBear = Math.max(0, r * 0.8) / 4;
+        for (let q = 0; q < 4; q++) {
+          currentNominal = currentNominal * (1 + qRate) + (3 * PMT);
+          currentBull = currentBull * (1 + qBull) + (3 * PMT);
+          currentBear = currentBear * (1 + qBear) + (3 * PMT);
+          totalDeposited += 3 * PMT;
+        }
+      } else if (freq === 1) {
+        // Annual compounding (1 period/year)
+        currentNominal = currentNominal * (1 + r) + (12 * PMT);
+        currentBull = currentBull * (1 + (r * 1.2)) + (12 * PMT);
+        currentBear = currentBear * (1 + Math.max(0, r * 0.8)) + (12 * PMT);
+        totalDeposited += 12 * PMT;
+      } else {
+        // Standard Monthly compounding (n=12)
+        const monthlyRate = r / 12;
+        const monthlyRateBull = (r * 1.2) / 12;
+        const monthlyRateBear = Math.max(0, r * 0.8) / 12;
+        for (let m = 0; m < 12; m++) {
+          currentNominal = currentNominal * (1 + monthlyRate) + PMT;
+          currentBull = currentBull * (1 + monthlyRateBull) + PMT;
+          currentBear = currentBear * (1 + monthlyRateBear) + PMT;
+          totalDeposited += PMT;
+        }
+      }
+
+      if (!isFinite(currentNominal) || isNaN(currentNominal)) currentNominal = 0;
+      if (!isFinite(currentBull) || isNaN(currentBull)) currentBull = 0;
+      if (!isFinite(currentBear) || isNaN(currentBear)) currentBear = 0;
+
+      const real = inf === 0 ? currentNominal : (currentNominal / Math.pow(1 + inf, yr));
+      const profit = Math.max(0, currentNominal - totalDeposited);
+      const taxLost = profit * taxRate;
+      const afterTax = currentNominal - taxLost;
+      const inflationLost = Math.max(0, currentNominal - (isFinite(real) ? real : 0));
+
+      breakdown.push({
+        year: yr,
+        deposited: totalDeposited,
+        nominal: isFinite(currentNominal) ? currentNominal : 0,
+        bull: isFinite(currentBull) ? currentBull : 0,
+        bear: isFinite(currentBear) ? currentBear : 0,
+        real: isFinite(real) ? real : 0,
+        afterTax: isFinite(afterTax) ? afterTax : 0,
+        taxLost: isFinite(taxLost) ? taxLost : 0,
+        profit: isFinite(profit) ? profit : 0,
+        inflationLost: isFinite(inflationLost) ? inflationLost : 0
+      });
+    }
+    return breakdown;
+  }
+
+  // 2. Arena Comparison (Asset A vs Asset B)
+  function computeArena() {
+    const PMT = Math.max(0, state.arena.monthly || 0);
+    const t = Math.max(1, Math.min(100, Math.round(state.arena.years || 1)));
+    const rateA = Math.max(-90, state.arena.assetA.rate || 0);
+    const rateB = Math.max(-90, state.arena.assetB.rate || 0);
+    const rA = rateA / 100 / 12;
+    const rB = rateB / 100 / 12;
+
+    let totalInvested = 0;
+    let valA = 0;
+    let valB = 0;
+    const yearsData = [];
+
+    yearsData.push({ year: 0, invested: 0, valA: 0, valB: 0 });
+
+    for (let yr = 1; yr <= t; yr++) {
+      for (let m = 0; m < 12; m++) {
+        valA = (valA + PMT) * (1 + rA);
+        valB = (valB + PMT) * (1 + rB);
+        totalInvested += PMT;
+      }
+      yearsData.push({
+        year: yr,
+        invested: isFinite(totalInvested) ? totalInvested : 0,
+        valA: isFinite(valA) ? valA : 0,
+        valB: isFinite(valB) ? valB : 0
+      });
+    }
+
+    const diff = valB - valA;
+    let percentLead = 0;
+    if (valA > 0) {
+      percentLead = ((valB - valA) / valA) * 100;
+    } else if (valA === 0 && valB > 0) {
+      percentLead = 100;
+    } else if (valB === 0 && valA > 0) {
+      percentLead = -100;
+    }
+    if (!isFinite(percentLead) || isNaN(percentLead)) percentLead = 0;
+
+    const roiA = totalInvested > 0 ? ((valA - totalInvested) / totalInvested) * 100 : 0;
+    const roiB = totalInvested > 0 ? ((valB - totalInvested) / totalInvested) * 100 : 0;
+
+    return {
+      totalInvested: isFinite(totalInvested) ? totalInvested : 0,
+      valA: isFinite(valA) ? valA : 0,
+      valB: isFinite(valB) ? valB : 0,
+      diff: isFinite(diff) ? diff : 0,
+      percentLead,
+      roiA: isFinite(roiA) ? roiA : 0,
+      roiB: isFinite(roiB) ? roiB : 0,
+      yearsData
+    };
+  }
+
+  // 3. Crypto DCA
+  function computeDCA() {
+    const amt = Math.max(0, state.dca.amount || 0);
+    const yrs = Math.max(0.25, Math.min(50, state.dca.years || 1));
+    const pStart = Math.max(0.0001, state.dca.entryPrice || 0.0001);
+    const pEnd = Math.max(0.0001, state.dca.targetPrice || 0.0001);
+    const freq = state.dca.frequency || 'weekly';
+
+    let stepsPerYear = freq === 'weekly' ? 52 : freq === 'biweekly' ? 26 : 12;
+    const totalSteps = Math.max(1, Math.round(yrs * stepsPerYear));
+    const totalInvested = amt * totalSteps;
+
+    let units = 0;
+    const curve = [];
+
+    for (let i = 1; i <= totalSteps; i++) {
+      const progress = i / totalSteps;
+      const cycleWave = Math.sin(progress * Math.PI * 2) * 0.22;
+      const simPrice = Math.max(0.0001, (pStart + (pEnd - pStart) * progress) * (1 + cycleWave));
+      units += amt / simPrice;
+
+      if (i % Math.max(1, Math.floor(stepsPerYear / 4)) === 0 || i === totalSteps) {
+        curve.push({ step: i, invested: amt * i, val: units * simPrice });
+      }
+    }
+
+    if (curve.length === 0) {
+      curve.push({ step: 1, invested: totalInvested, val: units * pEnd });
+    }
+
+    const finalVal = units * pEnd;
+    const profit = finalVal - totalInvested;
+    const roi = totalInvested > 0 ? (profit / totalInvested) * 100 : 0;
+    const avgCost = units > 0 ? totalInvested / units : 0;
+
+    const lumpUnits = pStart > 0 ? totalInvested / pStart : 0;
+    const lumpVal = lumpUnits * pEnd;
+    const lumpRoi = totalInvested > 0 ? ((lumpVal - totalInvested) / totalInvested) * 100 : 0;
+
+    return {
+      totalInvested: isFinite(totalInvested) ? totalInvested : 0,
+      units: isFinite(units) ? units : 0,
+      avgCost: isFinite(avgCost) ? avgCost : 0,
+      finalVal: isFinite(finalVal) ? finalVal : 0,
+      profit: isFinite(profit) ? profit : 0,
+      roi: isFinite(roi) ? roi : 0,
+      lumpVal: isFinite(lumpVal) ? lumpVal : 0,
+      lumpRoi: isFinite(lumpRoi) ? lumpRoi : 0,
+      curve
+    };
+  }
+
+  // 4. FIRE Retirement
+  function computeFIRE() {
+    const expense = Math.max(0, state.fire.monthlyExpense || 0);
+    const annualExpense = expense * 12;
+    const swrRaw = state.fire.swr || 4.0;
+    const swr = Math.max(0.1, swrRaw) / 100;
+    const fireNumber = annualExpense > 0 ? (annualExpense / swr) : 0;
+    const leanFIRE = fireNumber * 0.75;
+    const fatFIRE = fireNumber * 1.5;
+
+    let current = Math.max(0, state.fire.currentNetWorth || 0);
+    const pmt = Math.max(0, state.fire.monthlySavings || 0);
+    const growthRate = Math.max(-50, state.fire.growthRate || 0);
+    const monthlyRate = (growthRate / 100) / 12;
+
+    let months = 0;
+    const maxMonths = 600;
+    const projection = [{ year: 0, balance: current }];
+
+    if (fireNumber > 0 && current < fireNumber) {
+      while (current < fireNumber && months < maxMonths) {
+        current = (current + pmt) * (1 + monthlyRate);
+        months++;
+        if (months % 12 === 0) {
+          projection.push({ year: months / 12, balance: Math.max(0, current) });
+        }
+      }
+    } else if (fireNumber > 0 && current >= fireNumber) {
+      months = 0;
+      projection.push({ year: 1, balance: current * (1 + monthlyRate * 12) });
+    } else if (fireNumber === 0) {
+      projection.push({ year: 1, balance: current });
+    }
+
+    const yearsToFIRE = (months / 12);
+    const currentYear = new Date().getFullYear();
+    const isAchieved = (current >= fireNumber && fireNumber > 0) || (expense === 0);
+    const isUnreachable = months >= maxMonths && current < fireNumber;
+
+    let targetYear = '';
+    if (isAchieved) {
+      targetYear = state.lang === 'vi' ? 'Năm mục tiêu: Đã hoàn thành!' : 'Target Year: Achieved!';
+    } else if (isUnreachable) {
+      targetYear = state.lang === 'vi' ? 'Năm mục tiêu: 50+ Năm' : 'Target Year: 50+ Years';
+    } else {
+      targetYear = state.lang === 'vi' ? `Năm mục tiêu: ${currentYear + Math.ceil(yearsToFIRE)}` : `Target Year: ${currentYear + Math.ceil(yearsToFIRE)}`;
+    }
+
+    let progressPercent = 0;
+    if (fireNumber > 0) {
+      progressPercent = Math.min(100, Math.max(0, (state.fire.currentNetWorth / fireNumber) * 100));
+    } else if (expense === 0) {
+      progressPercent = 100;
+    }
+
+    return {
+      fireNumber: isFinite(fireNumber) ? fireNumber : 0,
+      leanFIRE: isFinite(leanFIRE) ? leanFIRE : 0,
+      fatFIRE: isFinite(fatFIRE) ? fatFIRE : 0,
+      yearsToFIRE: isFinite(yearsToFIRE) ? yearsToFIRE : 0,
+      isAchieved,
+      targetYear,
+      progressPercent: isFinite(progressPercent) ? progressPercent : 0,
+      projection
+    };
+  }
+
+  // 5. Risk & Position Sizing
+  function computeRisk() {
+    const bal = Math.max(0, state.risk.balance || 0);
+    const pct = Math.max(0, Math.min(100, state.risk.riskPercent || 0)) / 100;
+    const entry = Math.max(0.0001, state.risk.entry || 0.0001);
+    const sl = Math.max(0.0001, state.risk.stopLoss || 0.0001);
+    const tp = Math.max(0.0001, state.risk.takeProfit || 0.0001);
+
+    const maxLoss = bal * pct;
+    const slDist = Math.abs(entry - sl);
+    const units = slDist > 0 ? maxLoss / slDist : 0;
+    const notional = units * entry;
+
+    const tpDist = Math.abs(tp - entry);
+    const reward = units * tpDist;
+    const rr = slDist > 0 ? tpDist / slDist : 0;
+    const breakeven = rr > 0 ? (1 / (1 + rr)) * 100 : 50;
+
+    return {
+      maxLoss: isFinite(maxLoss) ? maxLoss : 0,
+      units: isFinite(units) ? units : 0,
+      notional: isFinite(notional) ? notional : 0,
+      reward: isFinite(reward) ? reward : 0,
+      rr: isFinite(rr) ? rr : 0,
+      breakeven: isFinite(breakeven) ? breakeven : 50
+    };
+  }
+
+  // --- Render Functions ---
+
+  function renderCompound() {
+    const data = computeCompound();
+    const final = data[data.length - 1];
+
+    document.getElementById('stat-deposited').textContent = formatCurrency(final.deposited);
+    document.getElementById('stat-nominal').textContent = formatCurrency(final.nominal);
+    document.getElementById('stat-aftertax').textContent = formatCurrency(final.afterTax);
+    const taxDragText = state.lang === 'vi' ? 'Hao hụt thuế' : 'Tax Drag';
+    document.getElementById('stat-taxdrag').textContent = `-${formatCurrency(final.taxLost)} ${taxDragText}`;
+    document.getElementById('stat-real').textContent = formatCurrency(final.real);
+
+    const roi = final.deposited > 0 ? (final.profit / final.deposited) * 100 : 0;
+    const profitSign = final.profit >= 0 ? '+' : '';
+    const roiSign = roi >= 0 ? '+' : '';
+    document.getElementById('stat-profit').textContent = `${profitSign}${formatCurrency(final.profit)} (${roiSign}${roi.toFixed(0)}%)`;
+    document.getElementById('stat-lost').textContent = `-${formatCurrency(final.inflationLost)}`;
+
+    // Psychological Milestone Celebrations ($100k, $250k, $500k, $1M, $5M, $10M)
+    const MILESTONES = [
+      { threshold: 10000000, labelEn: '$10M Deca-Millionaire', labelVi: 'Cột mốc $10 Triệu USD', tierEn: 'Tier 6: Elite Tier', tierVi: 'Hạng 6: Siêu đỉnh cao' },
+      { threshold: 5000000, labelEn: '$5M Multi-Millionaire', labelVi: 'Cột mốc $5 Triệu USD', tierEn: 'Tier 5: Multi-Millionaire', tierVi: 'Hạng 5: Triệu phú lớn' },
+      { threshold: 1000000, labelEn: '$1M Millionaire Club', labelVi: 'Cột mốc $1 Triệu USD', tierEn: 'Tier 4: Seven-Figure Club', tierVi: 'Hạng 4: Câu lạc bộ 7 con số' },
+      { threshold: 500000, labelEn: '$500k Milestone', labelVi: 'Cột mốc $500k', tierEn: 'Tier 3: Half-Million Milestone', tierVi: 'Hạng 3: Nửa triệu USD' },
+      { threshold: 250000, labelEn: '$250k Milestone', labelVi: 'Cột mốc $250k', tierEn: 'Tier 2: Quarter-Million', tierVi: 'Hạng 2: Một phần tư triệu' },
+      { threshold: 100000, labelEn: '$100k Nest Egg', labelVi: 'Cột mốc $100k', tierEn: 'Tier 1: Six-Figure Club', tierVi: 'Hạng 1: Câu lạc bộ 6 con số' }
+    ];
+
+    let highestCrossed = null;
+    let crossedYear = 0;
+    for (const m of MILESTONES) {
+      const match = data.find(d => d.year >= 1 && d.nominal >= m.threshold);
+      if (match) {
+        highestCrossed = m;
+        crossedYear = match.year;
+        break;
+      }
+    }
+
+    const milestoneDescEl = document.getElementById('milestone-desc');
+    const milestoneTierEl = document.getElementById('milestone-tier');
+
+    if (highestCrossed) {
+      if (milestoneDescEl) {
+        if (state.lang === 'vi') {
+          milestoneDescEl.innerHTML = `Chạm mốc <strong class="text-amber-300 font-semibold">${highestCrossed.labelVi}</strong> vào Năm <strong class="text-white font-semibold">${crossedYear}</strong>! (Danh nghĩa: <strong class="text-emerald-400 font-semibold">${formatCurrency(data[crossedYear].nominal)}</strong>)`;
+        } else {
+          milestoneDescEl.innerHTML = `Crosses <strong class="text-amber-300 font-semibold">${highestCrossed.labelEn}</strong> in Year <strong class="text-white font-semibold">${crossedYear}</strong>! (Nominal: <strong class="text-emerald-400 font-semibold">${formatCurrency(data[crossedYear].nominal)}</strong>)`;
+        }
+      }
+      if (milestoneTierEl) {
+        milestoneTierEl.textContent = state.lang === 'vi' ? highestCrossed.tierVi : highestCrossed.tierEn;
+        milestoneTierEl.className = "px-2 py-0.5 rounded text-[10px] font-mono border border-amber-500/40 text-amber-300 bg-amber-950/20 font-semibold";
+      }
+
+      if (state.lastMilestoneCrossed !== highestCrossed.threshold) {
+        state.lastMilestoneCrossed = highestCrossed.threshold;
+        playMilestoneChime();
+      }
+    } else {
+      state.lastMilestoneCrossed = null;
+      const progress100k = Math.min(100, Math.max(0, (final.nominal / 100000) * 100));
+      if (milestoneDescEl) {
+        if (state.lang === 'vi') {
+          milestoneDescEl.innerHTML = `Mục tiêu tiếp theo: <strong class="text-zinc-100 font-semibold">$100k</strong> &middot; Tiến độ: <strong class="text-emerald-400 font-semibold">${progress100k.toFixed(1)}%</strong> (${formatCurrency(final.nominal)} / ${formatCurrency(100000)})`;
+        } else {
+          milestoneDescEl.innerHTML = `Next Target: <strong class="text-zinc-100 font-semibold">$100k</strong> &middot; Progress: <strong class="text-emerald-400 font-semibold">${progress100k.toFixed(1)}%</strong> (${formatCurrency(final.nominal)} / ${formatCurrency(100000)})`;
+        }
+      }
+      if (milestoneTierEl) {
+        milestoneTierEl.textContent = state.lang === 'vi' ? 'Giai đoạn tích lũy' : 'Accumulation Phase';
+        milestoneTierEl.className = "px-2 py-0.5 rounded text-[10px] font-mono border border-zinc-700 text-zinc-400 bg-zinc-800/40 font-semibold";
+      }
+    }
+
+    // Rule of 72 display
+    const rule72 = computeRuleOf72(state.compound.annualRate);
+    const r72El = document.getElementById('stat-rule72');
+    if (r72El) r72El.textContent = rule72.text;
+
+    // Real-World Purchasing Power Reality (CPI Decay Card)
+    const tYears = state.compound.years;
+    const infRate = state.compound.inflationRate / 100;
+    const retainedRatio = infRate === 0 ? 1 : 1 / Math.pow(1 + infRate, tYears);
+    const val1000 = 1000 * retainedRatio;
+    const retainedPct = retainedRatio * 100;
+    const lossPct = Math.max(0, 100 - retainedPct);
+
+    const cpiYearsEl = document.getElementById('cpi-reality-years');
+    const cpiBaseEl = document.getElementById('cpi-base-val');
+    const cpiFutureEl = document.getElementById('cpi-future-val');
+    const cpiRetainedEl = document.getElementById('cpi-retained-pct');
+    const cpiLossEl = document.getElementById('cpi-loss-pct');
+
+    if (cpiYearsEl) cpiYearsEl.textContent = tYears;
+    if (cpiBaseEl) cpiBaseEl.textContent = formatCurrency(1000);
+    if (cpiFutureEl) cpiFutureEl.textContent = formatCurrency(val1000);
+    if (cpiRetainedEl) cpiRetainedEl.textContent = `${retainedPct.toFixed(1)}%`;
+    if (cpiLossEl) {
+      cpiLossEl.textContent = `(-${lossPct.toFixed(1)}% ${state.lang === 'vi' ? 'hao mòn sức mua' : 'purchasing loss'})`;
+    }
+
+    const cpiTextEl = document.getElementById('cpi-reality-text');
+    if (cpiTextEl) {
+      if (state.lang === 'vi') {
+        cpiTextEl.innerHTML = `Sau <strong id="cpi-reality-years" class="text-white font-semibold">${tYears}</strong> năm, mỗi <strong class="text-zinc-100 font-semibold">${formatCurrency(1000)}</strong> hôm nay sẽ chỉ còn sức mua tương đương <strong class="text-rose-400 font-semibold">${formatCurrency(val1000)}</strong>.`;
+      } else {
+        cpiTextEl.innerHTML = `In <strong id="cpi-reality-years" class="text-white font-semibold">${tYears}</strong> years, every <strong class="text-zinc-100 font-semibold">${formatCurrency(1000)}</strong> today will have the buying power of only <strong class="text-rose-400 font-semibold">${formatCurrency(val1000)}</strong>.`;
+      }
+    }
+
+    // Volatility Range Box
+    const volBox = document.getElementById('volatility-range-box');
+    const expEl = document.getElementById('vol-expected-val');
+    const bearEl = document.getElementById('vol-bear-val');
+    const bullEl = document.getElementById('vol-bull-val');
+    const legendBull = document.getElementById('legend-bull');
+    const legendBear = document.getElementById('legend-bear');
+    const volBtn = document.getElementById('btn-toggle-volatility');
+
+    if (state.compound.showVolatilityBands) {
+      if (volBox) volBox.classList.remove('hidden');
+      if (expEl) expEl.textContent = formatShort(final.nominal);
+      if (bearEl) bearEl.textContent = formatShort(final.bear);
+      if (bullEl) bullEl.textContent = formatShort(final.bull);
+      if (legendBull) legendBull.classList.remove('hidden');
+      if (legendBear) legendBear.classList.remove('hidden');
+      if (volBtn) {
+        volBtn.classList.add('active');
+        volBtn.setAttribute('aria-pressed', 'true');
+      }
+    } else {
+      if (volBox) volBox.classList.add('hidden');
+      if (legendBull) legendBull.classList.add('hidden');
+      if (legendBear) legendBear.classList.add('hidden');
+      if (volBtn) {
+        volBtn.classList.remove('active');
+        volBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    // Amortization Breakdown Table
+    const tbody = document.getElementById('compound-tbody');
+    if (tbody) {
+      tbody.innerHTML = '';
+      data.forEach(r => {
+        const tr = document.createElement('tr');
+        const yrLabel = state.lang === 'vi' ? `Năm ${r.year}` : `Yr ${r.year}`;
+        tr.innerHTML = `
+          <td class="font-num text-zinc-400">${yrLabel}</td>
+          <td class="font-num text-zinc-300">${formatCurrency(r.deposited)}</td>
+          <td class="font-num text-zinc-100 font-medium">${formatCurrency(r.nominal)}</td>
+          <td class="font-num text-amber-300 font-medium">${formatCurrency(r.afterTax)}</td>
+          <td class="font-num text-emerald-400 font-medium">${formatCurrency(r.real)}</td>
+          <td class="font-num text-zinc-300">${formatCurrency(r.profit)}</td>
+          <td class="font-num text-amber-400/90">-${formatCurrency(r.taxLost)}</td>
+          <td class="font-num text-rose-400/90">-${formatCurrency(r.inflationLost)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    const freq = state.compound.frequency || 12;
+    const freqLabels = { 365: 'Daily (n=365)', 12: 'Monthly (n=12)', 4: 'Quarterly (n=4)', 1: 'Annually (n=1)' };
+    const tableSubEl = document.querySelector('[data-i18n="table_sub"]');
+    if (tableSubEl) {
+      tableSubEl.textContent = `${state.lang === 'vi' ? 'Kỳ tính lãi' : 'Compounded'} ${freqLabels[freq] || 'Monthly (n=12)'}`;
+    }
+
+    renderCompoundChart(data);
+    syncURL();
+  }
+
+  function renderCompoundChart(data) {
+    if (state.compound.chartView === 'donut') {
+      renderCompoundDonut(data);
+      return;
+    }
+
+    const canvas = document.getElementById('compoundChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const yrPrefix = state.lang === 'vi' ? 'N' : 'Y';
+    const labels = data.map(d => `${yrPrefix}${d.year}`);
+    const nominal = data.map(d => Math.round(d.nominal * state.currencyRate));
+    const bull = data.map(d => Math.round(d.bull * state.currencyRate));
+    const bear = data.map(d => Math.round(d.bear * state.currencyRate));
+    const afterTax = data.map(d => Math.round(d.afterTax * state.currencyRate));
+    const real = data.map(d => Math.round(d.real * state.currencyRate));
+    const deposited = data.map(d => Math.round(d.deposited * state.currencyRate));
+
+    const datasets = [
+      {
+        label: t('legend_nominal'),
+        data: nominal,
+        borderColor: '#fafafa',
+        borderWidth: 2,
+        pointRadius: 0,
+        tension: 0.15
+      }
+    ];
+
+    if (state.compound.showVolatilityBands) {
+      datasets.push(
+        {
+          label: t('legend_bull'),
+          data: bull,
+          borderColor: 'rgba(16, 185, 129, 0.7)',
+          borderDash: [3, 3],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          tension: 0.15
+        },
+        {
+          label: t('legend_bear'),
+          data: bear,
+          borderColor: 'rgba(244, 63, 94, 0.7)',
+          borderDash: [3, 3],
+          borderWidth: 1.5,
+          pointRadius: 0,
+          tension: 0.15
+        }
+      );
+    }
+
+    datasets.push(
+      {
+        label: t('legend_aftertax'),
+        data: afterTax,
+        borderColor: '#f59e0b',
+        borderWidth: 2,
+        pointRadius: 0,
+        tension: 0.15
+      },
+      {
+        label: t('legend_real'),
+        data: real,
+        borderColor: '#10b981',
+        borderWidth: 2,
+        pointRadius: 0,
+        tension: 0.15
+      },
+      {
+        label: t('legend_deposits'),
+        data: deposited,
+        borderColor: '#52525b',
+        borderWidth: 1.5,
+        borderDash: [4, 4],
+        pointRadius: 0
+      }
+    );
+
+    if (compoundChart) {
+      compoundChart.data.labels = labels;
+      compoundChart.data.datasets = datasets;
+      compoundChart.update('none');
+      return;
+    }
+
+    compoundChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: datasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 180 },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 } } },
+          y: { grid: { color: '#1f1f23' }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  function renderCompoundDonut(data) {
+    const final = data[data.length - 1];
+    const deposited = Math.round(final.deposited * state.currencyRate);
+    const compoundGrowth = Math.round(Math.max(0, final.profit) * state.currencyRate);
+    const inflationLost = Math.round(Math.max(0, final.inflationLost) * state.currencyRate);
+    const taxDrag = Math.round(Math.max(0, final.taxLost) * state.currencyRate);
+
+    const totalPool = deposited + compoundGrowth + inflationLost + taxDrag;
+    const pctPrincipal = totalPool > 0 ? (deposited / totalPool) * 100 : 0;
+    const pctGrowth = totalPool > 0 ? (compoundGrowth / totalPool) * 100 : 0;
+    const pctInflation = totalPool > 0 ? (inflationLost / totalPool) * 100 : 0;
+    const pctTax = totalPool > 0 ? (taxDrag / totalPool) * 100 : 0;
+
+    // Update center and cards
+    const centerEl = document.getElementById('donut-center-total');
+    if (centerEl) centerEl.textContent = formatCurrency(final.nominal);
+
+    const valPrin = document.getElementById('donut-val-principal');
+    const pctPrin = document.getElementById('donut-pct-principal');
+    if (valPrin) valPrin.textContent = formatCurrency(final.deposited);
+    if (pctPrin) pctPrin.textContent = `${pctPrincipal.toFixed(1)}%`;
+
+    const valGrow = document.getElementById('donut-val-growth');
+    const pctGrow = document.getElementById('donut-pct-growth');
+    if (valGrow) valGrow.textContent = `+${formatCurrency(final.profit)}`;
+    if (pctGrow) pctGrow.textContent = `${pctGrowth.toFixed(1)}%`;
+
+    const valInf = document.getElementById('donut-val-inflation');
+    const pctInf = document.getElementById('donut-pct-inflation');
+    if (valInf) valInf.textContent = `-${formatCurrency(final.inflationLost)}`;
+    if (pctInf) pctInf.textContent = `${pctInflation.toFixed(1)}%`;
+
+    const valTax = document.getElementById('donut-val-tax');
+    const pctTaxEl = document.getElementById('donut-pct-tax');
+    if (valTax) valTax.textContent = `-${formatCurrency(final.taxLost)}`;
+    if (pctTaxEl) pctTaxEl.textContent = `${pctTax.toFixed(1)}%`;
+
+    const canvas = document.getElementById('compoundDonutChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const labels = [
+      t('donut_principal') || 'Principal Deposits',
+      t('donut_compound') || 'Compound Growth',
+      t('donut_inflation') || 'Inflation Erosion',
+      t('donut_tax') || 'Tax Drag'
+    ];
+    const chartData = [deposited, compoundGrowth, inflationLost, taxDrag];
+    const colors = ['#06b6d4', '#10b981', '#f43f5e', '#f59e0b'];
+    const hoverColors = ['#22d3ee', '#34d399', '#fb7185', '#fbbf24'];
+
+    if (compoundDonutChart) {
+      compoundDonutChart.data.labels = labels;
+      compoundDonutChart.data.datasets[0].data = chartData;
+      compoundDonutChart.update('none');
+      return;
+    }
+
+    compoundDonutChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: chartData,
+          backgroundColor: colors,
+          hoverBackgroundColor: hoverColors,
+          borderWidth: 2,
+          borderColor: '#111115'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '72%',
+        animation: { duration: 200 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181b',
+            titleColor: '#fafafa',
+            bodyColor: '#a1a1aa',
+            borderColor: '#27272a',
+            borderWidth: 1,
+            padding: 10,
+            callbacks: {
+              label: function(context) {
+                const val = context.raw || 0;
+                const pct = totalPool > 0 ? ((val / totalPool) * 100).toFixed(1) : '0';
+                return ` ${context.label}: ${state.currencySymbol}${val.toLocaleString()} (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function setChartView(view) {
+    playTactileClick();
+    state.compound.chartView = view;
+    const isLine = view === 'line';
+
+    const btnLine = document.getElementById('btn-chart-line');
+    const btnDonut = document.getElementById('btn-chart-donut');
+    if (btnLine && btnDonut) {
+      btnLine.classList.toggle('text-white', isLine);
+      btnLine.classList.toggle('bg-zinc-700', isLine);
+      btnLine.classList.toggle('text-zinc-400', !isLine);
+      btnLine.setAttribute('aria-pressed', isLine ? 'true' : 'false');
+
+      btnDonut.classList.toggle('text-white', !isLine);
+      btnDonut.classList.toggle('bg-zinc-700', !isLine);
+      btnDonut.classList.toggle('text-zinc-400', isLine);
+      btnDonut.setAttribute('aria-pressed', !isLine ? 'true' : 'false');
+    }
+
+    const lineContainer = document.getElementById('compound-line-container');
+    const donutContainer = document.getElementById('compound-donut-container');
+    const lineLegend = document.getElementById('compound-line-legend');
+    const donutLegend = document.getElementById('compound-donut-legend');
+    const volBtn = document.getElementById('btn-toggle-volatility');
+    const volRange = document.getElementById('volatility-range-box');
+
+    if (lineContainer) lineContainer.classList.toggle('hidden', !isLine);
+    if (donutContainer) donutContainer.classList.toggle('hidden', isLine);
+    if (lineLegend) lineLegend.classList.toggle('hidden', !isLine);
+    if (donutLegend) donutLegend.classList.toggle('hidden', isLine);
+    if (volBtn) volBtn.classList.toggle('hidden', !isLine);
+    if (volRange) {
+      if (!isLine) volRange.classList.add('hidden');
+      else if (state.compound.showVolatilityBands) volRange.classList.remove('hidden');
+    }
+
+    renderCompound();
+  }
+
+  // --- Currency Modal Functions ---
+  function openCurrencyModal() {
+    playTactileClick();
+    const modal = document.getElementById('currency-modal');
+    if (!modal) return;
+    modal.classList.remove('hidden');
+    const searchInp = document.getElementById('currency-search-input');
+    if (searchInp) {
+      searchInp.value = '';
+      setTimeout(() => searchInp.focus(), 50);
+    }
+    renderCurrencyGrid('');
+    const trigger = document.getElementById('currency-trigger-btn');
+    if (trigger) trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeCurrencyModal() {
+    playTactileClick();
+    const modal = document.getElementById('currency-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    const trigger = document.getElementById('currency-trigger-btn');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function selectCurrency(code) {
+    if (!CURRENCIES[code]) return;
+    playTactileClick();
+    state.currency = code;
+    state.currencySymbol = CURRENCIES[code].symbol;
+    state.currencyRate = CURRENCIES[code].rate;
+
+    // Update Trigger button
+    const symEl = document.getElementById('currency-trigger-symbol');
+    const codeEl = document.getElementById('currency-trigger-code');
+    if (symEl) symEl.textContent = state.currencySymbol;
+    if (codeEl) codeEl.textContent = state.currency;
+
+    // Update modal footer status
+    const statusEl = document.getElementById('currency-modal-status');
+    if (statusEl) statusEl.textContent = `Selected: ${code} (${state.currencySymbol})`;
+
+    closeCurrencyModal();
+
+    // Re-render
+    renderCompound();
+    renderArena();
+    renderDCA();
+    renderFIRE();
+    renderRisk();
+    renderDebtArbitrage();
+    syncURL();
+    showToast(`✓ Switched Currency to ${code} (${state.currencySymbol})`);
+  }
+
+  function renderCurrencyGrid(query = '') {
+    const grid = document.getElementById('currency-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const q = (query || '').toLowerCase().trim();
+
+    const filtered = Object.entries(CURRENCIES).filter(([code, info]) => {
+      if (!q) return true;
+      return code.toLowerCase().includes(q) ||
+             info.name.toLowerCase().includes(q) ||
+             info.symbol.toLowerCase().includes(q);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="col-span-1 sm:col-span-2 text-center py-8 text-zinc-500 font-mono text-xs">
+          No currencies found matching "<span class="text-zinc-200 font-semibold">${query}</span>"
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach(([code, info]) => {
+      const isSelected = state.currency === code;
+      const rateText = code === 'USD' ? '1.00 (Base)' : `${info.rate.toLocaleString(undefined, { maximumFractionDigits: 3 })} / $`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `currency-card flex items-center justify-between p-2.5 rounded-lg border text-left transition font-mono ${
+        isSelected
+          ? 'selected border-emerald-500 bg-emerald-950/20 text-white shadow-sm ring-1 ring-emerald-500/50'
+          : 'border-zinc-800 bg-[#18181b]/60 hover:bg-zinc-800/80 hover:border-zinc-700 text-zinc-300'
+      }`;
+      btn.innerHTML = `
+        <div class="flex items-center space-x-2.5">
+          <span class="text-lg leading-none">${info.flag || '🌐'}</span>
+          <div>
+            <div class="flex items-center space-x-1.5">
+              <span class="font-bold text-xs ${isSelected ? 'text-emerald-400' : 'text-zinc-100'}">${code}</span>
+              <span class="text-[11px] ${isSelected ? 'text-emerald-300/80' : 'text-zinc-400'}">(${info.symbol})</span>
+            </div>
+            <div class="text-[10px] text-zinc-400 truncate max-w-[130px] font-sans">${info.name}</div>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-[10px] ${isSelected ? 'text-emerald-300/70 font-semibold' : 'text-zinc-500'}">${rateText}</div>
+          ${isSelected ? '<span class="text-emerald-400 font-bold text-xs">✓ Active</span>' : ''}
+        </div>
+      `;
+      btn.addEventListener('click', () => selectCurrency(code));
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderArena() {
+    const res = computeArena();
+    document.getElementById('arena-stat-invested').textContent = formatCurrency(res.totalInvested);
+    document.getElementById('arena-stat-a').textContent = formatCurrency(res.valA);
+    document.getElementById('arena-stat-b').textContent = formatCurrency(res.valB);
+
+    // Update dynamic label names for Asset A & B
+    const statALabel = document.getElementById('arena-stat-a-label');
+    const statBLabel = document.getElementById('arena-stat-b-label');
+    if (statALabel) statALabel.textContent = `${state.arena.assetA.name} ${state.lang === 'vi' ? 'Giá trị cuối' : 'Final Value'}`;
+    if (statBLabel) statBLabel.textContent = `${state.arena.assetB.name} ${state.lang === 'vi' ? 'Giá trị cuối' : 'Final Value'}`;
+
+    const roiSuffix = state.lang === 'vi' ? 'Tổng ROI' : 'Total ROI';
+    const aRoiEl = document.getElementById('arena-a-roi');
+    if (aRoiEl) aRoiEl.textContent = `${res.roiA >= 0 ? '+' : ''}${res.roiA.toFixed(1)}% ${roiSuffix}`;
+    const bRoiEl = document.getElementById('arena-b-roi');
+    if (bRoiEl) bRoiEl.textContent = `${res.roiB >= 0 ? '+' : ''}${res.roiB.toFixed(1)}% ${roiSuffix}`;
+
+    // Rule of 72 for Arena Assets
+    const r72A = computeRuleOf72(state.arena.assetA.rate);
+    const r72B = computeRuleOf72(state.arena.assetB.rate);
+    const aR72El = document.getElementById('arena-a-rule72');
+    const bR72El = document.getElementById('arena-b-rule72');
+    const dblPrefix = state.lang === 'vi' ? 'Nhân đôi sau' : 'Doubles in';
+    if (aR72El) aR72El.textContent = `${dblPrefix} ${r72A.years ? '~' + r72A.years.toFixed(1) + 'y' : 'N/A'}`;
+    if (bR72El) bR72El.textContent = `${dblPrefix} ${r72B.years ? '~' + r72B.years.toFixed(1) + 'y' : 'N/A'}`;
+
+    const winnerEl = document.getElementById('arena-winner-badge');
+    const tieText = state.lang === 'vi' ? 'Cả hai chiến lược mang lại lợi nhuận tương đương (Hòa)' : 'Both strategies yield identical returns (Tie)';
+    const leadText = state.lang === 'vi' ? 'dẫn trước' : 'leads by';
+
+    if (Math.abs(res.diff) < 0.01) {
+      winnerEl.textContent = tieText;
+      winnerEl.className = 'text-zinc-400 font-mono text-xs font-semibold';
+    } else if (res.diff > 0) {
+      winnerEl.textContent = `${state.arena.assetB.name} ${leadText} +${formatCurrency(res.diff)} (+${res.percentLead.toFixed(0)}%)`;
+      winnerEl.className = 'text-amber-400 font-mono text-xs font-semibold';
+    } else {
+      winnerEl.textContent = `${state.arena.assetA.name} ${leadText} +${formatCurrency(-res.diff)} (+${(-res.percentLead).toFixed(0)}%)`;
+      winnerEl.className = 'text-blue-400 font-mono text-xs font-semibold';
+    }
+
+    renderArenaChart(res.yearsData);
+    syncURL();
+  }
+
+  function renderArenaChart(data) {
+    const ctx = document.getElementById('arenaChart').getContext('2d');
+    const yrPrefix = state.lang === 'vi' ? 'Năm' : 'Yr';
+    const labels = data.map(d => `${yrPrefix} ${d.year}`);
+    const aData = data.map(d => Math.round(d.valA * state.currencyRate));
+    const bData = data.map(d => Math.round(d.valB * state.currencyRate));
+    const invData = data.map(d => Math.round(d.invested * state.currencyRate));
+
+    if (arenaChart) {
+      arenaChart.data.labels = labels;
+      arenaChart.data.datasets[0].data = aData;
+      arenaChart.data.datasets[0].label = state.arena.assetA.name;
+      arenaChart.data.datasets[1].data = bData;
+      arenaChart.data.datasets[1].label = state.arena.assetB.name;
+      arenaChart.data.datasets[2].data = invData;
+      arenaChart.data.datasets[2].label = t('arena_invested');
+      arenaChart.update('none');
+      return;
+    }
+
+    arenaChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: state.arena.assetA.name, data: aData, borderColor: state.arena.assetA.color, borderWidth: 2, pointRadius: 0, tension: 0.15 },
+          { label: state.arena.assetB.name, data: bData, borderColor: state.arena.assetB.color, borderWidth: 2.5, pointRadius: 0, tension: 0.15 },
+          { label: t('arena_invested'), data: invData, borderColor: '#52525b', borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 180 },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 } } },
+          y: { grid: { color: '#1f1f23' }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  function renderDCA() {
+    const res = computeDCA();
+    document.getElementById('dca-stat-invested').textContent = formatCurrency(res.totalInvested);
+    document.getElementById('dca-stat-units').textContent = formatUnits(res.units);
+    document.getElementById('dca-stat-avg').textContent = formatCurrency(res.avgCost, 2);
+    document.getElementById('dca-stat-final').textContent = formatCurrency(res.finalVal);
+    document.getElementById('dca-stat-roi').textContent = `${res.roi >= 0 ? '+' : ''}${res.roi.toFixed(1)}% ROI`;
+    document.getElementById('dca-lump-val').textContent = formatCurrency(res.lumpVal);
+    document.getElementById('dca-lump-roi').textContent = `${res.lumpRoi >= 0 ? '+' : ''}${res.lumpRoi.toFixed(1)}%`;
+
+    renderDCAChart(res.curve);
+    syncURL();
+  }
+
+  function renderDCAChart(curve) {
+    const ctx = document.getElementById('dcaChart').getContext('2d');
+    const stepPrefix = state.lang === 'vi' ? 'Bước' : 'Step';
+    const labels = curve.map(c => `${stepPrefix} ${c.step}`);
+    const vals = curve.map(c => Math.round(c.val * state.currencyRate));
+    const invested = curve.map(c => Math.round(c.invested * state.currencyRate));
+
+    if (dcaChart) {
+      dcaChart.data.labels = labels;
+      dcaChart.data.datasets[0].data = vals;
+      dcaChart.data.datasets[1].data = invested;
+      dcaChart.update('none');
+      return;
+    }
+
+    dcaChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: 'DCA Portfolio', data: vals, borderColor: '#3b82f6', borderWidth: 2, pointRadius: 0, tension: 0.2 },
+          { label: 'Deposited', data: invested, borderColor: '#52525b', borderWidth: 1.5, borderDash: [3, 3], pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 180 },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 } } },
+          y: { grid: { color: '#1f1f23' }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  function renderFIRE() {
+    const res = computeFIRE();
+    document.getElementById('fire-target-num').textContent = formatCurrency(res.fireNumber);
+    const yrsText = state.lang === 'vi' ? 'Năm' : 'Years';
+    document.getElementById('fire-years-left').textContent = res.isAchieved ? `0.0 ${yrsText}` : `${res.yearsToFIRE.toFixed(1)} ${yrsText}`;
+    document.getElementById('fire-target-year').textContent = res.targetYear;
+    const completedText = state.lang === 'vi' ? 'Đạt được' : 'Completed';
+    document.getElementById('fire-progress-pct').textContent = `${res.progressPercent.toFixed(1)}% ${completedText}`;
+    document.getElementById('fire-progress-bar').style.width = `${res.progressPercent}%`;
+
+    const progressContainer = document.getElementById('fire-progressbar-container');
+    if (progressContainer) {
+      progressContainer.setAttribute('aria-valuenow', Math.round(res.progressPercent).toString());
+    }
+
+    document.getElementById('fire-lean-val').textContent = formatCurrency(res.leanFIRE);
+    document.getElementById('fire-fat-val').textContent = formatCurrency(res.fatFIRE);
+
+    renderFIREChart(res.projection, res.fireNumber);
+    syncURL();
+  }
+
+  function renderFIREChart(projection, targetNum) {
+    const ctx = document.getElementById('fireChart').getContext('2d');
+    const yrPrefix = state.lang === 'vi' ? 'Năm' : 'Yr';
+    const labels = projection.map(p => `${yrPrefix} ${p.year}`);
+    const balances = projection.map(p => Math.round(p.balance * state.currencyRate));
+    const targetLine = projection.map(() => Math.round(targetNum * state.currencyRate));
+
+    const lineNetworth = state.lang === 'vi' ? 'Tài sản dự phóng' : 'Projected Net Worth';
+    const lineTarget = state.lang === 'vi' ? 'Ngưỡng tự do FIRE' : 'FIRE Freedom Line';
+
+    if (fireChart) {
+      fireChart.data.labels = labels;
+      fireChart.data.datasets[0].data = balances;
+      fireChart.data.datasets[0].label = lineNetworth;
+      fireChart.data.datasets[1].data = targetLine;
+      fireChart.data.datasets[1].label = lineTarget;
+      fireChart.update('none');
+      return;
+    }
+
+    fireChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          { label: lineNetworth, data: balances, borderColor: '#10b981', borderWidth: 2, pointRadius: 0, tension: 0.15 },
+          { label: lineTarget, data: targetLine, borderColor: '#f59e0b', borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 180 },
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 } } },
+          y: { grid: { color: '#1f1f23' }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  function renderRisk() {
+    const res = computeRisk();
+    document.getElementById('risk-loss').textContent = formatCurrency(res.maxLoss);
+    document.getElementById('risk-reward').textContent = `+${formatCurrency(res.reward)}`;
+    document.getElementById('risk-units').textContent = formatUnits(res.units);
+    document.getElementById('risk-notional').textContent = formatCurrency(res.notional);
+    document.getElementById('risk-rr').textContent = `1 : ${res.rr.toFixed(2)}`;
+    document.getElementById('risk-breakeven').textContent = `${res.breakeven.toFixed(1)}%`;
+    syncURL();
+  }
+
+  // --- High-Resolution Visual PNG Card Generator ---
+  function exportSocialCardPNG() {
+    playTactileClick();
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+
+    // Background
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // Subtle Grid pattern
+    ctx.strokeStyle = '#18181b';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < 1200; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, 630);
+      ctx.stroke();
+    }
+    for (let y = 0; y < 630; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(1200, y);
+      ctx.stroke();
+    }
+
+    // Outer Border
+    ctx.strokeStyle = '#27272a';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(30, 30, 1140, 570);
+
+    // Header Logo
+    ctx.fillStyle = '#fafafa';
+    ctx.font = 'bold 36px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('NLYield', 70, 95);
+
+    ctx.fillStyle = '#8e8e93';
+    ctx.font = '500 18px "JetBrains Mono", monospace';
+    const subText = state.lang === 'vi'
+      ? 'Trạm Mô Phỏng Tài Chính NLYield · Phát triển bởi Lý Tuấn Nghi'
+      : 'Precision Financial Workstation · Verified Model by NLY';
+    ctx.fillText(subText, 70, 125);
+
+    // Current State Stats
+    const compData = computeCompound();
+    const final = compData[compData.length - 1];
+
+    ctx.fillStyle = '#111115';
+    ctx.fillRect(70, 160, 1060, 260);
+    ctx.strokeStyle = '#27272a';
+    ctx.strokeRect(70, 160, 1060, 260);
+
+    // Stat 1: Deposited
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    ctx.fillText(state.lang === 'vi' ? 'VỐN ĐÃ ĐÓNG' : 'CAPITAL DEPOSITED', 95, 205);
+    ctx.fillStyle = '#fafafa';
+    ctx.font = 'bold 32px "JetBrains Mono", monospace';
+    ctx.fillText(formatCurrency(final.deposited), 95, 250);
+
+    // Stat 2: Nominal Portfolio
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    ctx.fillText(state.lang === 'vi' ? 'DANH NGHĨA KỲ VỌNG' : 'NOMINAL GROSS', 360, 205);
+    ctx.fillStyle = '#fafafa';
+    ctx.font = 'bold 32px "JetBrains Mono", monospace';
+    ctx.fillText(formatCurrency(final.nominal), 360, 250);
+
+    // Stat 3: After-Tax Net Portfolio
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    const taxHeader = state.lang === 'vi' ? `THỰC NHẬN (THUẾ ${state.compound.taxRate}%)` : `AFTER-TAX NET (${state.compound.taxRate}% TAX)`;
+    ctx.fillText(taxHeader, 640, 205);
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = 'bold 32px "JetBrains Mono", monospace';
+    ctx.fillText(formatCurrency(final.afterTax), 640, 250);
+
+    // Stat 4: Real Purchasing Power
+    ctx.fillStyle = '#10b981';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    ctx.fillText(state.lang === 'vi' ? 'SỨC MUA THỰC (CPI)' : 'REAL VALUE (CPI)', 920, 205);
+    ctx.fillStyle = '#10b981';
+    ctx.font = 'bold 32px "JetBrains Mono", monospace';
+    ctx.fillText(formatCurrency(final.real), 920, 250);
+
+    // Sub-text breakdown & Rule of 72 & Volatility Range
+    const r72 = computeRuleOf72(state.compound.annualRate);
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = '16px "Plus Jakarta Sans", sans-serif';
+    const sub1 = state.lang === 'vi'
+      ? `Mô phỏng qua ${state.compound.years} năm ở mức ${state.compound.annualRate}% APY (${r72.text}) với lạm phát ${state.compound.inflationRate}%.`
+      : `Modeled over ${state.compound.years} years at ${state.compound.annualRate}% APY (${r72.text}) with ${state.compound.inflationRate}% Inflation Discount.`;
+    ctx.fillText(sub1, 95, 340);
+
+    const sub2 = state.lang === 'vi'
+      ? `Hao hụt thuế ước tính: -${formatCurrency(final.taxLost)} | Biên độ kịch bản (Bear - Bull): ${formatShort(final.bear)} – ${formatShort(final.bull)}`
+      : `Estimated Tax Drag: -${formatCurrency(final.taxLost)} | Scenario Range (Bear - Bull): ${formatShort(final.bear)} – ${formatShort(final.bull)}`;
+    ctx.fillText(sub2, 95, 375);
+
+    // Footer Watermark
+    ctx.fillStyle = '#71717a';
+    ctx.font = '16px "JetBrains Mono", monospace';
+    ctx.fillText('Simulate yours at: nlyield.io', 70, 550);
+    ctx.fillText(`Generated: ${new Date().toLocaleDateString()}`, 880, 550);
+
+    // Trigger download
+    const link = document.createElement('a');
+    link.download = `NLYield_Summary_${state.compound.years}Y_${state.lang}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast(state.lang === 'vi' ? '✓ Đã xuất ảnh tóm tắt (PNG)!' : '✓ Summary Card (PNG) Exported!');
+  }
+
+  // --- Bindings & Listeners ---
+  function setupEvents() {
+    // Saved Planning Scenarios Listeners
+    for (let s = 1; s <= 3; s++) {
+      const sBtn = document.getElementById(`slot-btn-${s}`);
+      if (sBtn) {
+        sBtn.addEventListener('click', () => loadScenario(s));
+      }
+    }
+
+    const saveScBtn = document.getElementById('btn-save-scenario');
+    if (saveScBtn) {
+      saveScBtn.addEventListener('click', saveCurrentScenario);
+    }
+
+    
+    // JSON Backup & Restore
+    const btnExpJson = document.getElementById('btn-export-json');
+    if (btnExpJson) btnExpJson.addEventListener('click', exportScenariosJSON);
+
+    const btnImpJson = document.getElementById('btn-import-json');
+    const fileImp = document.getElementById('file-import-scenarios');
+    if (btnImpJson && fileImp) {
+      btnImpJson.addEventListener('click', () => {
+        playTactileClick();
+        fileImp.click();
+      });
+      fileImp.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importScenariosJSON(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+    }
+
+    // Debt vs. Invest Arbitrage Modal Listeners
+    const btnOpenDebt = document.getElementById('btn-open-debt-modal');
+    if (btnOpenDebt) btnOpenDebt.addEventListener('click', openDebtModal);
+
+    const btnCloseDebt = document.getElementById('btn-close-debt-modal');
+    if (btnCloseDebt) btnCloseDebt.addEventListener('click', closeDebtModal);
+
+    const debtModal = document.getElementById('debt-arbitrage-modal');
+    if (debtModal) {
+      debtModal.addEventListener('click', (e) => {
+        if (e.target === debtModal) closeDebtModal();
+      });
+    }
+
+    // Debt Input Listeners
+    ['debt-in-balance', 'debt-in-apr', 'debt-in-minpmt', 'debt-in-budget', 'debt-in-apy', 'debt-in-years'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', renderDebtArbitrage);
+    });
+
+    // Debt Preset Buttons
+    document.querySelectorAll('.debt-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        document.getElementById('debt-in-balance').value = btn.dataset.balance;
+        document.getElementById('debt-in-apr').value = btn.dataset.apr;
+        document.getElementById('debt-in-minpmt').value = btn.dataset.min;
+        document.getElementById('debt-in-budget').value = btn.dataset.budget;
+        document.getElementById('debt-in-apy').value = btn.dataset.apy;
+        document.getElementById('debt-in-years').value = btn.dataset.years;
+        document.querySelectorAll('.debt-preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDebtArbitrage();
+      });
+    });
+
+    // Keyboard Esc closes modal
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('debt-arbitrage-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeDebtModal();
+        }
+        const curModal = document.getElementById('currency-modal');
+        if (curModal && !curModal.classList.contains('hidden')) {
+          closeCurrencyModal();
+        }
+      }
+    });
+
+    // Executive PDF Print Report
+    const printBtn = document.getElementById('btn-print-report');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        playTactileClick();
+        const dateEl = document.getElementById('print-date');
+        if (dateEl) {
+          dateEl.textContent = `${state.lang === 'vi' ? 'Thời điểm xuất' : 'Generated'}: ${new Date().toLocaleString()}`;
+        }
+        window.print();
+      });
+    }
+
+    // Tactile Sound Toggle
+    const soundBtn = document.getElementById('btn-sound-toggle');
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        localStorage.setItem('yieldlens_sound', state.soundEnabled.toString());
+        updateSoundUI();
+        if (state.soundEnabled) {
+          playTactileClick();
+          showToast(state.lang === 'vi' ? '🔊 Đã bật âm thanh cơ học' : '🔊 Mechanical Audio Enabled');
+        } else {
+          showToast(state.lang === 'vi' ? '🔇 Đã tắt âm thanh' : '🔇 Audio Muted');
+        }
+      });
+    }
+
+    // Global Language Selector
+    const globalLang = document.getElementById('global-lang-select');
+    if (globalLang) {
+      globalLang.addEventListener('change', (e) => {
+        playTactileClick();
+        applyLanguage(e.target.value);
+        const langName = e.target.options[e.target.selectedIndex].text;
+        showToast(`✓ Language: ${langName}`);
+      });
+    }
+
+    // Currency Modal Trigger, Close & Search
+    const curTrigger = document.getElementById('currency-trigger-btn');
+    if (curTrigger) curTrigger.addEventListener('click', openCurrencyModal);
+
+    const curClose = document.getElementById('btn-close-currency-modal');
+    if (curClose) curClose.addEventListener('click', closeCurrencyModal);
+
+    const curModal = document.getElementById('currency-modal');
+    if (curModal) {
+      curModal.addEventListener('click', (e) => {
+        if (e.target === curModal) closeCurrencyModal();
+      });
+    }
+
+    const curSearch = document.getElementById('currency-search-input');
+    if (curSearch) {
+      curSearch.addEventListener('input', (e) => {
+        renderCurrencyGrid(e.target.value);
+      });
+    }
+
+    // Line View / Allocation Donut View Switcher
+    const btnChartLine = document.getElementById('btn-chart-line');
+    if (btnChartLine) btnChartLine.addEventListener('click', () => setChartView('line'));
+
+    const btnChartDonut = document.getElementById('btn-chart-donut');
+    if (btnChartDonut) btnChartDonut.addEventListener('click', () => setChartView('donut'));
+
+    // Compounding Frequency Buttons
+    document.querySelectorAll('.freq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        const freq = parseInt(btn.dataset.freq, 10) || 12;
+        state.compound.frequency = freq;
+        document.querySelectorAll('.freq-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const badge = document.getElementById('effective-freq-badge');
+        if (badge) badge.textContent = btn.dataset.freqLabel || `${freq}x / yr`;
+        renderCompound();
+      });
+    });
+
+    // Volatility Bands Toggle
+    const volBtn = document.getElementById('btn-toggle-volatility');
+    if (volBtn) {
+      volBtn.addEventListener('click', () => {
+        playTactileClick();
+        state.compound.showVolatilityBands = !state.compound.showVolatilityBands;
+        renderCompound();
+        const msg = state.compound.showVolatilityBands
+          ? (state.lang === 'vi' ? '✓ Đã kích hoạt Dải biến động (Bull / Bear)' : '✓ Volatility Bands Activated (+20% / -20%)')
+          : (state.lang === 'vi' ? '✕ Đã ẩn Dải biến động' : '✕ Volatility Bands Hidden');
+        showToast(msg);
+      });
+    }
+
+    // Tab Navigation
+    function setTab(tabName) {
+      playTactileClick();
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const isMatch = b.dataset.tab === tabName;
+        b.classList.toggle('text-white', isMatch);
+        b.classList.toggle('border-white', isMatch);
+        b.classList.toggle('text-zinc-400', !isMatch);
+        b.classList.toggle('border-transparent', !isMatch);
+        b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+      const activeEl = document.getElementById(`tab-${tabName}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+
+      if (tabName === 'compound') renderCompound();
+      if (tabName === 'arena') renderArena();
+      if (tabName === 'dca') renderDCA();
+      if (tabName === 'fire') renderFIRE();
+      if (tabName === 'risk') renderRisk();
+      syncURL();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.addEventListener('click', () => setTab(b.dataset.tab));
+    });
+
+    // Hotkeys (1-5)
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === '1') setTab('compound');
+      if (e.key === '2') setTab('arena');
+      if (e.key === '3') setTab('dca');
+      if (e.key === '4') setTab('fire');
+      if (e.key === '5') setTab('risk');
+    });
+
+    // Slider Pair Sync Helper with Tactile Audio
+    function linkSlider(inputId, rangeId, obj, key, renderFn) {
+      const inp = document.getElementById(inputId);
+      const rng = document.getElementById(rangeId);
+      if (!inp || !rng) return;
+      inp.value = obj[key];
+      rng.value = obj[key];
+      const sync = (v, isDragging) => {
+        obj[key] = parseFloat(v) || 0;
+        inp.value = v;
+        rng.value = v;
+        rng.setAttribute('aria-valuenow', v);
+        if (isDragging) playSliderTick();
+        renderFn();
+      };
+      inp.addEventListener('input', e => sync(e.target.value, false));
+      rng.addEventListener('input', e => sync(e.target.value, true));
+    }
+
+    linkSlider('in-principal', 'rng-principal', state.compound, 'initialDeposit', renderCompound);
+    linkSlider('in-monthly', 'rng-monthly', state.compound, 'monthlyDeposit', renderCompound);
+    linkSlider('in-rate', 'rng-rate', state.compound, 'annualRate', renderCompound);
+    linkSlider('in-years', 'rng-years', state.compound, 'years', renderCompound);
+    linkSlider('in-inf', 'rng-inf', state.compound, 'inflationRate', renderCompound);
+    linkSlider('in-tax', 'rng-tax', state.compound, 'taxRate', renderCompound);
+
+    // Tax Drag Presets
+    document.querySelectorAll('.tax-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        const val = parseFloat(btn.dataset.tax);
+        if (!isNaN(val)) {
+          state.compound.taxRate = val;
+          document.getElementById('in-tax').value = val;
+          document.getElementById('rng-tax').value = val;
+          document.querySelectorAll('.tax-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCompound();
+        }
+      });
+    });
+
+    // Arena Slider Sync
+    linkSlider('arena-in-monthly', 'arena-rng-monthly', state.arena, 'monthly', renderArena);
+    linkSlider('arena-in-years', 'arena-rng-years', state.arena, 'years', renderArena);
+
+    // Arena Asset A Selection & Custom Builder
+    const selectA = document.getElementById('arena-select-a');
+    const customBoxA = document.getElementById('arena-custom-a-box');
+    const customNameA = document.getElementById('arena-custom-a-name');
+    const customRateA = document.getElementById('arena-custom-a-rate');
+
+    selectA.addEventListener('change', (e) => {
+      playTactileClick();
+      if (e.target.value === 'custom') {
+        customBoxA.classList.remove('hidden');
+        state.arena.assetA = {
+          name: customNameA.value || 'Custom Asset A',
+          rate: parseFloat(customRateA.value) || 12.0,
+          color: '#3b82f6',
+          isCustom: true
+        };
+      } else {
+        customBoxA.classList.add('hidden');
+        const m = {
+          spx: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
+          hysa: { name: 'Cash / High-Yield', rate: 4.5, color: '#10b981', isCustom: false },
+          gold: { name: 'Physical Gold', rate: 7.8, color: '#eab308', isCustom: false }
+        };
+        if (m[e.target.value]) {
+          state.arena.assetA = m[e.target.value];
+        }
+      }
+      renderArena();
+    });
+
+    customNameA.addEventListener('input', (e) => {
+      if (selectA.value === 'custom') {
+        state.arena.assetA.name = e.target.value || 'Custom Asset A';
+        renderArena();
+      }
+    });
+
+    customRateA.addEventListener('input', (e) => {
+      if (selectA.value === 'custom') {
+        state.arena.assetA.rate = parseFloat(e.target.value) || 0;
+        renderArena();
+      }
+    });
+
+    // Arena Asset B Selection & Custom Builder
+    const selectB = document.getElementById('arena-select-b');
+    const customBoxB = document.getElementById('arena-custom-b-box');
+    const customNameB = document.getElementById('arena-custom-b-name');
+    const customRateB = document.getElementById('arena-custom-b-rate');
+
+    selectB.addEventListener('change', (e) => {
+      playTactileClick();
+      if (e.target.value === 'custom') {
+        customBoxB.classList.remove('hidden');
+        state.arena.assetB = {
+          name: customNameB.value || 'Custom Asset B',
+          rate: parseFloat(customRateB.value) || 18.5,
+          color: '#f59e0b',
+          isCustom: true
+        };
+      } else {
+        customBoxB.classList.add('hidden');
+        const m = {
+          btc: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false },
+          eth: { name: 'Ethereum Staking', rate: 22.0, color: '#a855f7', isCustom: false },
+          growth: { name: 'Tech/Growth Stock', rate: 16.5, color: '#06b6d4', isCustom: false }
+        };
+        if (m[e.target.value]) {
+          state.arena.assetB = m[e.target.value];
+        }
+      }
+      renderArena();
+    });
+
+    customNameB.addEventListener('input', (e) => {
+      if (selectB.value === 'custom') {
+        state.arena.assetB.name = e.target.value || 'Custom Asset B';
+        renderArena();
+      }
+    });
+
+    customRateB.addEventListener('input', (e) => {
+      if (selectB.value === 'custom') {
+        state.arena.assetB.rate = parseFloat(e.target.value) || 0;
+        renderArena();
+      }
+    });
+
+    // FIRE Inputs
+    ['fire-in-expense', 'fire-in-networth', 'fire-in-savings', 'fire-in-growth', 'fire-in-swr'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        state.fire.monthlyExpense = parseFloat(document.getElementById('fire-in-expense').value) || 0;
+        state.fire.currentNetWorth = parseFloat(document.getElementById('fire-in-networth').value) || 0;
+        state.fire.monthlySavings = parseFloat(document.getElementById('fire-in-savings').value) || 0;
+        state.fire.growthRate = parseFloat(document.getElementById('fire-in-growth').value) || 0;
+        state.fire.swr = parseFloat(document.getElementById('fire-in-swr').value) || 4.0;
+        renderFIRE();
+      });
+    });
+
+    // Preset Buttons
+    document.querySelectorAll('.pill-btn[data-field]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        const field = btn.dataset.field;
+        const val = btn.dataset.val;
+        if (field && val !== undefined) {
+          state.compound[field] = parseFloat(val);
+          const inputMap = { initialDeposit: 'principal', monthlyDeposit: 'monthly', annualRate: 'rate', years: 'years', inflationRate: 'inf' };
+          const baseName = inputMap[field];
+          document.getElementById(`in-${baseName}`).value = val;
+          document.getElementById(`rng-${baseName}`).value = val;
+          btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCompound();
+        }
+      });
+    });
+
+    // Quick Asset Selector for DCA (Loads Live API Price)
+    document.querySelectorAll('.asset-quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        const symbol = btn.dataset.symbol;
+        if (state.prices[symbol]) {
+          const p = state.prices[symbol].price;
+          state.dca.entryPrice = p;
+          state.dca.targetPrice = Math.round(p * 1.8);
+          document.getElementById('dca-in-start').value = Math.round(p);
+          document.getElementById('dca-in-target').value = Math.round(p * 1.8);
+          renderDCA();
+          const loadedMsg = state.lang === 'vi' ? `✓ Đã tải giá ${symbol}:` : `✓ Loaded Live ${symbol} Price:`;
+          showToast(`${loadedMsg} $${Math.round(p).toLocaleString()}`);
+        }
+      });
+    });
+
+    // DCA Inputs & Frequency Change Listener
+    const freqEl = document.getElementById('dca-select-freq');
+    if (freqEl) {
+      freqEl.addEventListener('change', (e) => {
+        playTactileClick();
+        state.dca.frequency = e.target.value;
+        renderDCA();
+      });
+    }
+
+    ['dca-in-amount', 'dca-in-years', 'dca-in-start', 'dca-in-target'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          state.dca.amount = parseFloat(document.getElementById('dca-in-amount').value) || 0;
+          state.dca.years = parseFloat(document.getElementById('dca-in-years').value) || 0;
+          state.dca.entryPrice = parseFloat(document.getElementById('dca-in-start').value) || 0;
+          state.dca.targetPrice = parseFloat(document.getElementById('dca-in-target').value) || 0;
+          renderDCA();
+        });
+      }
+    });
+
+    // Risk Inputs
+    ['risk-in-balance', 'risk-in-pct', 'risk-in-entry', 'risk-in-sl', 'risk-in-tp'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          state.risk.balance = parseFloat(document.getElementById('risk-in-balance').value) || 0;
+          state.risk.riskPercent = parseFloat(document.getElementById('risk-in-pct').value) || 0;
+          state.risk.entry = parseFloat(document.getElementById('risk-in-entry').value) || 0;
+          state.risk.stopLoss = parseFloat(document.getElementById('risk-in-sl').value) || 0;
+          state.risk.takeProfit = parseFloat(document.getElementById('risk-in-tp').value) || 0;
+          renderRisk();
+        });
+      }
+    });
+
+    // Export CSV
+    document.getElementById('btn-export').addEventListener('click', () => {
+      playTactileClick();
+      const data = computeCompound();
+      let csv = "Year,Deposited,Nominal,AfterTaxNet,RealValue,Profit,TaxDrag,InflationLost\n";
+      data.forEach(r => {
+        csv += `${r.year},${r.deposited.toFixed(2)},${r.nominal.toFixed(2)},${r.afterTax.toFixed(2)},${r.real.toFixed(2)},${r.profit.toFixed(2)},${r.taxLost.toFixed(2)},${r.inflationLost.toFixed(2)}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `NLYield_Schedule_${state.compound.years}Y_Tax${state.compound.taxRate}pct.csv`;
+      link.click();
+      showToast(state.lang === 'vi' ? '✓ Đã tải file lịch trình (CSV)!' : '✓ Schedule CSV Downloaded!');
+    });
+
+    // Copy Link
+    document.getElementById('btn-share').addEventListener('click', () => {
+      playTactileClick();
+      syncURL();
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast(state.lang === 'vi' ? '✓ Đã sao chép liên kết vào clipboard!' : '✓ Shareable URL Copied!');
+      });
+    });
+
+    // Export PNG Social Card
+    document.getElementById('btn-export-png').addEventListener('click', exportSocialCardPNG);
+
+    // Mobile Tooltip tap toggle support
+    document.querySelectorAll('.tooltip-wrap').forEach(wrap => {
+      wrap.addEventListener('click', (e) => {
+        if (document.activeElement === wrap) {
+          wrap.blur();
+        } else {
+          wrap.focus();
+        }
+      });
+    });
+
+    // PWA Install Event
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = document.getElementById('btn-install-pwa');
+      if (installBtn) installBtn.classList.remove('hidden');
+    });
+
+    const installBtn = document.getElementById('btn-install-pwa');
+    if (installBtn) {
+      installBtn.addEventListener('click', () => {
+        playTactileClick();
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then((choice) => {
+            if (choice.outcome === 'accepted') {
+              installBtn.classList.add('hidden');
+            }
+            deferredInstallPrompt = null;
+          });
+        }
+      });
+    }
+  }
+
+  // --- Init ---
+  window.addEventListener('DOMContentLoaded', () => {
+    // PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration error', err));
+    }
+
+    setupEvents();
+    applyLanguage(state.lang);
+    updateSoundUI();
+
+    // Init Currency Trigger button and modal grid
+    const symEl = document.getElementById('currency-trigger-symbol');
+    const codeEl = document.getElementById('currency-trigger-code');
+    if (symEl) symEl.textContent = state.currencySymbol;
+    if (codeEl) codeEl.textContent = state.currency;
+    renderCurrencyGrid('');
+
+    fetchLiveMarketData();
+    updateSlotLabels();
+    fetchLiveForexRates();
+    setInterval(fetchLiveForexRates, 300000); // Live Forex updates every 5 min
+
+    // Re-fetch live tickers every 60s
+    setInterval(fetchLiveMarketData, 60000);
+  });
+
+})();

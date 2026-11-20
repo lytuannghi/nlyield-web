@@ -1,0 +1,17 @@
+{
+  "name": "NLYield — Financial Workstation",
+  "short_name": "NLYield",
+  "description": "Minimalist precision-first financial calculator & investment simulator.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
