@@ -257,7 +257,22 @@
       tip_risk_sl: "The price at which you cut the loss to strictly enforce your maximum risk dollar cap.",
       tip_risk_tp: "The price objective where you exit to harvest profits.",
       tip_rr: "Asymmetry ratio comparing maximum risk to expected upside reward. A 1:2 ratio means risking $1 to make $2.",
-      tip_be_win: "The mathematical minimum percentage of trades you must win at this Risk:Reward ratio to avoid capital loss (1 ÷ (1 + R:R))."
+      tip_be_win: "The mathematical minimum percentage of trades you must win at this Risk:Reward ratio to avoid capital loss (1 ÷ (1 + R:R)).",
+      mpt_blend_apy: "Blended Expected APY",
+      mpt_sharpe: "Blended Sharpe Ratio",
+      mpt_div_alpha: "Diversification Alpha",
+      mpt_terminal_val: "Blended Nest Egg",
+      gk_target_num: "GK Nest Egg Required",
+      gk_capital_saved: "Capital Saved vs 4%",
+      gk_upper_guard: "Cut Guardrail (+20%)",
+      gk_lower_guard: "Bonus Guardrail (-20%)",
+      risk_winrate: "Strategy Win Rate (%)",
+      risk_winrate_sub: "Powers Kelly Criterion & Risk of Ruin",
+      kelly_half: "Half Kelly (Standard)",
+      kelly_alloc: "Half Kelly Dollar Cap",
+      kelly_quarter: "Quarter Kelly (Safe)",
+      risk_ror_label: "Asymptotic Ruin (RoR)",
+      btn_research: "20 Papers"
     },
     vi: {
       tab_lifestage: "Vòng Đời Tài Chính",
@@ -508,7 +523,22 @@
       donut_compound: "Lãi kép sinh ra",
       donut_inflation: "Mất giá do lạm phát",
       donut_tax: "Hao hụt thuế",
-      nominal_pool: "Tổng quy mô"
+      nominal_pool: "Tổng quy mô",
+      mpt_blend_apy: "Lãi suất kỳ vọng bình quân",
+      mpt_sharpe: "Tỷ số Sharpe danh mục",
+      mpt_div_alpha: "Hệ số phân tán rủi ro",
+      mpt_terminal_val: "Tài sản tích lũy bình quân",
+      gk_target_num: "Mục tiêu vốn theo Guyton-Klinger",
+      gk_capital_saved: "Tiết kiệm vốn so với quy tắc 4%",
+      gk_upper_guard: "Ngưỡng cắt giảm (+20%)",
+      gk_lower_guard: "Ngưỡng thưởng thêm (-20%)",
+      risk_winrate: "Tỷ lệ thắng lịch sử (%)",
+      risk_winrate_sub: "Định lượng tiêu chuẩn Kelly & Nguy cơ cháy vốn",
+      kelly_half: "Kelly chuẩn (Half Kelly)",
+      kelly_alloc: "Hạn mức vốn Half Kelly",
+      kelly_quarter: "Kelly thận trọng (1/4 Kelly)",
+      risk_ror_label: "Nguy cơ cháy vốn (RoR)",
+      btn_research: "20 Bài Báo"
     },
     es: {
       tab_compound: "Interés Compuesto",
@@ -911,7 +941,8 @@
       riskPercent: 1.5,
       entry: 94500,
       stopLoss: 91000,
-      takeProfit: 108000
+      takeProfit: 108000,
+      winRate: 55
     },
     realestate: {
       propertyValue: 350000,
@@ -2154,6 +2185,58 @@
     const roiA = totalInvested > 0 ? ((valA - totalInvested) / totalInvested) * 100 : 0;
     const roiB = totalInvested > 0 ? ((valB - totalInvested) / totalInvested) * 100 : 0;
 
+    // --- Markowitz Modern Portfolio Theory (Nobel Prize 1990) Analytical Tangency ---
+    const getAssetVol = (name, rate) => {
+      const n = (name || '').toLowerCase();
+      if (n.includes('btc') || n.includes('bitcoin')) return 0.52;
+      if (n.includes('eth') || n.includes('ethereum')) return 0.65;
+      if (n.includes('spx') || n.includes('s&p') || n.includes('500')) return 0.155;
+      if (n.includes('hysa') || n.includes('savings') || n.includes('cash')) return 0.008;
+      if (n.includes('gold')) return 0.14;
+      if (n.includes('tech') || n.includes('growth')) return 0.24;
+      return Math.max(0.05, Math.min(1.2, Math.abs(rate) / 100 * 1.25));
+    };
+
+    const volA = getAssetVol(state.arena.assetA.name, rateA);
+    const volB = getAssetVol(state.arena.assetB.name, rateB);
+    const rf = 0.04; // 4.0% risk-free cash benchmark
+    const decA = rateA / 100;
+    const decB = rateB / 100;
+
+    let rho = 0.20; // Standard empirical cross-asset correlation
+    if (volA <= 0.02 || volB <= 0.02) rho = 0.01;
+    else if ((volA > 0.4 && volB < 0.25) || (volB > 0.4 && volA < 0.25)) rho = 0.25;
+
+    const exA = Math.max(-0.2, decA - rf);
+    const exB = Math.max(-0.2, decB - rf);
+
+    let weightA = 0.5;
+    const numMPT = exA * (volB ** 2) - exB * volA * volB * rho;
+    const denMPT = exA * (volB ** 2) + exB * (volA ** 2) - (exA + exB) * volA * volB * rho;
+
+    if (Math.abs(denMPT) > 0.0001 && isFinite(numMPT / denMPT)) {
+      weightA = Math.max(0.05, Math.min(0.95, numMPT / denMPT));
+    } else {
+      weightA = decA + decB > 0 ? Math.max(0.1, Math.min(0.9, decA / (decA + decB))) : 0.5;
+    }
+    const weightB = 1 - weightA;
+
+    const blendRateDec = weightA * decA + weightB * decB;
+    const blendRatePct = blendRateDec * 100;
+    const blendVolDec = Math.sqrt(Math.max(0.0001, (weightA ** 2) * (volA ** 2) + (weightB ** 2) * (volB ** 2) + 2 * weightA * weightB * volA * volB * rho));
+    const weightedVolDec = weightA * volA + weightB * volB;
+    const divAlphaPct = Math.max(0, (weightedVolDec - blendVolDec) * 100);
+    const sharpeRatio = blendVolDec > 0 ? (blendRateDec - rf) / blendVolDec : 0;
+
+    // Simulate 10-year terminal wealth for the Markowitz blend
+    let valBlend = 0;
+    const rBlendMonthly = blendRateDec / 12;
+    for (let yr = 1; yr <= t; yr++) {
+      for (let m = 0; m < 12; m++) {
+        valBlend = (valBlend + PMT) * (1 + rBlendMonthly);
+      }
+    }
+
     return {
       totalInvested: isFinite(totalInvested) ? totalInvested : 0,
       valA: isFinite(valA) ? valA : 0,
@@ -2162,7 +2245,16 @@
       percentLead,
       roiA: isFinite(roiA) ? roiA : 0,
       roiB: isFinite(roiB) ? roiB : 0,
-      yearsData
+      yearsData,
+      mpt: {
+        weightA: Math.round(weightA * 100),
+        weightB: Math.round(weightB * 100),
+        blendRatePct: isFinite(blendRatePct) ? blendRatePct : 0,
+        blendVolPct: isFinite(blendVolDec * 100) ? blendVolDec * 100 : 0,
+        divAlphaPct: isFinite(divAlphaPct) ? divAlphaPct : 0,
+        sharpeRatio: isFinite(sharpeRatio) ? sharpeRatio : 0,
+        valBlend: isFinite(valBlend) ? valBlend : 0
+      }
     };
   }
 
@@ -2273,6 +2365,43 @@
       progressPercent = 100;
     }
 
+    // --- Guyton-Klinger Dynamic Guardrails SWR (Morningstar 2024 / Guyton & Klinger 2006) ---
+    const gkInitialSWR = 5.2; // 5.2% Initial SWR benchmark
+    const gkFireNumber = annualExpense > 0 ? (annualExpense / (gkInitialSWR / 100)) : 0;
+    const capitalSavedGK = Math.max(0, fireNumber - gkFireNumber);
+
+    // Calculate months to reach gkFireNumber
+    let monthsGK = 0;
+    let simCurGK = Math.max(0, state.fire.currentNetWorth || 0);
+    if (gkFireNumber > 0 && simCurGK < gkFireNumber) {
+      while (simCurGK < gkFireNumber && monthsGK < maxMonths) {
+        simCurGK = (simCurGK + pmt) * (1 + monthlyRate);
+        monthsGK++;
+      }
+    }
+    const yearsToGK = (monthsGK / 12);
+    const yearsSavedGK = Math.max(0, yearsToFIRE - yearsToGK);
+
+    const upperCutThreshold = gkInitialSWR * 1.20; // 6.24%
+    const lowerBonusThreshold = gkInitialSWR * 0.80; // 4.16%
+    const currentWR = current > 0 ? (annualExpense / current) * 100 : 0;
+
+    let gkStatus = 'Equilibrium';
+    let gkStatusColor = 'text-emerald-400';
+    if (current <= 0) {
+      gkStatus = state.lang === 'vi' ? 'Chưa khởi động: Bắt đầu tích lũy để kích hoạt hành lang bảo toàn.' : 'Pre-Accumulation: Fund portfolio to activate dynamic corridor.';
+      gkStatusColor = 'text-zinc-400';
+    } else if (currentWR > upperCutThreshold) {
+      gkStatus = state.lang === 'vi' ? 'Cảnh báo Bảo toàn: Tỷ lệ rút > 6.24%. Cắt giảm 10% chi tiêu để triệt tiêu Sequence Risk.' : 'Preservation Alert: WR > 6.24%. Cut spending 10% to eliminate Sequence of Returns Risk.';
+      gkStatusColor = 'text-rose-400';
+    } else if (currentWR < lowerBonusThreshold) {
+      gkStatus = state.lang === 'vi' ? 'Vùng Thịnh vượng: Tỷ lệ rút < 4.16%. Thặng dư dồi dào, an tâm tăng chi tiêu +10%!' : 'Prosperity Zone: WR < 4.16%. Excess buffer! Safely raise annual lifestyle spending +10%.';
+      gkStatusColor = 'text-cyan-400';
+    } else {
+      gkStatus = state.lang === 'vi' ? 'Hành lang Tối ưu: Nằm trong biên độ 4.16% - 6.24%. An toàn bền vững.' : 'Optimal Corridor: Operating safely within 4.16% - 6.24% dynamic guardrails.';
+      gkStatusColor = 'text-emerald-400';
+    }
+
     return {
       fireNumber: isFinite(fireNumber) ? fireNumber : 0,
       leanFIRE: isFinite(leanFIRE) ? leanFIRE : 0,
@@ -2281,7 +2410,18 @@
       isAchieved,
       targetYear,
       progressPercent: isFinite(progressPercent) ? progressPercent : 0,
-      projection
+      projection,
+      gk: {
+        initialSWR: gkInitialSWR,
+        gkFireNumber: isFinite(gkFireNumber) ? gkFireNumber : 0,
+        capitalSavedGK: isFinite(capitalSavedGK) ? capitalSavedGK : 0,
+        yearsSavedGK: isFinite(yearsSavedGK) ? yearsSavedGK : 0,
+        upperCutThreshold,
+        lowerBonusThreshold,
+        currentWR: isFinite(currentWR) ? currentWR : 0,
+        gkStatus,
+        gkStatusColor
+      }
     };
   }
 
@@ -2303,13 +2443,52 @@
     const rr = slDist > 0 ? tpDist / slDist : 0;
     const breakeven = rr > 0 ? (1 / (1 + rr)) * 100 : 50;
 
+    // --- Kelly Criterion & Asymptotic Risk of Ruin Engine (Kelly 1956 / Thorp 2011) ---
+    const winRate = Math.max(1, Math.min(99, state.risk.winRate || 55));
+    const p = winRate / 100;
+    const q = 1 - p;
+    const b = rr; // Payoff ratio
+
+    let fullKelly = 0;
+    if (b > 0) {
+      fullKelly = (b * p - q) / b;
+    }
+    const fullKellyPct = Math.max(0, fullKelly * 100);
+    const halfKellyPct = fullKellyPct / 2;
+    const quarterKellyPct = fullKellyPct / 4;
+    const halfKellyCap = bal * (halfKellyPct / 100);
+
+    // Mathematical Edge & Asymptotic Risk of Ruin
+    const edge = p * b - q;
+    let riskOfRuinPct = 0;
+    if (edge <= 0) {
+      riskOfRuinPct = 100;
+    } else {
+      const unitsOfRisk = maxLoss > 0 ? bal / maxLoss : 100;
+      const baseRatio = Math.max(0, (1 - edge) / (1 + edge));
+      if (baseRatio > 0 && baseRatio < 1) {
+        riskOfRuinPct = Math.min(100, Math.max(0, Math.pow(baseRatio, Math.min(50, unitsOfRisk)) * 100));
+      } else {
+        riskOfRuinPct = 0;
+      }
+    }
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
       notional: isFinite(notional) ? notional : 0,
       reward: isFinite(reward) ? reward : 0,
       rr: isFinite(rr) ? rr : 0,
-      breakeven: isFinite(breakeven) ? breakeven : 50
+      breakeven: isFinite(breakeven) ? breakeven : 50,
+      kelly: {
+        winRate,
+        fullKellyPct: isFinite(fullKellyPct) ? fullKellyPct : 0,
+        halfKellyPct: isFinite(halfKellyPct) ? halfKellyPct : 0,
+        quarterKellyPct: isFinite(quarterKellyPct) ? quarterKellyPct : 0,
+        halfKellyCap: isFinite(halfKellyCap) ? halfKellyCap : 0,
+        edgePct: isFinite(edge * 100) ? edge * 100 : 0,
+        riskOfRuinPct: isFinite(riskOfRuinPct) ? riskOfRuinPct : 0
+      }
     };
   }
 
@@ -2991,6 +3170,32 @@
       winnerEl.className = 'text-blue-400 font-mono text-xs font-semibold';
     }
 
+    // Markowitz MPT Tangency Updates
+    const mptWeightsEl = document.getElementById('arena-mpt-weights');
+    if (mptWeightsEl && res.mpt) {
+      mptWeightsEl.textContent = `${res.mpt.weightA}% ${state.arena.assetA.name} / ${res.mpt.weightB}% ${state.arena.assetB.name}`;
+      const barA = document.getElementById('arena-mpt-bar-a');
+      const barB = document.getElementById('arena-mpt-bar-b');
+      if (barA) barA.style.width = `${res.mpt.weightA}%`;
+      if (barB) barB.style.width = `${res.mpt.weightB}%`;
+
+      const retEl = document.getElementById('arena-mpt-blend-return');
+      if (retEl) retEl.textContent = `${res.mpt.blendRatePct.toFixed(1)}%`;
+
+      const sharpeEl = document.getElementById('arena-mpt-sharpe');
+      if (sharpeEl) sharpeEl.textContent = res.mpt.sharpeRatio.toFixed(2);
+
+      const alphaEl = document.getElementById('arena-mpt-div-alpha');
+      const volCutText = state.lang === 'vi' ? 'Giảm biến động' : 'Vol Cut';
+      if (alphaEl) alphaEl.textContent = `+${res.mpt.divAlphaPct.toFixed(1)}% ${volCutText}`;
+
+      const blendValEl = document.getElementById('arena-mpt-val-blend');
+      if (blendValEl) {
+        blendValEl.textContent = formatCurrency(res.mpt.valBlend);
+        blendValEl.title = formatFullCurrency(res.mpt.valBlend);
+      }
+    }
+
     renderArenaChart(res.yearsData);
     syncURL();
   }
@@ -3108,6 +3313,39 @@
 
     document.getElementById('fire-lean-val').textContent = formatCurrency(res.leanFIRE);
     document.getElementById('fire-fat-val').textContent = formatCurrency(res.fatFIRE);
+
+    // Guyton-Klinger Dynamic Guardrails Elements
+    const gkTargetEl = document.getElementById('fire-gk-target');
+    if (gkTargetEl && res.gk) {
+      gkTargetEl.textContent = formatCurrency(res.gk.gkFireNumber);
+      gkTargetEl.title = formatFullCurrency(res.gk.gkFireNumber);
+
+      const gkSavedEl = document.getElementById('fire-gk-saved');
+      if (gkSavedEl) {
+        gkSavedEl.textContent = formatCurrency(res.gk.capitalSavedGK);
+        gkSavedEl.title = `${formatFullCurrency(res.gk.capitalSavedGK)} (${res.gk.yearsSavedGK.toFixed(1)} ${state.lang === 'vi' ? 'năm sớm hơn' : 'years sooner'})`;
+      }
+
+      const gkUpperEl = document.getElementById('fire-gk-upper');
+      if (gkUpperEl) gkUpperEl.textContent = `${res.gk.upperCutThreshold.toFixed(2)}%`;
+
+      const gkLowerEl = document.getElementById('fire-gk-lower');
+      if (gkLowerEl) gkLowerEl.textContent = `${res.gk.lowerBonusThreshold.toFixed(2)}%`;
+
+      const gkStatusEl = document.getElementById('fire-gk-status');
+      if (gkStatusEl) {
+        gkStatusEl.textContent = res.gk.gkStatus;
+        gkStatusEl.className = `${res.gk.gkStatusColor} font-medium`;
+      }
+
+      const gkCurWrEl = document.getElementById('fire-gk-cur-wr');
+      if (gkCurWrEl) gkCurWrEl.textContent = `${res.gk.currentWR.toFixed(2)}% WR`;
+
+      const gkBadgeEl = document.getElementById('fire-gk-swr-badge');
+      if (gkBadgeEl) {
+        gkBadgeEl.textContent = state.lang === 'vi' ? '5.2% SWR Ban Đầu (+30% Chi Tiêu)' : '5.2% Initial SWR (+30% Spending)';
+      }
+    }
 
     renderFIREChart(res.projection, res.fireNumber);
     syncURL();
@@ -3650,6 +3888,40 @@
     document.getElementById('risk-notional').textContent = formatCurrency(res.notional);
     document.getElementById('risk-rr').textContent = `1 : ${res.rr.toFixed(2)}`;
     document.getElementById('risk-breakeven').textContent = `${res.breakeven.toFixed(1)}%`;
+
+    // Kelly Criterion & Risk of Ruin Updates
+    const halfKellyEl = document.getElementById('risk-kelly-half');
+    if (halfKellyEl && res.kelly) {
+      halfKellyEl.textContent = `${res.kelly.halfKellyPct.toFixed(1)}%`;
+      
+      const allocEl = document.getElementById('risk-kelly-alloc');
+      if (allocEl) {
+        allocEl.textContent = formatCurrency(res.kelly.halfKellyCap);
+        allocEl.title = formatFullCurrency(res.kelly.halfKellyCap);
+      }
+
+      const qtrEl = document.getElementById('risk-kelly-quarter');
+      if (qtrEl) qtrEl.textContent = `${res.kelly.quarterKellyPct.toFixed(1)}%`;
+
+      const rorEl = document.getElementById('risk-ror');
+      if (rorEl) {
+        rorEl.textContent = `${res.kelly.riskOfRuinPct.toFixed(1)}%`;
+        if (res.kelly.riskOfRuinPct > 5) {
+          rorEl.className = 'text-xs font-semibold text-rose-400 font-num';
+        } else if (res.kelly.riskOfRuinPct > 0.5) {
+          rorEl.className = 'text-xs font-semibold text-amber-400 font-num';
+        } else {
+          rorEl.className = 'text-xs font-semibold text-emerald-400 font-num';
+        }
+      }
+
+      const edgeEl = document.getElementById('risk-edge');
+      if (edgeEl) {
+        edgeEl.textContent = `Edge: ${res.kelly.edgePct >= 0 ? '+' : ''}${res.kelly.edgePct.toFixed(1)}%`;
+        edgeEl.className = `${res.kelly.edgePct >= 0 ? 'text-purple-300' : 'text-rose-400'} text-[11px] font-semibold`;
+      }
+    }
+
     syncURL();
   }
 
@@ -4449,6 +4721,22 @@
       }
     });
 
+    const riskInWinRate = document.getElementById('risk-in-winrate');
+    const riskRngWinRate = document.getElementById('risk-rng-winrate');
+    if (riskInWinRate && riskRngWinRate) {
+      riskInWinRate.addEventListener('input', () => {
+        const val = parseFloat(riskInWinRate.value) || 55;
+        state.risk.winRate = Math.max(1, Math.min(99, val));
+        riskRngWinRate.value = state.risk.winRate;
+        renderRisk();
+      });
+      riskRngWinRate.addEventListener('input', () => {
+        state.risk.winRate = parseFloat(riskRngWinRate.value) || 55;
+        riskInWinRate.value = state.risk.winRate;
+        renderRisk();
+      });
+    }
+
     // Export CSV
     document.getElementById('btn-export').addEventListener('click', () => {
       playTactileClick();
@@ -4724,6 +5012,7 @@
       { trigger: 'btn-footer-tip', modal: 'tip-modal', close: 'btn-close-tip' },
       { trigger: 'btn-footer-privacy', modal: 'privacy-modal', close: 'btn-close-privacy' },
       { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' },
+      { trigger: 'btn-open-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' },
       { trigger: 'btn-footer-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' }
     ];
 
