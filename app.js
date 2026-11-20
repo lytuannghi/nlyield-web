@@ -3668,13 +3668,47 @@
     }
   }
 
+  function showCopilotTyping() {
+    const container = document.getElementById('ai-copilot-messages');
+    if (!container) return;
+    const existing = document.getElementById('ai-copilot-typing-bubble');
+    if (existing) existing.remove();
+
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'ai-copilot-typing-bubble';
+    typingDiv.className = 'flex gap-2.5 items-center py-1';
+    typingDiv.innerHTML = `
+      <div class="w-6 h-6 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">🤖</div>
+      <div class="bg-[#15151c] border border-zinc-800 rounded-xl px-3 py-2 text-zinc-400 text-xs flex items-center gap-2">
+        <span class="flex gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 150ms"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 300ms"></span>
+        </span>
+        <span class="text-[11px] font-mono text-zinc-500">Copilot analyzing...</span>
+      </div>
+    `;
+    container.appendChild(typingDiv);
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function hideCopilotTyping() {
+    const existing = document.getElementById('ai-copilot-typing-bubble');
+    if (existing) existing.remove();
+  }
+
   function processAiCopilotCommand(input) {
     const raw = input.trim();
     if (!raw) return;
 
     appendAiMessage('user', raw);
+    showCopilotTyping();
 
-    const lower = raw.toLowerCase();
+    // Async execution ensures zero lag & instant UI feedback
+    setTimeout(() => {
+      hideCopilotTyping();
+
+      const lower = raw.toLowerCase();
     const actionsTaken = [];
     let responseText = '';
 
@@ -3791,7 +3825,8 @@
       • To model compound growth: Select <strong>Compound</strong> tab or ask for target wealth.<br>
       • All workstations are synchronized with live FX and Binance feeds.`;
     actionsTaken.push('Heuristic Guidance');
-    appendAiMessage('ai', responseText, actionsTaken);
+      appendAiMessage('ai', responseText, actionsTaken);
+    }, 120);
   }
 
   function setupEvents() {
@@ -4572,6 +4607,111 @@
         if (text) {
           processAiCopilotCommand(text);
           aiInput.value = '';
+          playTactileClick();
+        }
+      });
+    }
+
+    
+    // Investing.com Style Timeframe Horizon Buttons (Compound Tab)
+    document.querySelectorAll('.compound-tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.compound-tf-btn').forEach(b => {
+          b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+        btn.classList.remove('text-zinc-400');
+
+        const yrs = btn.dataset.years;
+        const yearsSlider = document.getElementById('years');
+        const yearsIn = document.getElementById('years-in');
+        if (yrs === 'all') {
+          if (yearsSlider) yearsSlider.value = 30;
+          if (yearsIn) yearsIn.value = 30;
+        } else {
+          const val = parseInt(yrs, 10);
+          if (yearsSlider) yearsSlider.value = val;
+          if (yearsIn) yearsIn.value = val;
+        }
+        if (typeof computeCompound === 'function') computeCompound();
+        playTactileClick();
+      });
+    });
+
+    // Life Navigator Stage Quick Jump Buttons
+    document.querySelectorAll('.lifestage-tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.lifestage-tf-btn').forEach(b => {
+          b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+        btn.classList.remove('text-zinc-400');
+
+        const stg = btn.dataset.stage;
+        const ageSlider = document.getElementById('life-range-age');
+        const freeSlider = document.getElementById('life-range-freedom');
+
+        if (stg === '1') {
+          if (ageSlider) ageSlider.value = 18;
+          if (freeSlider) freeSlider.value = 25;
+        } else if (stg === '2') {
+          if (ageSlider) ageSlider.value = 25;
+          if (freeSlider) freeSlider.value = 45;
+        } else if (stg === '3') {
+          if (ageSlider) ageSlider.value = 46;
+          if (freeSlider) freeSlider.value = 60;
+        } else if (stg === '4') {
+          if (ageSlider) ageSlider.value = 60;
+          if (freeSlider) freeSlider.value = 75;
+        } else {
+          if (ageSlider) ageSlider.value = 24;
+          if (freeSlider) freeSlider.value = 55;
+        }
+        if (ageSlider) ageSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        if (freeSlider) freeSlider.dispatchEvent(new Event('input', { bubbles: true }));
+        if (typeof computeLifeStage === 'function') computeLifeStage();
+        playTactileClick();
+      });
+    });
+
+    // DCA Timeframe Horizon Buttons
+    document.querySelectorAll('.dca-tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dca-tf-btn').forEach(b => {
+          b.classList.remove('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+          b.classList.add('text-zinc-400');
+        });
+        btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
+        btn.classList.remove('text-zinc-400');
+
+        const m = parseInt(btn.dataset.months, 10);
+        const dcaMonthsIn = document.getElementById('dca-months');
+        if (dcaMonthsIn) {
+          dcaMonthsIn.value = m;
+          dcaMonthsIn.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (typeof computeDca === 'function') computeDca();
+        playTactileClick();
+      });
+    });
+
+    // Clear AI Copilot Chat Button
+    const btnClearAi = document.getElementById('btn-clear-ai-copilot');
+    if (btnClearAi) {
+      btnClearAi.addEventListener('click', () => {
+        const container = document.getElementById('ai-copilot-messages');
+        if (container) {
+          container.innerHTML = `
+            <div class="flex gap-2.5 items-start">
+              <div class="w-6 h-6 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">🤖</div>
+              <div class="bg-[#15151c] border border-zinc-800 rounded-xl p-3 text-zinc-300 leading-relaxed max-w-[92%]">
+                <p class="font-semibold text-zinc-100 mb-1">Conversation cleared.</p>
+                <p class="text-zinc-400 text-[11px]">Ready for new simulation commands or financial questions.</p>
+              </div>
+            </div>
+          `;
           playTactileClick();
         }
       });

@@ -650,6 +650,17 @@
                 <div class="flex items-center space-x-2">
                   <span class="font-medium text-zinc-300" data-i18n="chart_title">Portfolio Trajectory</span>
                   
+                  <!-- Timeframe Horizon (Investing.com Style) -->
+                  <div id="compound-timeframe-bar" class="flex items-center space-x-1 bg-zinc-950 border border-zinc-800 rounded p-0.5 text-[11px] font-mono" role="group" aria-label="Timeframe Horizon">
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="1">1Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="3">3Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="5">5Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="10">10Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="20">20Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-years="30">30Y</button>
+                    <button type="button" class="compound-tf-btn px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/40" data-years="all">ALL</button>
+                  </div>
+                  
                   <!-- Line View / Allocation Donut View Switcher -->
                   <div class="flex items-center bg-zinc-900 border border-zinc-700/80 rounded p-0.5 text-xs font-mono" role="group" aria-label="Chart view mode">
                     <button id="btn-chart-line" type="button" class="px-2.5 py-0.5 rounded text-white bg-zinc-700 font-semibold transition flex items-center space-x-1" aria-pressed="true" title="Trajectory Line Chart">
@@ -993,7 +1004,15 @@
               <div class="flex justify-between items-center border-b border-zinc-800/70 pb-2">
                 <div class="flex items-center space-x-2">
                   <span class="font-bold text-xs text-zinc-200" data-i18n="life_chart_title">Lifespan Net Worth Trajectory</span>
-                  <span class="text-[11px] text-zinc-500 font-mono">Accumulation vs. Living Drawdown</span>
+                  
+                  <!-- Life Stage Timeframe Horizon (Investing.com Style) -->
+                  <div id="lifestage-timeframe-bar" class="flex items-center space-x-1 bg-zinc-950 border border-zinc-800 rounded p-0.5 text-[10px] font-mono overflow-x-auto" role="group" aria-label="Life Stage Horizons">
+                    <button type="button" class="lifestage-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition shrink-0" data-stage="1">15-24 Accumulate</button>
+                    <button type="button" class="lifestage-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition shrink-0" data-stage="2">25-45 Prime</button>
+                    <button type="button" class="lifestage-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition shrink-0" data-stage="3">46-59 Consolidate</button>
+                    <button type="button" class="lifestage-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition shrink-0" data-stage="4">60-74 Freedom</button>
+                    <button type="button" class="lifestage-tf-btn px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/40 shrink-0" data-stage="all">Full 85Y</button>
+                  </div>
                 </div>
                 <div class="flex items-center space-x-3 text-[11px] font-mono">
                   <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-zinc-300">Nominal Wealth</span></span>
@@ -1267,8 +1286,16 @@
             </div>
 
             <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-4 space-y-3">
-              <div class="text-xs font-medium text-zinc-300 border-b border-zinc-800/60 pb-2" data-i18n="dca_chart_title">
-                DCA Accumulation Waveform
+              <div class="flex items-center justify-between text-xs border-b border-zinc-800/60 pb-2 flex-wrap gap-2">
+                <span class="font-medium text-zinc-300" data-i18n="dca_chart_title">DCA Accumulation Waveform</span>
+                <div id="dca-timeframe-bar" class="flex items-center space-x-1 bg-zinc-950 border border-zinc-800 rounded p-0.5 text-[10px] font-mono">
+                  <span class="text-zinc-500 px-1 uppercase font-bold">Horizon:</span>
+                  <button type="button" class="dca-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-months="3">3M</button>
+                  <button type="button" class="dca-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-months="6">6M</button>
+                  <button type="button" class="dca-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-months="12">1Y</button>
+                  <button type="button" class="dca-tf-btn px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/40" data-months="24">2Y</button>
+                  <button type="button" class="dca-tf-btn px-2 py-0.5 rounded text-zinc-400 hover:text-white transition" data-months="48">4Y (Cycle)</button>
+                </div>
               </div>
               <div class="h-60 w-full relative">
                 <canvas id="dcaChart" role="img" aria-label="DCA Accumulation Waveform Chart"></canvas>
@@ -2094,7 +2121,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=3.7.4"></script>
+  <script src="app.js?v=3.8.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -2119,7 +2146,10 @@
             <p class="text-[10px] text-zinc-400 font-mono">Institutional Wealth Advisory · Direct Slider Control · 100% Client-Side</p>
           </div>
         </div>
-        <button type="button" id="btn-close-ai-copilot" class="text-zinc-500 hover:text-zinc-200 text-lg px-2 py-0.5 rounded hover:bg-zinc-800 transition" aria-label="Close modal">✕</button>
+        <div class="flex items-center space-x-1.5">
+          <button type="button" id="btn-clear-ai-copilot" class="text-[10px] font-mono text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 transition" title="Clear chat history">Clear</button>
+          <button type="button" id="btn-close-ai-copilot" class="text-zinc-500 hover:text-zinc-200 text-lg px-2 py-0.5 rounded hover:bg-zinc-800 transition" aria-label="Close modal">✕</button>
+        </div>
       </div>
 
       <!-- Intel Sentinel Status Pill -->
