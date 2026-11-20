@@ -1521,212 +1521,7 @@
   }
 
   
-    // Real Estate Sliders & Input Listeners
-    linkSlider('re-in-price', 're-range-price', state.realestate, 'propertyValue', renderRealEstate);
-    linkSlider('re-in-downpct', 're-range-downpct', state.realestate, 'downPaymentPct', renderRealEstate);
-    linkSlider('re-in-apr', 're-range-apr', state.realestate, 'apr', renderRealEstate);
-    linkSlider('re-in-rent', 're-range-rent', state.realestate, 'monthlyRent', renderRealEstate);
-
-    ['re-in-tax', 're-in-opex', 're-in-apprec', 're-in-spx'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', () => {
-          if (id === 're-in-tax') state.realestate.taxRate = parseFloat(el.value) || 0;
-          if (id === 're-in-opex') state.realestate.opexPct = parseFloat(el.value) || 0;
-          if (id === 're-in-apprec') state.realestate.appreciation = parseFloat(el.value) || 0;
-          if (id === 're-in-spx') state.realestate.spxRate = parseFloat(el.value) || 0;
-          renderRealEstate();
-        });
-      }
-    });
-
-    document.querySelectorAll('.re-term-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playTactileClick();
-        state.realestate.termYears = parseInt(btn.dataset.term, 10);
-        document.querySelectorAll('.re-term-btn').forEach(b => {
-          b.className = 're-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
-        });
-        btn.className = 're-term-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
-        renderRealEstate();
-      });
-    });
-
-    // Dividend Sliders & Input Listeners
-    linkSlider('div-in-initial', 'div-range-initial', state.dividend, 'initialPortfolio', renderDividend);
-    linkSlider('div-in-monthly', 'div-range-monthly', state.dividend, 'monthlyContribution', renderDividend);
-    linkSlider('div-in-yield', 'div-range-yield', state.dividend, 'dividendYield', renderDividend);
-    linkSlider('div-in-growth', 'div-range-growth', state.dividend, 'dividendGrowth', renderDividend);
-    linkSlider('div-in-apprec', 'div-range-apprec', state.dividend, 'appreciation', renderDividend);
-
-    const divTaxEl = document.getElementById('div-in-tax');
-    if (divTaxEl) {
-      divTaxEl.addEventListener('input', () => {
-        state.dividend.taxRate = parseFloat(divTaxEl.value) || 0;
-        renderDividend();
-      });
-    }
-
-    const divDripToggle = document.getElementById('div-toggle-drip');
-    if (divDripToggle) {
-      divDripToggle.addEventListener('change', () => {
-        playTactileClick();
-        state.dividend.drip = divDripToggle.checked;
-        const statusEl = document.getElementById('div-drip-status');
-        if (statusEl) statusEl.textContent = state.dividend.drip ? 'Auto Reinvest' : 'Cash Payout';
-        renderDividend();
-      });
-    }
-
-    document.querySelectorAll('.div-yr-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        playTactileClick();
-        state.dividend.years = parseInt(btn.dataset.years, 10);
-        document.querySelectorAll('.div-yr-btn').forEach(b => {
-          b.className = 'div-yr-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
-        });
-        btn.className = 'div-yr-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
-        renderDividend();
-      });
-    });
-
-    // Command Palette Events
-    const btnCmd = document.getElementById('btn-open-command-palette');
-    const cmdModal = document.getElementById('command-palette-modal');
-    const cmdInput = document.getElementById('palette-search-input');
-    const cmdResults = document.getElementById('palette-results');
-
-    function openCommandPalette() {
-      if (!cmdModal) return;
-      playTactileClick();
-      cmdModal.classList.remove('hidden');
-      if (cmdInput) {
-        cmdInput.value = '';
-        renderPaletteResults('');
-        cmdInput.focus();
-      }
-    }
-
-    function closeCommandPalette() {
-      if (cmdModal) cmdModal.classList.add('hidden');
-    }
-
-    if (btnCmd) btnCmd.addEventListener('click', openCommandPalette);
-    if (cmdModal) {
-      cmdModal.addEventListener('click', (e) => {
-        if (e.target === cmdModal) closeCommandPalette();
-      });
-    }
-
-    const COMMANDS = [
-      { id: 'compound', name: 'Compound Interest & Inflation Calculator', icon: '📈', cat: 'Workstation' },
-      { id: 'arena', name: 'Asset Arena (Head-to-Head Comparison)', icon: '⚔️', cat: 'Workstation' },
-      { id: 'dca', name: 'Crypto DCA Accumulation Simulator', icon: '💎', cat: 'Workstation' },
-      { id: 'fire', name: 'FIRE Freedom Retirement Planner', icon: '🔥', cat: 'Workstation' },
-      { id: 'risk', name: 'Position Sizing & Risk Management', icon: '🎯', cat: 'Workstation' },
-      { id: 'realestate', name: 'Real Estate ROI & Mortgage Amortization', icon: '🏠', cat: 'Workstation' },
-      { id: 'dividend', name: 'Dividend Snowball & DRIP Simulator', icon: '❄️', cat: 'Workstation' },
-      { id: 'arbitrage', name: 'Debt Payoff vs. Invest Arbitrage Tool', icon: '⚖️', cat: 'Tool' },
-      { id: 'currency', name: 'Change Global Currency (24 Supported)', icon: '💱', cat: 'Setting' },
-      { id: 'partners', name: 'Verified Partner Venues (Binance, TradingView)', icon: '★', cat: 'Partner' },
-      { id: 'tip', name: 'Tip Creator / Crypto Tip Jar', icon: '☕', cat: 'Support' }
-    ];
-
-    function renderPaletteResults(query) {
-      if (!cmdResults) return;
-      const q = query.toLowerCase().trim();
-      const filtered = COMMANDS.filter(c => c.name.toLowerCase().includes(q) || c.id.includes(q) || c.cat.toLowerCase().includes(q));
-      cmdResults.innerHTML = '';
-      if (filtered.length === 0) {
-        cmdResults.innerHTML = '<div class="p-3 text-zinc-500 text-center font-sans">No matching command found</div>';
-        return;
-      }
-      filtered.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'p-2 rounded hover:bg-zinc-800 cursor-pointer flex items-center justify-between text-xs transition';
-        div.innerHTML = `
-          <div class="flex items-center space-x-2">
-            <span>${item.icon}</span>
-            <span class="text-zinc-200">${item.name}</span>
-          </div>
-          <span class="text-[10px] text-zinc-500 font-mono">${item.cat}</span>
-        `;
-        div.addEventListener('click', () => {
-          closeCommandPalette();
-          if (['compound', 'arena', 'dca', 'fire', 'risk', 'realestate', 'dividend'].includes(item.id)) {
-            setTab(item.id);
-          } else if (item.id === 'arbitrage') {
-            openDebtModal();
-          } else if (item.id === 'currency') {
-            openCurrencyModal();
-          } else if (item.id === 'partners') {
-            openModal('partners-modal');
-          } else if (item.id === 'tip') {
-            openModal('tip-modal');
-          }
-        });
-        cmdResults.appendChild(div);
-      });
-    }
-
-    if (cmdInput) {
-      cmdInput.addEventListener('input', () => renderPaletteResults(cmdInput.value));
-      cmdInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeCommandPalette();
-      });
-    }
-
-    // Generic Modal Helper
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        playTactileClick();
-        el.classList.remove('hidden');
-      }
-    }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add('hidden');
-    }
-
-    // Modal triggers and close buttons
-    const modalPairs = [
-      { trigger: 'btn-open-partners-modal', modal: 'partners-modal', close: 'btn-close-partners' },
-      { trigger: 'btn-footer-partners', modal: 'partners-modal', close: 'btn-close-partners' },
-      { trigger: 'btn-open-tip-modal', modal: 'tip-modal', close: 'btn-close-tip' },
-      { trigger: 'btn-footer-tip', modal: 'tip-modal', close: 'btn-close-tip' },
-      { trigger: 'btn-footer-privacy', modal: 'privacy-modal', close: 'btn-close-privacy' },
-      { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' },
-      { trigger: 'btn-footer-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' }
-    ];
-
-    modalPairs.forEach(p => {
-      const trg = document.getElementById(p.trigger);
-      const cls = document.getElementById(p.close);
-      const mdl = document.getElementById(p.modal);
-      if (trg) trg.addEventListener('click', () => openModal(p.modal));
-      if (cls) cls.addEventListener('click', () => closeModal(p.modal));
-      if (mdl) {
-        mdl.addEventListener('click', (e) => {
-          if (e.target === mdl) closeModal(p.modal);
-        });
-      }
-    });
-
-    // Copy Crypto Address buttons
-    document.querySelectorAll('.btn-copy-address').forEach(b => {
-      b.addEventListener('click', () => {
-        const txt = b.dataset.copy;
-        if (txt) {
-          navigator.clipboard.writeText(txt).then(() => {
-            showToast('✓ Address copied to clipboard!');
-            playTactileClick();
-          });
-        }
-      });
-    });
-
-  // --- URL State Management ---
+    // --- URL State Management ---
   function syncURL() {
     const p = new URLSearchParams();
     p.set('tab', state.activeTab);
@@ -3899,6 +3694,212 @@
         }
       });
     }
+
+    // Real Estate Sliders & Input Listeners
+    linkSlider('re-in-price', 're-range-price', state.realestate, 'propertyValue', renderRealEstate);
+    linkSlider('re-in-downpct', 're-range-downpct', state.realestate, 'downPaymentPct', renderRealEstate);
+    linkSlider('re-in-apr', 're-range-apr', state.realestate, 'apr', renderRealEstate);
+    linkSlider('re-in-rent', 're-range-rent', state.realestate, 'monthlyRent', renderRealEstate);
+
+    ['re-in-tax', 're-in-opex', 're-in-apprec', 're-in-spx'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          if (id === 're-in-tax') state.realestate.taxRate = parseFloat(el.value) || 0;
+          if (id === 're-in-opex') state.realestate.opexPct = parseFloat(el.value) || 0;
+          if (id === 're-in-apprec') state.realestate.appreciation = parseFloat(el.value) || 0;
+          if (id === 're-in-spx') state.realestate.spxRate = parseFloat(el.value) || 0;
+          renderRealEstate();
+        });
+      }
+    });
+
+    document.querySelectorAll('.re-term-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        state.realestate.termYears = parseInt(btn.dataset.term, 10);
+        document.querySelectorAll('.re-term-btn').forEach(b => {
+          b.className = 're-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
+        });
+        btn.className = 're-term-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
+        renderRealEstate();
+      });
+    });
+
+    // Dividend Sliders & Input Listeners
+    linkSlider('div-in-initial', 'div-range-initial', state.dividend, 'initialPortfolio', renderDividend);
+    linkSlider('div-in-monthly', 'div-range-monthly', state.dividend, 'monthlyContribution', renderDividend);
+    linkSlider('div-in-yield', 'div-range-yield', state.dividend, 'dividendYield', renderDividend);
+    linkSlider('div-in-growth', 'div-range-growth', state.dividend, 'dividendGrowth', renderDividend);
+    linkSlider('div-in-apprec', 'div-range-apprec', state.dividend, 'appreciation', renderDividend);
+
+    const divTaxEl = document.getElementById('div-in-tax');
+    if (divTaxEl) {
+      divTaxEl.addEventListener('input', () => {
+        state.dividend.taxRate = parseFloat(divTaxEl.value) || 0;
+        renderDividend();
+      });
+    }
+
+    const divDripToggle = document.getElementById('div-toggle-drip');
+    if (divDripToggle) {
+      divDripToggle.addEventListener('change', () => {
+        playTactileClick();
+        state.dividend.drip = divDripToggle.checked;
+        const statusEl = document.getElementById('div-drip-status');
+        if (statusEl) statusEl.textContent = state.dividend.drip ? 'Auto Reinvest' : 'Cash Payout';
+        renderDividend();
+      });
+    }
+
+    document.querySelectorAll('.div-yr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        state.dividend.years = parseInt(btn.dataset.years, 10);
+        document.querySelectorAll('.div-yr-btn').forEach(b => {
+          b.className = 'div-yr-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
+        });
+        btn.className = 'div-yr-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
+        renderDividend();
+      });
+    });
+
+    // Command Palette Events
+    const btnCmd = document.getElementById('btn-open-command-palette');
+    const cmdModal = document.getElementById('command-palette-modal');
+    const cmdInput = document.getElementById('palette-search-input');
+    const cmdResults = document.getElementById('palette-results');
+
+    function openCommandPalette() {
+      if (!cmdModal) return;
+      playTactileClick();
+      cmdModal.classList.remove('hidden');
+      if (cmdInput) {
+        cmdInput.value = '';
+        renderPaletteResults('');
+        cmdInput.focus();
+      }
+    }
+
+    function closeCommandPalette() {
+      if (cmdModal) cmdModal.classList.add('hidden');
+    }
+
+    if (btnCmd) btnCmd.addEventListener('click', openCommandPalette);
+    if (cmdModal) {
+      cmdModal.addEventListener('click', (e) => {
+        if (e.target === cmdModal) closeCommandPalette();
+      });
+    }
+
+    const COMMANDS = [
+      { id: 'compound', name: 'Compound Interest & Inflation Calculator', icon: '📈', cat: 'Workstation' },
+      { id: 'arena', name: 'Asset Arena (Head-to-Head Comparison)', icon: '⚔️', cat: 'Workstation' },
+      { id: 'dca', name: 'Crypto DCA Accumulation Simulator', icon: '💎', cat: 'Workstation' },
+      { id: 'fire', name: 'FIRE Freedom Retirement Planner', icon: '🔥', cat: 'Workstation' },
+      { id: 'risk', name: 'Position Sizing & Risk Management', icon: '🎯', cat: 'Workstation' },
+      { id: 'realestate', name: 'Real Estate ROI & Mortgage Amortization', icon: '🏠', cat: 'Workstation' },
+      { id: 'dividend', name: 'Dividend Snowball & DRIP Simulator', icon: '❄️', cat: 'Workstation' },
+      { id: 'arbitrage', name: 'Debt Payoff vs. Invest Arbitrage Tool', icon: '⚖️', cat: 'Tool' },
+      { id: 'currency', name: 'Change Global Currency (24 Supported)', icon: '💱', cat: 'Setting' },
+      { id: 'partners', name: 'Verified Partner Venues (Binance, TradingView)', icon: '★', cat: 'Partner' },
+      { id: 'tip', name: 'Tip Creator / Crypto Tip Jar', icon: '☕', cat: 'Support' }
+    ];
+
+    function renderPaletteResults(query) {
+      if (!cmdResults) return;
+      const q = query.toLowerCase().trim();
+      const filtered = COMMANDS.filter(c => c.name.toLowerCase().includes(q) || c.id.includes(q) || c.cat.toLowerCase().includes(q));
+      cmdResults.innerHTML = '';
+      if (filtered.length === 0) {
+        cmdResults.innerHTML = '<div class="p-3 text-zinc-500 text-center font-sans">No matching command found</div>';
+        return;
+      }
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-2 rounded hover:bg-zinc-800 cursor-pointer flex items-center justify-between text-xs transition';
+        div.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <span>${item.icon}</span>
+            <span class="text-zinc-200">${item.name}</span>
+          </div>
+          <span class="text-[10px] text-zinc-500 font-mono">${item.cat}</span>
+        `;
+        div.addEventListener('click', () => {
+          closeCommandPalette();
+          if (['compound', 'arena', 'dca', 'fire', 'risk', 'realestate', 'dividend'].includes(item.id)) {
+            setTab(item.id);
+          } else if (item.id === 'arbitrage') {
+            openDebtModal();
+          } else if (item.id === 'currency') {
+            openCurrencyModal();
+          } else if (item.id === 'partners') {
+            openModal('partners-modal');
+          } else if (item.id === 'tip') {
+            openModal('tip-modal');
+          }
+        });
+        cmdResults.appendChild(div);
+      });
+    }
+
+    if (cmdInput) {
+      cmdInput.addEventListener('input', () => renderPaletteResults(cmdInput.value));
+      cmdInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCommandPalette();
+      });
+    }
+
+    // Generic Modal Helper
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        playTactileClick();
+        el.classList.remove('hidden');
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // Modal triggers and close buttons
+    const modalPairs = [
+      { trigger: 'btn-open-partners-modal', modal: 'partners-modal', close: 'btn-close-partners' },
+      { trigger: 'btn-footer-partners', modal: 'partners-modal', close: 'btn-close-partners' },
+      { trigger: 'btn-open-tip-modal', modal: 'tip-modal', close: 'btn-close-tip' },
+      { trigger: 'btn-footer-tip', modal: 'tip-modal', close: 'btn-close-tip' },
+      { trigger: 'btn-footer-privacy', modal: 'privacy-modal', close: 'btn-close-privacy' },
+      { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' },
+      { trigger: 'btn-footer-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' }
+    ];
+
+    modalPairs.forEach(p => {
+      const trg = document.getElementById(p.trigger);
+      const cls = document.getElementById(p.close);
+      const mdl = document.getElementById(p.modal);
+      if (trg) trg.addEventListener('click', () => openModal(p.modal));
+      if (cls) cls.addEventListener('click', () => closeModal(p.modal));
+      if (mdl) {
+        mdl.addEventListener('click', (e) => {
+          if (e.target === mdl) closeModal(p.modal);
+        });
+      }
+    });
+
+    // Copy Crypto Address buttons
+    document.querySelectorAll('.btn-copy-address').forEach(b => {
+      b.addEventListener('click', () => {
+        const txt = b.dataset.copy;
+        if (txt) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast('✓ Address copied to clipboard!');
+            playTactileClick();
+          });
+        }
+      });
+    });
+
   }
 
   // --- Init ---
