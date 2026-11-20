@@ -2529,11 +2529,6 @@
       compoundChart = null;
     }
 
-    const canvas = document.getElementById('compoundChart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const yrPrefix = state.lang === 'vi' ? 'N' : 'Y';
-    const labels = data.map(d => `${yrPrefix}${d.year}`);
     const nominal = data.map(d => Math.round(d.nominal * state.currencyRate));
     const bull = data.map(d => Math.round(d.bull * state.currencyRate));
     const bear = data.map(d => Math.round(d.bear * state.currencyRate));
