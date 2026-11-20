@@ -183,7 +183,7 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3.9.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -560,14 +560,14 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
               
               <!-- 1. Principal Deposited -->
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="stat_deposits">Deposits</span>
                 <span id="stat-deposited" class="text-sm sm:text-base font-semibold font-num text-zinc-300 block">$0</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="stat_principal_sub">Principal invested</span>
               </div>
 
               <!-- 2. Nominal Future Value -->
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-zinc-300 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="stat_nominal">Nominal Value</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_nominal">Future paper dollar value before adjusting for taxes or purchasing power decline.</span>
@@ -577,7 +577,7 @@
               </div>
 
               <!-- 3. After-Tax Net Portfolio -->
-              <div class="bg-[#111115] border border-amber-900/40 rounded p-2.5 bg-amber-950/10">
+              <div class="bg-[#111115] border border-amber-900/40 rounded p-2.5 bg-amber-950/10 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-amber-300 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="stat_aftertax">After-Tax Net</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_aftertax">True take-home portfolio after paying estimated capital gains tax on accumulated profits.</span>
@@ -587,7 +587,7 @@
               </div>
 
               <!-- 4. Real Purchasing Power -->
-              <div class="bg-[#111115] border border-emerald-900/40 rounded p-2.5 bg-emerald-950/10">
+              <div class="bg-[#111115] border border-emerald-900/40 rounded p-2.5 bg-emerald-950/10 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-emerald-400 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="stat_real">Real Value</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_real">Inflation-adjusted purchasing power measured in today's constant dollars.</span>
@@ -597,7 +597,7 @@
               </div>
 
               <!-- 5. Inflation Lost -->
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-2.5 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-rose-400 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="stat_cpi_lost">CPI Erosion</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_cpi_lost">Total loss in real purchasing power caused by cumulative inflation over the horizon.</span>
@@ -667,6 +667,10 @@
                       <span>📈</span>
                       <span data-i18n="view_line">Line View</span>
                     </button>
+                    <button id="btn-chart-bar" type="button" class="px-2.5 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition flex items-center space-x-1" aria-pressed="false" title="Annual Stacked Bar Chart">
+                      <span>📊</span>
+                      <span data-i18n="view_bar">Bar View</span>
+                    </button>
                     <button id="btn-chart-donut" type="button" class="px-2.5 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition flex items-center space-x-1" aria-pressed="false" title="Allocation Donut Chart">
                       <span>🍩</span>
                       <span data-i18n="view_donut">Allocation Donut</span>
@@ -704,6 +708,18 @@
                   <span class="flex items-center space-x-1">
                     <span class="w-2 h-0.5 border-t border-dashed border-zinc-500"></span>
                     <span class="text-zinc-400" data-i18n="legend_deposits">Deposits</span>
+                  </span>
+                </div>
+
+                <!-- Bar Legend -->
+                <div id="compound-bar-legend" class="hidden items-center space-x-3 text-[11px] font-mono flex-wrap">
+                  <span class="flex items-center space-x-1">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-cyan-400"></span>
+                    <span class="text-zinc-300">Principal Deposits</span>
+                  </span>
+                  <span class="flex items-center space-x-1">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>
+                    <span class="text-zinc-300">Compound Growth</span>
                   </span>
                 </div>
 
@@ -973,25 +989,25 @@
             <!-- 4 Universal Life KPIs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="life_kpi_peak">Peak Nest Egg</span>
                 <span id="life-kpi-peak" class="text-base font-semibold font-num text-emerald-400 block">$0</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="life-kpi-peak-age">At Age 55</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="life_kpi_countdown">Freedom Countdown</span>
                 <span id="life-kpi-countdown" class="text-base font-semibold font-num text-zinc-100 block">31 Yrs</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="life-kpi-retire-date">Year 2057</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="life_kpi_swr">Sustainable Pension</span>
                 <span id="life-kpi-pension" class="text-base font-semibold font-num text-zinc-100 block">$2,500/mo</span>
                 <span class="text-[10px] text-emerald-400 font-mono" id="life-kpi-swr-rate">SWR: 3.4%</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="life_kpi_estate">Estate at Age 85</span>
                 <span id="life-kpi-estate" class="text-base font-semibold font-num text-amber-400 block">$0</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="life-kpi-survival">Portfolio Survives 100%</span>
@@ -1149,7 +1165,7 @@
           <div class="lg:col-span-7 space-y-4">
             
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="arena_invested">Capital Contributed</span>
                 <span id="arena-stat-invested" class="text-base font-semibold font-num text-zinc-300 block">$0</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="arena_invested_sub">Equal capital base</span>
@@ -1257,19 +1273,19 @@
           <div class="lg:col-span-7 space-y-4">
             
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="dca_spent">Total Spent</span>
                 <span id="dca-stat-invested" class="text-base font-semibold font-num text-zinc-300 block">$0</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="dca_spent_sub">Deposited</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="dca_units">Units Owned</span>
                 <span id="dca-stat-units" class="text-base font-semibold font-num text-zinc-100 block">0.0000</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="dca_units_sub">Accumulated</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-zinc-400 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="dca_avg_cost">Avg. Cost Basis</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_avg_cost">The volume-weighted average price paid per unit across all recurring purchase waves.</span>
@@ -1278,7 +1294,7 @@
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="dca_cost_sub">Breakeven level</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-300 font-mono block" data-i18n="dca_final">Final Value</span>
                 <span id="dca-stat-final" class="text-base font-semibold font-num text-zinc-100 block">$0</span>
                 <span id="dca-stat-roi" class="text-[10px] text-emerald-400 font-mono block">+0% ROI</span>
@@ -1389,13 +1405,13 @@
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="fire_target_sub">Target to quit working</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="fire_time">Time to Freedom</span>
                 <span id="fire-years-left" class="text-base font-semibold font-num text-zinc-100 block">0.0 Years</span>
                 <span id="fire-target-year" class="text-[10px] text-zinc-400 font-mono block">Target Year: ----</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="fire_progress">Progress Completed</span>
                 <span id="fire-progress-pct" class="text-base font-semibold font-num text-cyan-400 block">0%</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="fire_progress_sub">Toward 100% freedom</span>
@@ -1502,19 +1518,19 @@
           <div class="lg:col-span-7 space-y-4">
             
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="risk_max_loss">Max Risk ($)</span>
                 <span id="risk-loss" class="text-base font-semibold font-num text-rose-400 block">$0</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="risk_loss_sub">Loss at stop</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="risk_gain">Potential Gain ($)</span>
                 <span id="risk-reward" class="text-base font-semibold font-num text-emerald-400 block">+$0</span>
                 <span class="text-[10px] text-zinc-400 font-mono" data-i18n="risk_reward_sub">Profit at target</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="tooltip-wrap text-[11px] text-zinc-400 font-mono block" tabindex="0">
                   <span class="tooltip-term" data-i18n="risk_rr_label">Risk : Reward</span><span class="tooltip-icon" aria-hidden="true">i</span>
                   <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_rr">Asymmetry ratio comparing maximum risk to expected upside reward. A 1:2 ratio means risking $1 to make $2.</span>
@@ -1646,25 +1662,25 @@
             <!-- 4 Key Metrics -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_pi">Mortgage (P&amp;I)</span>
                 <span id="re-kpi-pi" class="text-base font-semibold font-num text-zinc-100 block">$1,770/mo</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-interest-tot">Int: $357k</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_cashflow">Net Cash Flow</span>
                 <span id="re-kpi-cashflow" class="text-base font-semibold font-num text-emerald-400 block">+$150/mo</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-cashflow-yr">+$1,800/yr</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_cap">Cap Rate / Yield</span>
                 <span id="re-kpi-caprate" class="text-base font-semibold font-num text-zinc-100 block">5.4%</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-gross-yield">Gross: 8.2%</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_coc">Cash-on-Cash</span>
                 <span id="re-kpi-coc" class="text-base font-semibold font-num text-emerald-400 block">2.6%</span>
                 <span class="text-[10px] text-zinc-500 font-mono">ROI on initial cash</span>
@@ -1843,25 +1859,25 @@
             <!-- 4 Metrics Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_balance">Portfolio Balance</span>
                 <span id="div-kpi-balance" class="text-base font-semibold font-num text-zinc-100 block">$0</span>
                 <span class="text-[10px] text-zinc-500 font-mono" id="div-kpi-deposits">Deposits: $0</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_annual">Annual Dividends</span>
                 <span id="div-kpi-annual" class="text-base font-semibold font-num text-emerald-400 block">$0/yr</span>
                 <span class="text-[10px] text-zinc-500 font-mono">Gross Payout</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_monthly">Monthly Passive</span>
                 <span id="div-kpi-monthly" class="text-base font-semibold font-num text-emerald-400 block">$0/mo</span>
                 <span class="text-[10px] text-zinc-500 font-mono">Recurring Cash</span>
               </div>
 
-              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3 min-w-0 overflow-hidden">
                 <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_yoc">Yield on Cost</span>
                 <span id="div-kpi-yoc" class="text-base font-semibold font-num text-amber-400 block">0.0%</span>
                 <span class="text-[10px] text-zinc-500 font-mono">On invested capital</span>
@@ -2121,7 +2137,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=3.8.1"></script>
+  <script src="app.js?v=3.9.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->

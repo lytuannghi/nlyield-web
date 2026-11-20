@@ -1121,7 +1121,25 @@
     }
     const converted = val * state.currencyRate;
     const sym = state.currencySymbol;
+    const abs = Math.abs(converted);
     const zeroDec = ['VND', 'JPY', 'KRW', 'IDR'];
+
+    // Auto-compact for extreme numbers to prevent layout breaking
+    if (abs >= 1_000_000_000_000) {
+      const tVal = (converted / 1_000_000_000_000).toLocaleString(undefined, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+      });
+      return `${sym}${tVal}T`;
+    }
+    if (abs >= 10_000_000_000 && zeroDec.includes(state.currency)) {
+      const bVal = (converted / 1_000_000_000).toLocaleString(undefined, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+      });
+      return `${sym}${bVal}B`;
+    }
+
     if (zeroDec.includes(state.currency)) {
       return `${sym}${Math.round(converted).toLocaleString()}`;
     }
@@ -2436,6 +2454,79 @@
     if (state.compound.chartView === 'donut') {
       renderCompoundDonut(data);
       return;
+    }
+
+    const canvas = document.getElementById('compoundChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const yrPrefix = state.lang === 'vi' ? 'N' : 'Y';
+    const labels = data.map(d => `${yrPrefix}${d.year}`);
+
+    if (state.compound.chartView === 'bar') {
+      const barDeposited = data.map(d => Math.round(d.deposited * state.currencyRate));
+      const barInterest = data.map(d => Math.round(Math.max(0, d.nominal - d.deposited) * state.currencyRate));
+
+      const barDatasets = [
+        {
+          label: t('donut_principal') || 'Principal Deposits',
+          data: barDeposited,
+          backgroundColor: '#06b6d4',
+          borderRadius: 2,
+          stack: 'stack1'
+        },
+        {
+          label: t('donut_compound') || 'Compound Growth',
+          data: barInterest,
+          backgroundColor: '#10b981',
+          borderRadius: 2,
+          stack: 'stack1'
+        }
+      ];
+
+      if (compoundChart && compoundChart.config.type !== 'bar') {
+        compoundChart.destroy();
+        compoundChart = null;
+      }
+
+      if (compoundChart) {
+        compoundChart.data.labels = labels;
+        compoundChart.data.datasets = barDatasets;
+        compoundChart.update('none');
+        return;
+      }
+
+      compoundChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: barDatasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 180 },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              callbacks: {
+                label: c => `${c.dataset.label}: ${formatCurrency(c.raw / state.currencyRate)}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 } } },
+            y: { stacked: true, grid: { color: '#1f1f23' }, ticks: { color: '#8e8e93', font: { family: 'JetBrains Mono', size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+          }
+        }
+      });
+      return;
+    }
+
+    if (compoundChart && compoundChart.config.type !== 'line') {
+      compoundChart.destroy();
+      compoundChart = null;
     }
 
     const canvas = document.getElementById('compoundChart');
@@ -3977,6 +4068,8 @@
     // Line View / Allocation Donut View Switcher
     const btnChartLine = document.getElementById('btn-chart-line');
     if (btnChartLine) btnChartLine.addEventListener('click', () => setChartView('line'));
+    const btnChartBar = document.getElementById('btn-chart-bar');
+    if (btnChartBar) btnChartBar.addEventListener('click', () => setChartView('bar'));
 
     const btnChartDonut = document.getElementById('btn-chart-donut');
     if (btnChartDonut) btnChartDonut.addEventListener('click', () => setChartView('donut'));

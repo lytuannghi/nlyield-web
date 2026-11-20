@@ -527,3 +527,19 @@ a:focus-visible {
     max-height: 240px !important;
   }
 }
+
+/* Anti-Overflow Safeguards for Large Numbers */
+.font-num,
+[id^="stat-"],
+[id^="life-kpi-"],
+[id^="dca-stat-"] {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.num-input {
+  max-width: 100%;
+  min-width: 0;
+}
