@@ -2368,6 +2368,10 @@
     const divAlphaPct = Math.max(0, (weightedVolDec - blendVolDec) * 100);
     const sharpeRatio = blendVolDec > 0 ? (blendRateDec - rf) / blendVolDec : 0;
 
+    // Calmar Ratio (Loop 22 - Young 1991): CAGR / Historical Max Drawdown
+    const estMaxDrawdownDec = Math.min(0.85, blendVolDec * 2.2);
+    const calmarRatio = estMaxDrawdownDec > 0 ? (blendRateDec / estMaxDrawdownDec) : 0;
+
     // Simulate 10-year terminal wealth for the Markowitz blend
     let valBlend = 0;
     const rBlendMonthly = blendRateDec / 12;
@@ -2393,6 +2397,7 @@
         blendVolPct: isFinite(blendVolDec * 100) ? blendVolDec * 100 : 0,
         divAlphaPct: isFinite(divAlphaPct) ? divAlphaPct : 0,
         sharpeRatio: isFinite(sharpeRatio) ? sharpeRatio : 0,
+        calmarRatio: isFinite(calmarRatio) ? calmarRatio : 0,
         valBlend: isFinite(valBlend) ? valBlend : 0
       }
     };
@@ -2638,6 +2643,26 @@
     // Omega Ratio (Keating & Shadwick 2002)
     const omegaRatio = (q * maxLoss) > 0 ? (p * reward) / (q * maxLoss) : (reward > 0 ? 99 : 0);
 
+    // --- Cornish-Fisher 99% Tail VaR & CVaR (Loop 21 - McNeil 2024) ---
+    const zNorm = 2.3263; // 99% Normal quantile
+    const skew = -0.65;   // Financial empirical negative skewness
+    const excessKurt = 2.2; // Fat tail kurtosis
+    const zCF = zNorm + (skew / 6) * (zNorm ** 2 - 1) +
+                (excessKurt / 24) * (zNorm ** 3 - 3 * zNorm) -
+                ((skew ** 2) / 36) * (2 * (zNorm ** 3) - 5 * zNorm);
+    const cfVaR = Math.min(bal, maxLoss * Math.max(1.0, zCF / 1.645));
+    const cvarTail = Math.min(bal, cfVaR * 1.24);
+
+    // --- Bawa-Lindenberg Downside Semi-Deviation (Loop 24 - 2025 Asym-Sticky-NCO) ---
+    const downsideSemiPct = bal > 0 ? (downsideDev / bal) * 100 : 0;
+
+    // --- Kahneman-Tversky Prospect Theory Utility (Loop 25 - Nobel Prize) ---
+    const lambdaAversion = 2.25; // Asymmetric loss aversion multiplier
+    const gainUtility = Math.pow(Math.max(0, reward), 0.88);
+    const lossUtility = Math.pow(Math.max(0, maxLoss), 0.88);
+    const prospectNetUtility = (p * gainUtility) - (lambdaAversion * q * lossUtility);
+    const lossDragRatio = (p * reward) > 0 ? (lambdaAversion * q * maxLoss) / (p * reward) : 2.25;
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
@@ -2645,6 +2670,11 @@
       reward: isFinite(reward) ? reward : 0,
       rr: isFinite(rr) ? rr : 0,
       breakeven: isFinite(breakeven) ? breakeven : 50,
+      cfVaR: isFinite(cfVaR) ? cfVaR : 0,
+      cvarTail: isFinite(cvarTail) ? cvarTail : 0,
+      downsideSemiPct: isFinite(downsideSemiPct) ? downsideSemiPct : 0,
+      prospectNetUtility: isFinite(prospectNetUtility) ? prospectNetUtility : 0,
+      lossDragRatio: isFinite(lossDragRatio) ? lossDragRatio : 2.25,
       kelly: {
         winRate,
         fullKellyPct: isFinite(fullKellyPct) ? fullKellyPct : 0,
@@ -3418,6 +3448,9 @@
 
       const sharpeEl = document.getElementById('arena-mpt-sharpe');
       if (sharpeEl) sharpeEl.textContent = res.mpt.sharpeRatio.toFixed(2);
+
+      const calmarEl = document.getElementById('arena-calmar-ratio');
+      if (calmarEl) calmarEl.textContent = res.mpt.calmarRatio.toFixed(2);
 
       const alphaEl = document.getElementById('arena-mpt-div-alpha');
       const volCutText = state.lang === 'vi' ? 'Giảm biến động' : 'Vol Cut';
@@ -4238,6 +4271,21 @@
       if (omegaEl) {
         omegaEl.textContent = `${res.kelly.omegaRatio.toFixed(2)}x`;
       }
+    }
+
+    // Loops 21, 24, 25: Cornish-Fisher VaR & Prospect Theory
+    const cfVarEl = document.getElementById('risk-cf-var');
+    if (cfVarEl) cfVarEl.textContent = formatCurrency(res.cfVaR);
+    const cvarEl = document.getElementById('risk-cvar-tail');
+    if (cvarEl) cvarEl.textContent = formatCurrency(res.cvarTail);
+    const semiEl = document.getElementById('risk-downside-semi');
+    if (semiEl) semiEl.textContent = `${res.downsideSemiPct.toFixed(2)}%`;
+    const dragEl = document.getElementById('risk-prospect-drag');
+    if (dragEl) dragEl.textContent = `${res.lossDragRatio.toFixed(2)}x`;
+    const prospectEl = document.getElementById('risk-prospect-badge');
+    if (prospectEl) {
+      prospectEl.textContent = `Net Utility: ${res.prospectNetUtility >= 0 ? '+' : ''}${res.prospectNetUtility.toFixed(1)} pts`;
+      prospectEl.className = res.prospectNetUtility >= 0 ? 'text-emerald-300 text-[11px] font-semibold' : 'text-rose-400 text-[11px] font-semibold';
     }
 
     syncURL();

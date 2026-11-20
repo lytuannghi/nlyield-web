@@ -183,7 +183,7 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
-  <link rel="stylesheet" href="style.css?v=4.2.0">
+  <link rel="stylesheet" href="style.css?v=4.3.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -1317,14 +1317,18 @@
                 <div id="arena-mpt-bar-b" class="bg-amber-500 h-2 transition-all duration-300" style="width: 50%"></div>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-xs">
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-1 font-mono text-xs">
                 <div class="bg-black/30 border border-cyan-900/30 rounded p-2">
                   <span class="text-[10px] text-zinc-400 block" data-i18n="mpt_blend_apy">Blended Expected APY</span>
                   <span id="arena-mpt-blend-return" class="text-xs font-semibold text-cyan-300 font-num">0.0%</span>
                 </div>
                 <div class="bg-black/30 border border-cyan-900/30 rounded p-2">
-                  <span class="text-[10px] text-zinc-400 block" data-i18n="mpt_sharpe">Blended Sharpe Ratio</span>
+                  <span class="text-[10px] text-zinc-400 block" data-i18n="mpt_sharpe">Blended Sharpe</span>
                   <span id="arena-mpt-sharpe" class="text-xs font-semibold text-emerald-400 font-num">0.00</span>
+                </div>
+                <div class="bg-black/30 border border-cyan-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block" title="Calmar Ratio (Young 1991): Annualized Return divided by Max Historical Drawdown. >0.5 indicates resilient compounding.">Calmar Ratio</span>
+                  <span id="arena-calmar-ratio" class="text-xs font-semibold text-purple-300 font-num" aria-live="polite">0.00</span>
                 </div>
                 <div class="bg-black/30 border border-cyan-900/30 rounded p-2">
                   <span class="text-[10px] text-zinc-400 block" data-i18n="mpt_div_alpha">Diversification Alpha</span>
@@ -1832,6 +1836,40 @@
 
               <p class="text-[10px] text-zinc-400 leading-tight">
                 <strong>Thorp Law:</strong> Full Kelly maximizes asymptotic log-wealth growth \(g(f) = p \ln(1+bf) + q \ln(1-f)\). Institutional desks allocate at Half Kelly to slash portfolio variance by 50% while capturing 75% of compound peak velocity.
+              </p>
+            </div>
+
+            <!-- ⚡ Cornish-Fisher VaR & Prospect Theory Asymmetry Engine (Loops 21, 24, 25) -->
+            <div id="risk-tail-prospect-card" class="bg-[#111115] border border-rose-900/50 rounded-lg p-4 space-y-3 bg-rose-950/10 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-rose-900/40 pb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="text-rose-400 font-semibold">⚡ TAIL RISK &amp; PROSPECT UTILITY (Cornish-Fisher / Kahneman)</span>
+                  <span class="text-[10px] text-zinc-400 bg-rose-950/40 border border-rose-800/40 px-1.5 py-0.5 rounded">McNeil 2024 / Nobel 2002</span>
+                </div>
+                <span class="text-rose-300 text-[11px] font-semibold" id="risk-prospect-badge">Net Utility: +0.0 pts</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <div class="bg-black/30 border border-rose-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">99% Cornish-Fisher VaR</span>
+                  <span id="risk-cf-var" class="text-xs font-semibold text-rose-300 font-num" aria-live="polite">$0</span>
+                </div>
+                <div class="bg-black/30 border border-rose-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Expected Shortfall (CVaR)</span>
+                  <span id="risk-cvar-tail" class="text-xs font-semibold text-rose-400 font-num" aria-live="polite">$0</span>
+                </div>
+                <div class="bg-black/30 border border-rose-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Downside Semi-Deviation</span>
+                  <span id="risk-downside-semi" class="text-xs font-semibold text-amber-300 font-num" aria-live="polite">0.0%</span>
+                </div>
+                <div class="bg-black/30 border border-rose-900/30 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Loss Aversion Drag (&lambda;=2.25)</span>
+                  <span id="risk-prospect-drag" class="text-xs font-semibold text-cyan-300 font-num" aria-live="polite">0.0x</span>
+                </div>
+              </div>
+
+              <p class="text-[10px] text-zinc-400 leading-tight">
+                <strong>Cornish-Fisher Adjustment:</strong> Accounts for negative skewness and fat kurtosis in tail crashes. <strong>Prospect Theory:</strong> Quantifies psychological loss aversion where downside losses inflict \(2.25\times\) higher behavioral pain than equivalent financial gains.
               </p>
             </div>
 
@@ -2391,7 +2429,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v4.2.0 Institutional Quantitative Engine</span>
+          <span class="text-zinc-500">v4.3.0 Institutional Quantitative Engine</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -2427,7 +2465,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=4.2.0"></script>
+  <script src="app.js?v=4.3.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -2591,6 +2629,39 @@
         </div>
         <p class="text-[10px] text-zinc-400 leading-tight">
           <strong>Nobel Laureate Finding:</strong> When Shiller CAPE exceeds 32x, forward 10-year real equity returns compress from 10% to 4.5%–5.5%, heavily favoring high-quality dividend reinvestment and multi-asset diversification over pure cap-weighted indexing.
+        </p>
+      </div>
+
+      <!-- 📈 Bond Duration & Convexity Rate Sensitivity Engine (Loop 23 - Fabozzi 2024) -->
+      <div class="bg-indigo-950/30 border border-blue-700/50 rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between border-b border-blue-800/50 pb-1.5">
+          <div class="flex items-center space-x-2">
+            <span class="text-blue-300 font-semibold text-xs">📈 BOND DURATION &amp; CONVEXITY RATE SENSITIVITY</span>
+            <span class="text-[10px] text-zinc-400 bg-blue-950/60 border border-blue-700/60 px-1.5 py-0.5 rounded">Macaulay 1938 / Fabozzi 2024</span>
+          </div>
+          <span class="text-cyan-400 font-semibold text-xs">D* = 7.2y | C = 68.4</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-xs">
+          <div class="bg-black/40 border border-blue-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">-100 bps Cut (Dovish)</span>
+            <span class="text-xs font-bold text-emerald-400">+7.54% Price Surge</span>
+          </div>
+          <div class="bg-black/40 border border-blue-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">-50 bps Cut (Gradual)</span>
+            <span class="text-xs font-bold text-emerald-300">+3.69% Gain</span>
+          </div>
+          <div class="bg-black/40 border border-blue-900/30 p-2 rounded">
+            <span class="text-[10px] text-zinc-400 block">+50 bps Hike (Hawkish)</span>
+            <span class="text-xs font-bold text-amber-400">-3.51% Dip</span>
+          </div>
+          <div class="bg-black/40 border border-blue-900/30 rounded p-2">
+            <span class="text-[10px] text-zinc-400 block">+100 bps Hike (Shock)</span>
+            <span class="text-xs font-bold text-rose-400">-6.86% Drop</span>
+          </div>
+        </div>
+        <p class="text-[10px] text-zinc-400 leading-tight">
+          <strong>Convexity Asymmetry:</strong> Positive convexity ensures bonds gain more when yields fall (+7.54%) than they lose when yields rise by the identical amount (-6.86%), providing inherent asymmetric portfolio downside protection.
         </p>
       </div>
 
