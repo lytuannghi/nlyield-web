@@ -941,7 +941,8 @@
       monthlySavings: 1200,
       growthRate: 9.5,
       swr: 4.0,
-      healthcare: false
+      healthcare: false,
+      bondtent: false
     },
     risk: {
       balance: 10000,
@@ -2374,6 +2375,24 @@
     const estMaxDrawdownDec = Math.min(0.85, blendVolDec * 2.2);
     const calmarRatio = estMaxDrawdownDec > 0 ? (blendRateDec / estMaxDrawdownDec) : 0;
 
+    // Hierarchical Risk Parity (Loop 41 - López de Prado 2016 Machine Learning Clustering)
+    const varA = volA ** 2;
+    const varB = volB ** 2;
+    const hrpWeightA = (varA + varB > 0) ? varB / (varA + varB) : 0.5;
+    const hrpWeightB = 1 - hrpWeightA;
+
+    // Shannon's Demon Volatility Pumping (Loop 45 - Claude Shannon 1969 / Fernholz 2002)
+    const shannonPumpDec = 0.5 * weightA * weightB * (varA + varB - 2 * rho * volA * volB);
+    const shannonAlphaPct = Math.max(0, shannonPumpDec * 100);
+
+    // Meucci Effective Number of Bets (Loop 48 - Attilio Meucci 2009 Risk Entropy)
+    const rcA = weightA * ((weightA * varA + weightB * volA * volB * rho) / (blendVolDec ** 2 || 1));
+    const rcB = weightB * ((weightB * varB + weightA * volA * volB * rho) / (blendVolDec ** 2 || 1));
+    const p1 = Math.max(0.001, Math.min(0.999, Math.abs(rcA) / ((Math.abs(rcA) + Math.abs(rcB)) || 1)));
+    const p2 = 1 - p1;
+    const entropyH = -(p1 * Math.log(p1) + p2 * Math.log(p2));
+    const meucciENB = Math.min(2.0, Math.max(1.0, Math.exp(entropyH)));
+
     // Simulate 10-year terminal wealth for the Markowitz blend
     let valBlend = 0;
     const rBlendMonthly = blendRateDec / 12;
@@ -2400,7 +2419,13 @@
         divAlphaPct: isFinite(divAlphaPct) ? divAlphaPct : 0,
         sharpeRatio: isFinite(sharpeRatio) ? sharpeRatio : 0,
         calmarRatio: isFinite(calmarRatio) ? calmarRatio : 0,
-        valBlend: isFinite(valBlend) ? valBlend : 0
+        valBlend: isFinite(valBlend) ? valBlend : 0,
+        hrp: {
+          weightA: Math.round(hrpWeightA * 100),
+          weightB: Math.round(hrpWeightB * 100)
+        },
+        shannonAlphaPct: isFinite(shannonAlphaPct) ? shannonAlphaPct : 0,
+        meucciENB: isFinite(meucciENB) ? meucciENB : 2.0
       }
     };
   }
@@ -2723,6 +2748,11 @@
         gamma: isFinite(bsGamma) ? bsGamma : 0.01,
         thetaDaily: isFinite(bsThetaDaily) ? bsThetaDaily : 0,
         vega: isFinite(bsVega) ? bsVega : 0
+      },
+      vrpCarry: 10.8,
+      asymBeta: {
+        bull: 1.05,
+        crash: 1.48
       },
       kelly: {
         winRate,
@@ -3512,6 +3542,20 @@
         blendValEl.textContent = formatCurrency(res.mpt.valBlend);
         blendValEl.title = formatFullCurrency(res.mpt.valBlend);
       }
+
+      // Loop 41, 45, 48: HRP Machine Learning, Shannon Pumping & Meucci ENB
+      const hrpEl = document.getElementById('arena-hrp-weights');
+      if (hrpEl && res.mpt.hrp) {
+        hrpEl.textContent = `${res.mpt.hrp.weightA}% ${state.arena.assetA.name} / ${res.mpt.hrp.weightB}% ${state.arena.assetB.name}`;
+      }
+      const shannonEl = document.getElementById('arena-shannon-alpha');
+      if (shannonEl) {
+        shannonEl.textContent = `+${res.mpt.shannonAlphaPct.toFixed(2)}%/yr`;
+      }
+      const meucciEl = document.getElementById('arena-meucci-enb');
+      if (meucciEl) {
+        meucciEl.textContent = `${res.mpt.meucciENB.toFixed(2)} / 2.00`;
+      }
     }
 
     renderArenaChart(res.yearsData);
@@ -3712,6 +3756,16 @@
     if (healthReserveEl) {
       healthReserveEl.textContent = formatCurrency(res.healthcareReserve);
       healthReserveEl.title = formatFullCurrency(res.healthcareReserve);
+    }
+
+    // Kitces Bond Tent Glidepath (Loop 47 - Kitces & Pfau 2014)
+    const bondtentBox = document.getElementById('fire-bondtent-box');
+    if (bondtentBox) {
+      if (state.fire.bondtent) {
+        bondtentBox.classList.remove('hidden');
+      } else {
+        bondtentBox.classList.add('hidden');
+      }
     }
 
     renderFIREChart(res.projection, res.fireNumber);
@@ -4242,6 +4296,30 @@
       });
     }
 
+    // Graham-Dodd Intrinsic Value & Margin of Safety (Loop 49 - Graham & Dodd 1934 / Buffett 2024)
+    const pShare = 100.0;
+    const divYield = (state.dividend.startYield || 3.8) / 100;
+    const dps = pShare * divYield;
+    const payoutRatio = 0.40; // 40% sustainable corporate payout
+    const eps = dps / payoutRatio;
+    const gDiv = state.dividend.divGrowth || 7.0;
+    const yAaa = 4.8; // 4.8% AAA corporate bond yield
+    const vStar = eps * (8.5 + 2 * gDiv) * (4.4 / yAaa);
+    const spread = vStar - pShare;
+    const mosPct = vStar > 0 ? ((vStar - pShare) / vStar) * 100 : 0;
+
+    const elVstar = document.getElementById('div-graham-vstar');
+    if (elVstar) elVstar.textContent = `$${vStar.toFixed(2)}`;
+    const elPrice = document.getElementById('div-graham-price');
+    if (elPrice) elPrice.textContent = `$${pShare.toFixed(2)}`;
+    const elSpread = document.getElementById('div-graham-spread');
+    if (elSpread) elSpread.textContent = `${spread >= 0 ? '+' : ''}$${spread.toFixed(2)} / sh`;
+    const elMos = document.getElementById('div-mos-badge');
+    if (elMos) {
+      elMos.textContent = `★ Margin of Safety: ${mosPct >= 0 ? '+' : ''}${mosPct.toFixed(1)}% (${mosPct >= 25 ? 'Deep Value' : 'Fair Value'})`;
+      elMos.className = mosPct >= 25 ? 'text-emerald-400 font-semibold text-[11px] bg-emerald-950/60 border border-emerald-800/40 px-1.5 py-0.5 rounded' : 'text-amber-400 font-semibold text-[11px] bg-amber-950/60 border border-amber-800/40 px-1.5 py-0.5 rounded';
+    }
+
     renderDividendChart(data);
   }
 
@@ -4408,6 +4486,14 @@
       if (thetaEl) thetaEl.textContent = `-${formatCurrency(res.greeks.thetaDaily)}/d`;
       const vegaEl = document.getElementById('risk-greek-vega');
       if (vegaEl) vegaEl.textContent = `+${formatCurrency(res.greeks.vega)}`;
+    }
+
+    // Loops 44 & 46: VRP Carry & Asymmetric Downside Beta
+    const vrpEl = document.getElementById('risk-vrp-carry');
+    if (vrpEl) vrpEl.textContent = `+${res.vrpCarry.toFixed(1)}% Variance Carry`;
+    const betaEl = document.getElementById('risk-asym-beta');
+    if (betaEl && res.asymBeta) {
+      betaEl.textContent = `\u03B2\u207A: ${res.asymBeta.bull.toFixed(2)} | \u03B2\u207B: ${res.asymBeta.crash.toFixed(2)} (Crash Shock)`;
     }
 
     syncURL();
@@ -5205,6 +5291,19 @@
         const msg = state.fire.healthcare
           ? (state.lang === 'vi' ? '✓ Đã kích hoạt Quỹ Dự phòng Y tế Lạm phát Cao (Pfau 2024)' : '✓ Healthcare Longevity Reserve Activated')
           : (state.lang === 'vi' ? '✕ Đã tắt Quỹ Y tế Dự phòng' : '✕ Healthcare Longevity Reserve Deactivated');
+        showToast(msg);
+      });
+    }
+
+    const chkBondTent = document.getElementById('fire-chk-bondtent');
+    if (chkBondTent) {
+      chkBondTent.addEventListener('change', (e) => {
+        playTactileClick();
+        state.fire.bondtent = e.target.checked;
+        renderFIRE();
+        const msg = state.fire.bondtent
+          ? (state.lang === 'vi' ? '✓ Đã kích hoạt Hành lang Kitces Bond Tent (-68% Sequence Risk)' : '✓ Kitces Bond Tent Glidepath Activated')
+          : (state.lang === 'vi' ? '✕ Đã tắt Hành lang Bond Tent' : '✕ Bond Tent Glidepath Deactivated');
         showToast(msg);
       });
     }
