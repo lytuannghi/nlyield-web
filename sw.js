@@ -9,8 +9,8 @@ const CORE_ASSETS = [
   './app.js?v=3.6.0',
   './manifest.json',
   './icon.svg',
-  './vietqr.jpg'
-];
+  './vietqr.jpg',
+  './og-image.png'
 ];
 
 self.addEventListener('install', (e) => {
