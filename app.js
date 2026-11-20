@@ -9,6 +9,23 @@
   // --- Translation Dictionary (English & Tiếng Việt) ---
   const I18N = {
     en: {
+      tab_lifestage: "Life Navigator",
+      life_title: "LIFESPAN & WEALTH PARAMETERS",
+      life_current_age: "Your Current Age",
+      life_freedom_age: "Target Freedom / Retirement Age",
+      life_networth: "Current Starting Net Worth",
+      life_savings: "Monthly Savings Invested",
+      life_career_growth: "Savings Growth (%/yr)",
+      life_retire_budget: "Retire Budget ($/mo)",
+      life_regime_label: "Global Investment Regime",
+      life_inflation: "Inflation Rate (CPI %)",
+      life_expectancy: "Plan to Age",
+      life_kpi_peak: "Peak Nest Egg",
+      life_kpi_countdown: "Freedom Countdown",
+      life_kpi_swr: "Sustainable Pension",
+      life_kpi_estate: "Estate at Age 85",
+      life_chart_title: "Lifespan Net Worth Trajectory",
+      life_table_title: "LIFETIME AGE-BY-AGE FINANCIAL CASH FLOW SCHEDULE",
       tab_realestate: "Real Estate",
       tab_dividend: "Dividend Snowball",
       btn_partners: "Partners",
@@ -242,6 +259,23 @@
       tip_be_win: "The mathematical minimum percentage of trades you must win at this Risk:Reward ratio to avoid capital loss (1 ÷ (1 + R:R))."
     },
     vi: {
+      tab_lifestage: "Vòng Đời Tài Chính",
+      life_title: "THÔNG SỐ VÒNG ĐỜI & TÀI SẢN",
+      life_current_age: "Độ tuổi Hiện tại của bạn",
+      life_freedom_age: "Độ tuổi Đạt Tự do Tài chính",
+      life_networth: "Tài sản Ròng Ban đầu",
+      life_savings: "Tiền Tiết kiệm Đầu tư/tháng",
+      life_career_growth: "Tăng thu nhập tích lũy (%/năm)",
+      life_retire_budget: "Chi tiêu Nghỉ hưu ($/tháng)",
+      life_regime_label: "Chiến lược Phân bổ Đầu tư",
+      life_inflation: "Tỷ lệ Lạm phát (CPI %)",
+      life_expectancy: "Kế hoạch đến Tuổi thọ",
+      life_kpi_peak: "Đỉnh Tài sản Hưu trí",
+      life_kpi_countdown: "Đếm ngược Tự do",
+      life_kpi_swr: "Lương hưu Bền vững/tháng",
+      life_kpi_estate: "Tài sản Di sản Tuổi 85",
+      life_chart_title: "Biểu đồ Tài sản Toàn bộ Vòng đời",
+      life_table_title: "LỊCH TRÌNH DÒNG TIỀN TỪNG NĂM SUỐT CUỘC ĐỜI",
       tab_realestate: "Bất động sản & Vay",
       tab_dividend: "Tuyết lăn Cổ tức",
       btn_partners: "Đối tác",
@@ -801,6 +835,18 @@
   // --- Core State ---
   const state = {
     activeTab: 'compound',
+    lifestage: {
+      currentAge: 24,
+      freedomAge: 55,
+      lifeExpectancy: 85,
+      startingNetWorth: 10000,
+      monthlySavings: 500,
+      careerGrowth: 4.0,
+      retirementMonthlyBudget: 2500,
+      allocationRegime: 'growth',
+      inflationRate: 3.0
+    },
+
     currency: 'USD',
     currencySymbol: '$',
     currencyRate: 1,
@@ -918,6 +964,7 @@
   let dcaChart = null;
   let fireChart = null;
   let realestateChart = null;
+  let lifestageChart = null;
   let dividendChart = null;
   let deferredInstallPrompt = null;
   let audioCtx = null;
@@ -1464,19 +1511,29 @@
   // --- Live API Fetcher ---
   async function fetchLiveMarketData() {
     try {
-      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
-      if (!res.ok) throw new Error('API limit');
-      const data = await res.json();
-      if (data.bitcoin) {
-        state.prices.BTC = { price: data.bitcoin.usd, change: data.bitcoin.usd_24h_change || 0 };
-        state.prices.ETH = { price: data.ethereum.usd, change: data.ethereum.usd_24h_change || 0 };
-        state.prices.SOL = { price: data.solana.usd, change: data.solana.usd_24h_change || 0 };
+      // Direct high-speed 24h Binance Ticker API with zero rate limits
+      const bRes = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=[%22BTCUSDT%22,%22ETHUSDT%22,%22SOLUSDT%22]');
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        bData.forEach(item => {
+          if (item.symbol === 'BTCUSDT') {
+            state.prices.BTC = { price: parseFloat(item.lastPrice), change: parseFloat(item.priceChangePercent) };
+          } else if (item.symbol === 'ETHUSDT') {
+            state.prices.ETH = { price: parseFloat(item.lastPrice), change: parseFloat(item.priceChangePercent) };
+          } else if (item.symbol === 'SOLUSDT') {
+            state.prices.SOL = { price: parseFloat(item.lastPrice), change: parseFloat(item.priceChangePercent) };
+          }
+        });
       }
     } catch (e) {
       try {
-        const bRes = await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT');
-        const bData = await bRes.json();
-        if (bData.price) state.prices.BTC.price = parseFloat(bData.price);
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+        if (data.bitcoin) {
+          state.prices.BTC = { price: data.bitcoin.usd, change: data.bitcoin.usd_24h_change || 0 };
+          state.prices.ETH = { price: data.ethereum.usd, change: data.ethereum.usd_24h_change || 0 };
+          state.prices.SOL = { price: data.solana.usd, change: data.solana.usd_24h_change || 0 };
+        }
       } catch (err) {}
     }
     renderTickerUI();
@@ -1541,6 +1598,359 @@
   // --- Mathematical Engines ---
 
   // 1. Compound, Volatility Bands, Tax Drag & Inflation
+  
+  // ================================================================
+  // 8. UNIVERSAL LIFE-STAGE FINANCIAL NAVIGATOR ENGINE
+  // ================================================================
+  function computeLifeStage() {
+    const curAge = Math.max(15, Math.min(85, parseInt(state.lifestage.currentAge, 10) || 24));
+    let freeAge = Math.max(curAge + 1, Math.min(90, parseInt(state.lifestage.freedomAge, 10) || 55));
+    const lifeExp = Math.max(freeAge + 5, Math.min(100, parseInt(state.lifestage.lifeExpectancy, 10) || 85));
+
+    const startNetWorth = Math.max(0, state.lifestage.startingNetWorth || 0);
+    const monthlySavings = Math.max(0, state.lifestage.monthlySavings || 0);
+    const careerGrowth = Math.max(0, state.lifestage.careerGrowth || 4.0) / 100;
+    const retireBudgetMo = Math.max(100, state.lifestage.retirementMonthlyBudget || 2500);
+    const inflation = Math.max(0, state.lifestage.inflationRate || 3.0) / 100;
+    const regime = state.lifestage.allocationRegime || 'growth';
+
+    // APY by regime
+    const apyMap = {
+      conservative: 0.055,
+      balanced: 0.085,
+      growth: 0.105
+    };
+    const accumAPY = apyMap[regime] || 0.105;
+    const retireAPY = Math.min(accumAPY, 0.065); // Post-retirement de-risked preservation APY
+
+    const currentCalendarYear = 2026;
+    const timeline = [];
+    let netWorth = startNetWorth;
+    let peakNetWorth = startNetWorth;
+    let peakAge = curAge;
+    let peakYear = currentCalendarYear;
+    let currentMonthlySavings = monthlySavings;
+    let cumulativeWithdrawn = 0;
+    let portfolioSurvives = true;
+
+    for (let age = curAge; age <= lifeExp; age++) {
+      const yearIndex = age - curAge;
+      const calYear = currentCalendarYear + yearIndex;
+      const isAccumulating = age < freeAge;
+
+      let annualSavings = 0;
+      let annualLivingWithdrawn = 0;
+
+      // Determine Phase Tag
+      let phaseName = 'Foundation & Velocity';
+      if (age >= 30 && age < 50) phaseName = 'Peak Wealth Building';
+      else if (age >= 50 && age < freeAge) phaseName = 'Pre-Retire Consolidation';
+      else if (age >= freeAge) phaseName = 'Golden Independence';
+
+      if (yearIndex === 0) {
+        // Year 0
+        timeline.push({
+          age,
+          year: calYear,
+          phase: phaseName,
+          savingsAdded: 0,
+          livingWithdrawn: 0,
+          netWorth: netWorth,
+          realPurchasingPower: netWorth,
+          cumulativeWithdrawn: 0
+        });
+        continue;
+      }
+
+      if (isAccumulating) {
+        // Growth & Career phase
+        currentMonthlySavings = monthlySavings * Math.pow(1 + careerGrowth, yearIndex);
+        annualSavings = currentMonthlySavings * 12;
+        netWorth = (netWorth + annualSavings) * (1 + accumAPY);
+        peakNetWorth = netWorth;
+        peakAge = age;
+        peakYear = calYear;
+      } else {
+        // Freedom / Living phase
+        // Monthly retirement budget adjusted for inflation since base year
+        const adjustedAnnualLiving = (retireBudgetMo * 12) * Math.pow(1 + inflation, yearIndex);
+        annualLivingWithdrawn = adjustedAnnualLiving;
+        cumulativeWithdrawn += annualLivingWithdrawn;
+
+        if (netWorth > annualLivingWithdrawn) {
+          netWorth = (netWorth - annualLivingWithdrawn) * (1 + retireAPY);
+        } else {
+          netWorth = 0;
+          portfolioSurvives = false;
+        }
+      }
+
+      const realPower = netWorth / Math.pow(1 + inflation, yearIndex);
+
+      timeline.push({
+        age,
+        year: calYear,
+        phase: phaseName,
+        savingsAdded: annualSavings,
+        livingWithdrawn: annualLivingWithdrawn,
+        netWorth: netWorth,
+        realPurchasingPower: realPower,
+        cumulativeWithdrawn: cumulativeWithdrawn
+      });
+    }
+
+    const estate85 = timeline[timeline.length - 1].netWorth;
+    const countdownYears = Math.max(0, freeAge - curAge);
+
+    return {
+      currentAge: curAge,
+      freedomAge: freeAge,
+      lifeExpectancy: lifeExp,
+      peakNetWorth,
+      peakAge,
+      peakYear,
+      countdownYears,
+      estate85,
+      portfolioSurvives,
+      timeline,
+      annualRetireBudget: retireBudgetMo * 12,
+      swr: peakNetWorth > 0 ? ((retireBudgetMo * 12) / peakNetWorth) * 100 : 0
+    };
+  }
+
+  function renderLifeStage() {
+    const data = computeLifeStage();
+
+    // Update Ribbon Banner
+    const badgeAge = document.getElementById('life-badge-age');
+    if (badgeAge) badgeAge.textContent = data.currentAge;
+
+    const retireYear = document.getElementById('life-retire-year');
+    if (retireYear) retireYear.textContent = data.peakYear;
+
+    const retireAgeTxt = document.getElementById('life-retire-age-txt');
+    if (retireAgeTxt) retireAgeTxt.textContent = data.freedomAge;
+
+    const phaseBadge = document.getElementById('life-phase-badge');
+    const phaseDesc = document.getElementById('life-phase-desc');
+    if (phaseBadge && phaseDesc) {
+      if (data.currentAge < 30) {
+        phaseBadge.textContent = 'Foundation & Wealth Velocity';
+        phaseDesc.textContent = 'Focus: Maximize human capital, compound savings velocity, and eliminate high-interest liabilities.';
+        phaseBadge.className = 'px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono text-[10px] font-bold uppercase';
+      } else if (data.currentAge < 50) {
+        phaseBadge.textContent = 'Peak Wealth & Asset Building';
+        phaseDesc.textContent = 'Focus: Maximize monthly cash surplus, scale real estate and global equities index accumulation.';
+        phaseBadge.className = 'px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px] font-bold uppercase';
+      } else if (data.currentAge < data.freedomAge) {
+        phaseBadge.textContent = 'Pre-Retirement Consolidation';
+        phaseDesc.textContent = 'Focus: De-risk volatile assets, fortify dividend snowball, and establish healthcare buffers.';
+        phaseBadge.className = 'px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono text-[10px] font-bold uppercase';
+      } else {
+        phaseBadge.textContent = 'Golden Freedom & Living Phase';
+        phaseDesc.textContent = 'Focus: Enjoy perpetual cashflow, capital preservation, and multi-generational legacy estate.';
+        phaseBadge.className = 'px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono text-[10px] font-bold uppercase';
+      }
+    }
+
+    // KPIs
+    const peakEl = document.getElementById('life-kpi-peak');
+    if (peakEl) peakEl.textContent = formatCurrency(data.peakNetWorth);
+
+    const peakAgeEl = document.getElementById('life-kpi-peak-age');
+    if (peakAgeEl) peakAgeEl.textContent = `At Age ${data.freedomAge} (Year ${data.peakYear})`;
+
+    const countEl = document.getElementById('life-kpi-countdown');
+    if (countEl) countEl.textContent = `${data.countdownYears} Years`;
+
+    const countDate = document.getElementById('life-kpi-retire-date');
+    if (countDate) countDate.textContent = `Freedom Year ${data.peakYear}`;
+
+    const penEl = document.getElementById('life-kpi-pension');
+    if (penEl) penEl.textContent = `${formatCurrency(state.lifestage.retirementMonthlyBudget || 2500)}/mo`;
+
+    const swrEl = document.getElementById('life-kpi-swr-rate');
+    if (swrEl) swrEl.textContent = `SWR: ${data.swr.toFixed(1)}%`;
+
+    const estEl = document.getElementById('life-kpi-estate');
+    if (estEl) estEl.textContent = formatCurrency(data.estate85);
+
+    const survEl = document.getElementById('life-kpi-survival');
+    if (survEl) {
+      if (data.portfolioSurvives) {
+        survEl.textContent = '✓ Portfolio Never Depletes';
+        survEl.className = 'text-[10px] text-emerald-400 font-mono';
+      } else {
+        survEl.textContent = '⚠️ Risk of Depletion at Age 85';
+        survEl.className = 'text-[10px] text-rose-400 font-mono';
+      }
+    }
+
+    // Populate Table
+    const tbody = document.getElementById('life-table-body');
+    if (tbody) {
+      tbody.innerHTML = '';
+      data.timeline.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 0 ? 'bg-zinc-900/30 hover:bg-zinc-800/40' : 'hover:bg-zinc-800/40';
+        if (row.age === data.freedomAge) {
+          tr.className = 'bg-emerald-950/20 border-y border-emerald-500/40 font-bold';
+        }
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold ${row.age === data.freedomAge ? 'text-emerald-400' : 'text-zinc-200'}">Age ${row.age}</td>
+          <td class="py-2 px-3 text-zinc-400 font-num">${row.year}</td>
+          <td class="py-2 px-3 text-[11px] text-zinc-300">${row.phase}</td>
+          <td class="py-2 px-3 text-right text-emerald-400 font-num">${row.savingsAdded > 0 ? '+' + formatCurrency(row.savingsAdded) : '—'}</td>
+          <td class="py-2 px-3 text-right text-rose-400 font-num">${row.livingWithdrawn > 0 ? '-' + formatCurrency(row.livingWithdrawn) : '—'}</td>
+          <td class="py-2 px-3 text-right font-bold font-num ${row.netWorth > 0 ? 'text-zinc-100' : 'text-rose-400'}">${formatCurrency(row.netWorth)}</td>
+          <td class="py-2 px-3 text-right text-blue-400 font-num">${formatCurrency(row.realPurchasingPower)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderLifeStageChart(data);
+  }
+
+  function renderLifeStageChart(data) {
+    const canvas = document.getElementById('lifestageChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const labels = data.timeline.map(d => `Age ${d.age} (${d.year})`);
+    const nominalData = data.timeline.map(d => d.netWorth * state.currencyRate);
+    const realData = data.timeline.map(d => d.realPurchasingPower * state.currencyRate);
+    const withdrawnData = data.timeline.map(d => d.cumulativeWithdrawn * state.currencyRate);
+
+    if (lifestageChart) {
+      lifestageChart.data.labels = labels;
+      lifestageChart.data.datasets[0].data = nominalData;
+      lifestageChart.data.datasets[1].data = realData;
+      lifestageChart.data.datasets[2].data = withdrawnData;
+      lifestageChart.update();
+      return;
+    }
+
+    lifestageChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Nominal Net Worth',
+            data: nominalData,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            fill: true,
+            borderWidth: 2.2,
+            tension: 0.15,
+            pointRadius: 0
+          },
+          {
+            label: 'Real Value (CPI Adjusted)',
+            data: realData,
+            borderColor: '#3b82f6',
+            backgroundColor: 'transparent',
+            borderWidth: 1.8,
+            tension: 0.15,
+            pointRadius: 0
+          },
+          {
+            label: 'Cumulative Living Expenses',
+            data: withdrawnData,
+            borderColor: '#f59e0b',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            borderDash: [4, 4],
+            tension: 0.1,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181b',
+            borderColor: '#3f3f46',
+            borderWidth: 1,
+            titleColor: '#fafafa',
+            bodyColor: '#e4e4e7',
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${formatCurrency(ctx.raw / state.currencyRate)}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 } } },
+          y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 }, callback: v => formatShort(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  // ================================================================
+  // AUTO-DETECT VISITOR COUNTRY & NATIVE CURRENCY (100% PRIVATE)
+  // ================================================================
+  function autoDetectUserCurrency() {
+    if (localStorage.getItem('nlyield_currency_explicit')) return;
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      const lang = navigator.language || '';
+      
+      const TZ_MAP = {
+        'Asia/Ho_Chi_Minh': 'VND',
+        'Asia/Saigon': 'VND',
+        'Asia/Tokyo': 'JPY',
+        'Asia/Seoul': 'KRW',
+        'Asia/Singapore': 'SGD',
+        'Asia/Bangkok': 'THB',
+        'Asia/Jakarta': 'IDR',
+        'Asia/Kuala_Lumpur': 'MYR',
+        'Asia/Manila': 'PHP',
+        'Asia/Kolkata': 'INR',
+        'Asia/Calcutta': 'INR',
+        'Asia/Dubai': 'AED',
+        'Asia/Riyadh': 'SAR',
+        'Europe/London': 'GBP',
+        'Europe/Berlin': 'EUR',
+        'Europe/Paris': 'EUR',
+        'Europe/Rome': 'EUR',
+        'Europe/Madrid': 'EUR',
+        'Europe/Amsterdam': 'EUR',
+        'Europe/Brussels': 'EUR',
+        'Europe/Zurich': 'CHF',
+        'Europe/Stockholm': 'SEK',
+        'Europe/Istanbul': 'TRY',
+        'America/New_York': 'USD',
+        'America/Los_Angeles': 'USD',
+        'America/Chicago': 'USD',
+        'America/Toronto': 'CAD',
+        'America/Vancouver': 'CAD',
+        'America/Sao_Paulo': 'BRL',
+        'America/Mexico_City': 'MXN',
+        'Australia/Sydney': 'AUD',
+        'Australia/Melbourne': 'AUD',
+        'Pacific/Auckland': 'NZD',
+        'Africa/Johannesburg': 'ZAR'
+      };
+
+      for (const [key, cur] of Object.entries(TZ_MAP)) {
+        if (tz.includes(key)) {
+          selectCurrency(cur);
+          return;
+        }
+      }
+
+      if (tz.startsWith('Europe/')) selectCurrency('EUR');
+      else if (tz.startsWith('America/')) selectCurrency('USD');
+      else if (tz.startsWith('Asia/') && lang.includes('vi')) selectCurrency('VND');
+    } catch (e) {}
+  }
+
   function computeCompound() {
     const P = Math.max(0, state.compound.initialDeposit || 0);
     const PMT = Math.max(0, state.compound.monthlyDeposit || 0);
@@ -3388,6 +3798,7 @@
       if (activeEl) activeEl.classList.remove('hidden');
 
       if (tabName === 'compound') renderCompound();
+      if (tabName === 'lifestage') renderLifeStage();
       if (tabName === 'arena') renderArena();
       if (tabName === 'dca') renderDCA();
       if (tabName === 'fire') renderFIRE();
@@ -3703,6 +4114,42 @@
       });
     }
 
+    
+    // Universal Life Navigator Sliders & Listeners
+    linkSlider('life-in-age', 'life-range-age', state.lifestage, 'currentAge', renderLifeStage);
+    linkSlider('life-in-freedom', 'life-range-freedom', state.lifestage, 'freedomAge', renderLifeStage);
+    linkSlider('life-in-networth', 'life-range-networth', state.lifestage, 'startingNetWorth', renderLifeStage);
+    linkSlider('life-in-savings', 'life-range-savings', state.lifestage, 'monthlySavings', renderLifeStage);
+
+    ['life-in-growth', 'life-in-budget', 'life-in-inflation', 'life-in-expectancy'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          if (id === 'life-in-growth') state.lifestage.careerGrowth = parseFloat(el.value) || 0;
+          if (id === 'life-in-budget') state.lifestage.retirementMonthlyBudget = parseFloat(el.value) || 0;
+          if (id === 'life-in-inflation') state.lifestage.inflationRate = parseFloat(el.value) || 0;
+          if (id === 'life-in-expectancy') state.lifestage.lifeExpectancy = parseInt(el.value, 10) || 85;
+          renderLifeStage();
+        });
+      }
+    });
+
+    document.querySelectorAll('.life-regime-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        state.lifestage.allocationRegime = btn.dataset.regime;
+        document.querySelectorAll('.life-regime-btn').forEach(b => {
+          b.className = 'life-regime-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
+          const sub = b.querySelector('.block');
+          if (sub) sub.className = 'block text-[9px] text-zinc-500 font-sans';
+        });
+        btn.className = 'life-regime-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
+        const activeSub = btn.querySelector('.block');
+        if (activeSub) activeSub.className = 'block text-[9px] text-zinc-700 font-sans font-semibold';
+        renderLifeStage();
+      });
+    });
+
     // Real Estate Sliders & Input Listeners
     linkSlider('re-in-price', 're-range-price', state.realestate, 'propertyValue', renderRealEstate);
     linkSlider('re-in-downpct', 're-range-downpct', state.realestate, 'downPaymentPct', renderRealEstate);
@@ -3918,6 +4365,7 @@
     }
 
     setupEvents();
+    autoDetectUserCurrency();
     applyLanguage(state.lang);
     updateSoundUI();
 
