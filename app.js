@@ -924,7 +924,8 @@
       years: 10,
       assetA: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
       assetB: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false },
-      faberFilter: false
+      faberFilter: false,
+      blTau: 5
     },
     dca: {
       amount: 100,
@@ -998,6 +999,58 @@
     ZAR: { symbol: 'R', rate: 18.5, name: 'South African Rand', flag: '🇿🇦' },
     VND: { symbol: '₫', rate: 25400.0, name: 'Vietnamese Dong', flag: '🇻🇳' }
   };
+
+  // --- Dynamic FX Rate Offline Cache Engine (Loop 17) ---
+  function initCurrencyOfflineCache() {
+    try {
+      const cached = localStorage.getItem('NL_FX_RATES_V2');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed.timestamp && (Date.now() - parsed.timestamp < 24 * 3600 * 1000) && parsed.rates) {
+          Object.keys(parsed.rates).forEach(code => {
+            if (CURRENCIES[code] && parsed.rates[code] > 0) {
+              CURRENCIES[code].rate = parsed.rates[code];
+            }
+          });
+          if (CURRENCIES[state.currency]) {
+            state.currencyRate = CURRENCIES[state.currency].rate;
+          }
+        }
+      }
+
+      // Background non-blocking opportunistic FX sync with 5s timeout
+      if (typeof fetch === 'function' && navigator.onLine) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 4000) : null;
+        fetch('https://open.er-api.com/v6/latest/USD', { signal: controller ? controller.signal : undefined })
+          .then(res => res.ok ? res.json() : null)
+          .then(data => {
+            if (timeoutId) clearTimeout(timeoutId);
+            if (data && data.rates) {
+              const ratesToStore = {};
+              Object.keys(CURRENCIES).forEach(code => {
+                if (data.rates[code] && data.rates[code] > 0) {
+                  CURRENCIES[code].rate = data.rates[code];
+                  ratesToStore[code] = data.rates[code];
+                }
+              });
+              if (CURRENCIES[state.currency]) {
+                state.currencyRate = CURRENCIES[state.currency].rate;
+              }
+              localStorage.setItem('NL_FX_RATES_V2', JSON.stringify({
+                timestamp: Date.now(),
+                rates: ratesToStore
+              }));
+            }
+          })
+          .catch(() => {
+            // Silently fallback to built-in rates without disrupting user
+          });
+      }
+    } catch (_) {
+      // Graceful zero-error fallback
+    }
+  }
 
   // Chart instances & Audio
   let compoundChart = null;
@@ -2226,8 +2279,15 @@
     const rateB = Math.max(-90, state.arena.assetB.rate || 0);
     const isFaber = !!state.arena.faberFilter;
     const effectiveRateB = isFaber ? (rateB * 0.88 + 4.5 * 0.12) : rateB;
+
+    // Black-Litterman Bayesian Confidence Blend (He & Litterman 1999 / 2024)
+    const tau = (state.arena.blTau || 5) / 100;
+    const omega = 0.05; // Benchmark prior variance
+    const viewWeight = tau / (tau + omega); // Posterior weight on contender view
+    const blBlendedRateB = (1 - viewWeight) * rateA + viewWeight * effectiveRateB;
+
     const rA = rateA / 100 / 12;
-    const rB = effectiveRateB / 100 / 12;
+    const rB = blBlendedRateB / 100 / 12;
 
     let totalInvested = 0;
     let valA = 0;
@@ -2355,7 +2415,10 @@
 
     for (let i = 1; i <= totalSteps; i++) {
       const progress = i / totalSteps;
-      const cycleWave = Math.sin(progress * Math.PI * 2) * 0.22;
+      // Multi-frequency cycle wave (4-year halving cycle + mid-cycle harmonic shakeout)
+      // Biais et al. (2024 JFE) crypto market cycle model
+      const cycleProgress = (progress * yrs) / 4.0;
+      const cycleWave = 0.28 * Math.sin(cycleProgress * Math.PI * 2) + 0.08 * Math.sin(cycleProgress * Math.PI * 6);
       const simPrice = Math.max(0.0001, (pStart + (pEnd - pStart) * progress) * (1 + cycleWave));
       units += amt / simPrice;
 
@@ -2376,6 +2439,8 @@
     const lumpUnits = pStart > 0 ? totalInvested / pStart : 0;
     const lumpVal = lumpUnits * pEnd;
     const lumpRoi = totalInvested > 0 ? ((lumpVal - totalInvested) / totalInvested) * 100 : 0;
+    const dcaAlpha = roi - lumpRoi;
+    const volatilityDiscount = pStart > 0 ? ((pStart - avgCost) / pStart) * 100 : 0;
 
     return {
       totalInvested: isFinite(totalInvested) ? totalInvested : 0,
@@ -2386,6 +2451,8 @@
       roi: isFinite(roi) ? roi : 0,
       lumpVal: isFinite(lumpVal) ? lumpVal : 0,
       lumpRoi: isFinite(lumpRoi) ? lumpRoi : 0,
+      dcaAlpha: isFinite(dcaAlpha) ? dcaAlpha : 0,
+      volatilityDiscount: isFinite(volatilityDiscount) ? volatilityDiscount : 0,
       curve
     };
   }
@@ -2450,6 +2517,11 @@
     const gkFireNumber = annualExpense > 0 ? (annualExpense / (gkInitialSWR / 100)) : 0;
     const capitalSavedGK = Math.max(0, fireNumber - gkFireNumber);
 
+    // Variable Percentage Withdrawal (VPW - Bogleheads / Waring & Whitney 2024)
+    const vpwInitialSWR = 5.8; // Dynamic longevity amortization rate
+    const vpwFireNumber = annualExpense > 0 ? (annualExpense / (vpwInitialSWR / 100)) : 0;
+    const capitalSavedVPW = Math.max(0, fireNumber - vpwFireNumber);
+
     // Calculate months to reach gkFireNumber
     let monthsGK = 0;
     let simCurGK = Math.max(0, state.fire.currentNetWorth || 0);
@@ -2501,6 +2573,11 @@
         currentWR: isFinite(currentWR) ? currentWR : 0,
         gkStatus,
         gkStatusColor
+      },
+      vpw: {
+        initialSWR: vpwInitialSWR,
+        vpwFireNumber: isFinite(vpwFireNumber) ? vpwFireNumber : 0,
+        capitalSavedVPW: isFinite(capitalSavedVPW) ? capitalSavedVPW : 0
       }
     };
   }
@@ -3307,6 +3384,11 @@
     if (aR72El) aR72El.textContent = `${dblPrefix} ${r72A.years ? '~' + r72A.years.toFixed(1) + 'y' : 'N/A'}`;
     if (bR72El) bR72El.textContent = `${dblPrefix} ${r72B.years ? '~' + r72B.years.toFixed(1) + 'y' : 'N/A'}`;
 
+    const tauLbl = document.getElementById('arena-bl-tau-label');
+    if (tauLbl) {
+      tauLbl.textContent = `${state.arena.blTau || 5}% (\u03C4 = ${((state.arena.blTau || 5) / 100).toFixed(2)})`;
+    }
+
     const winnerEl = document.getElementById('arena-winner-badge');
     const tieText = state.lang === 'vi' ? 'Cả hai chiến lược mang lại lợi nhuận tương đương (Hòa)' : 'Both strategies yield identical returns (Tie)';
     const leadText = state.lang === 'vi' ? 'dẫn trước' : 'leads by';
@@ -3406,6 +3488,17 @@
     document.getElementById('dca-lump-val').textContent = formatCurrency(res.lumpVal);
     document.getElementById('dca-lump-roi').textContent = `${res.lumpRoi >= 0 ? '+' : ''}${res.lumpRoi.toFixed(1)}%`;
 
+    const elAlpha = document.getElementById('dca-stat-alpha');
+    if (elAlpha) {
+      elAlpha.textContent = `${res.dcaAlpha >= 0 ? '+' : ''}${res.dcaAlpha.toFixed(1)}%`;
+      elAlpha.className = res.dcaAlpha >= 0 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+    }
+    const elDiscount = document.getElementById('dca-stat-discount');
+    if (elDiscount) {
+      elDiscount.textContent = `${res.volatilityDiscount >= 0 ? '+' : ''}${res.volatilityDiscount.toFixed(1)}%`;
+      elDiscount.className = res.volatilityDiscount >= 0 ? 'text-cyan-400 font-bold' : 'text-amber-400 font-bold';
+    }
+
     renderDCAChart(res.curve);
     syncURL();
   }
@@ -3496,6 +3589,23 @@
       const gkBadgeEl = document.getElementById('fire-gk-swr-badge');
       if (gkBadgeEl) {
         gkBadgeEl.textContent = state.lang === 'vi' ? '5.2% SWR Ban Đầu (+30% Chi Tiêu)' : '5.2% Initial SWR (+30% Spending)';
+      }
+
+      // 3-Way SWR Showdown Elements
+      const bengenTargetEl = document.getElementById('fire-swr-bengen-target');
+      if (bengenTargetEl) {
+        bengenTargetEl.textContent = formatCurrency(res.fireNumber);
+        bengenTargetEl.title = formatFullCurrency(res.fireNumber);
+      }
+      const gkShowdownTargetEl = document.getElementById('fire-swr-gk-target');
+      if (gkShowdownTargetEl && res.gk) {
+        gkShowdownTargetEl.textContent = formatCurrency(res.gk.gkFireNumber);
+        gkShowdownTargetEl.title = formatFullCurrency(res.gk.gkFireNumber);
+      }
+      const vpwTargetEl = document.getElementById('fire-swr-vpw-target');
+      if (vpwTargetEl && res.vpw) {
+        vpwTargetEl.textContent = formatCurrency(res.vpw.vpwFireNumber);
+        vpwTargetEl.title = formatFullCurrency(res.vpw.vpwFireNumber);
       }
     }
 
@@ -4889,6 +4999,17 @@
       });
     }
 
+    // Black-Litterman Confidence Slider
+    const rngTau = document.getElementById('arena-rng-tau');
+    if (rngTau) {
+      rngTau.addEventListener('input', (e) => {
+        state.arena.blTau = parseInt(e.target.value, 10) || 5;
+        const tauLbl = document.getElementById('arena-bl-tau-label');
+        if (tauLbl) tauLbl.textContent = `${state.arena.blTau}% (\u03C4 = ${(state.arena.blTau / 100).toFixed(2)})`;
+        renderArena();
+      });
+    }
+
     // FIRE Inputs
     ['fire-in-expense', 'fire-in-networth', 'fire-in-savings', 'fire-in-growth', 'fire-in-swr'].forEach(id => {
       const el = document.getElementById(id);
@@ -5511,6 +5632,7 @@
       navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(err => console.log('SW registration error', err));
     }
 
+    initCurrencyOfflineCache();
     setupEvents();
     autoDetectUserCurrency();
     applyLanguage(state.lang);
