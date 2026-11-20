@@ -1098,6 +1098,14 @@
     return `${sym}${Math.round(converted)}`;
   }
 
+  // High-precision Aliases
+  function formatMoney(val, precision = 0) {
+    return formatCurrency(val, precision);
+  }
+  function formatMoneyCompact(val) {
+    return formatShort(val);
+  }
+
   function formatUnits(units) {
     if (units === undefined || units === null || isNaN(units) || !isFinite(units)) return '0 Units';
     if (units >= 1_000_000) return `${(units / 1_000_000).toFixed(2)}M Units`;

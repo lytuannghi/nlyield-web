@@ -1,12 +1,12 @@
-// NLYield Service Worker v5 — Complete Offline Workstation Performance
-const CACHE_NAME = 'nlyield-cache-v5';
+// NLYield Service Worker v6 — Complete Offline Workstation Performance
+const CACHE_NAME = 'nlyield-cache-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
   './style.css',
-  './app.js?v=3.5.2',
+  './app.js?v=3.5.3',
   './manifest.json',
   './icon.svg',
   'https://cdn.tailwindcss.com',
