@@ -150,6 +150,7 @@
       compounding_frequency: "Compounding Frequency",
       tip_frequency: "How frequently investment gains compound. Daily compounding yields the highest mathematical APY; monthly is the traditional institutional standard.",
       view_line: "Line View",
+      view_bar: "Bar View",
       view_donut: "Allocation Donut",
       donut_principal: "Principal Deposits",
       donut_compound: "Compound Growth",
@@ -501,6 +502,7 @@
       compounding_frequency: "Tần suất ghép lãi",
       tip_frequency: "Tần suất tính lãi kép và cộng dồn vào vốn gốc. Tính lãi hàng ngày đem lại APY cao nhất; hàng tháng là chuẩn tài chính phổ thông.",
       view_line: "Đường tăng trưởng",
+      view_bar: "Biểu đồ cột",
       view_donut: "Biểu đồ Donut",
       donut_principal: "Vốn gốc nạp",
       donut_compound: "Lãi kép sinh ra",
@@ -564,6 +566,7 @@
       compounding_frequency: "Frecuencia de Capitalización",
       tip_frequency: "Frecuencia con la que los intereses se calculan y se abonan al capital. La capitalización diaria genera el mayor rendimiento anual efectivo (APY).",
       view_line: "Vista Línea",
+      view_bar: "Vista Barras",
       view_donut: "Donut de Asignación",
       donut_principal: "Depósitos Principales",
       donut_compound: "Crecimiento Compuesto",
@@ -627,6 +630,7 @@
       compounding_frequency: "Zinseszins-Frequenz",
       tip_frequency: "Häufigkeit, mit der Zinsen berechnet und dem Kapital gutgeschrieben werden. Tägliche Verzinsung maximiert den effektiven Jahreszins (APY).",
       view_line: "Linienansicht",
+      view_bar: "Balkenansicht",
       view_donut: "Allokations-Donut",
       donut_principal: "Haupteinlagen",
       donut_compound: "Zinseszinseffekt",
@@ -690,6 +694,7 @@
       compounding_frequency: "Fréquence de Capitalisation",
       tip_frequency: "Fréquence à laquelle les intérêts sont calculés et ajoutés au capital. La capitalisation quotidienne offre le rendement annuel effectif (APY) le plus élevé.",
       view_line: "Vue Courbe",
+      view_bar: "Vue Barres",
       view_donut: "Donut d'Allocation",
       donut_principal: "Dépôts Principaux",
       donut_compound: "Croissance Composée",
@@ -753,6 +758,7 @@
       compounding_frequency: "複利計算頻度",
       tip_frequency: "利息が計算され元本に組み入れられる頻度。日次複利計算が最も高い実効年間利回り（APY）を生み出します。",
       view_line: "ライン曲線",
+      view_bar: "棒グラフ",
       view_donut: "配分ドーナツ",
       donut_principal: "投入元本",
       donut_compound: "複利成長益",
@@ -816,6 +822,7 @@
       compounding_frequency: "复利计算频率",
       tip_frequency: "利息计算并计入本金滚存的频率。每日复利可产生最高的实际有效年化收益率（APY）。",
       view_line: "增长曲线",
+      view_bar: "柱状图",
       view_donut: "资产分配甜甜圈",
       donut_principal: "本金总投入",
       donut_compound: "复利增长收益",
@@ -1115,6 +1122,22 @@
   }
 
   // --- Formatting Helpers with Extreme Number & NaN Guards ---
+  function formatFullCurrency(val) {
+    if (val === undefined || val === null || isNaN(val) || !isFinite(val)) {
+      return `${state.currencySymbol}0`;
+    }
+    const converted = val * state.currencyRate;
+    const sym = state.currencySymbol;
+    const zeroDec = ['VND', 'JPY', 'KRW', 'IDR'];
+    if (zeroDec.includes(state.currency)) {
+      return `${sym}${Math.round(converted).toLocaleString()}`;
+    }
+    return `${sym}${converted.toLocaleString(undefined, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2
+    })}`;
+  }
+
   function formatCurrency(val, precision = 0) {
     if (val === undefined || val === null || isNaN(val) || !isFinite(val)) {
       return `${state.currencySymbol}0`;
@@ -1124,7 +1147,14 @@
     const abs = Math.abs(converted);
     const zeroDec = ['VND', 'JPY', 'KRW', 'IDR'];
 
-    // Auto-compact for extreme numbers to prevent layout breaking
+    // Auto-compact for extreme numbers to prevent layout breaking across all currencies
+    if (abs >= 1_000_000_000_000_000) {
+      const qVal = (converted / 1_000_000_000_000_000).toLocaleString(undefined, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+      });
+      return `${sym}${qVal}Q`;
+    }
     if (abs >= 1_000_000_000_000) {
       const tVal = (converted / 1_000_000_000_000).toLocaleString(undefined, {
         minimumFractionDigits: 1,
@@ -1132,12 +1162,19 @@
       });
       return `${sym}${tVal}T`;
     }
-    if (abs >= 10_000_000_000 && zeroDec.includes(state.currency)) {
+    if (abs >= 1_000_000_000) {
       const bVal = (converted / 1_000_000_000).toLocaleString(undefined, {
         minimumFractionDigits: 1,
         maximumFractionDigits: 2
       });
       return `${sym}${bVal}B`;
+    }
+    if (abs >= 100_000_000 && zeroDec.includes(state.currency)) {
+      const mVal = (converted / 1_000_000).toLocaleString(undefined, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+      });
+      return `${sym}${mVal}M`;
     }
 
     if (zeroDec.includes(state.currency)) {
@@ -2282,18 +2319,47 @@
     const data = computeCompound();
     const final = data[data.length - 1];
 
-    document.getElementById('stat-deposited').textContent = formatCurrency(final.deposited);
-    document.getElementById('stat-nominal').textContent = formatCurrency(final.nominal);
-    document.getElementById('stat-aftertax').textContent = formatCurrency(final.afterTax);
+    const elDep = document.getElementById('stat-deposited');
+    const elNom = document.getElementById('stat-nominal');
+    const elAft = document.getElementById('stat-aftertax');
+    const elTax = document.getElementById('stat-taxdrag');
+    const elReal = document.getElementById('stat-real');
+    const elProf = document.getElementById('stat-profit');
+    const elLost = document.getElementById('stat-lost');
+
+    if (elDep) {
+      elDep.textContent = formatCurrency(final.deposited);
+      elDep.title = formatFullCurrency(final.deposited);
+    }
+    if (elNom) {
+      elNom.textContent = formatCurrency(final.nominal);
+      elNom.title = formatFullCurrency(final.nominal);
+    }
+    if (elAft) {
+      elAft.textContent = formatCurrency(final.afterTax);
+      elAft.title = formatFullCurrency(final.afterTax);
+    }
     const taxDragText = state.lang === 'vi' ? 'Hao hụt thuế' : 'Tax Drag';
-    document.getElementById('stat-taxdrag').textContent = `-${formatCurrency(final.taxLost)} ${taxDragText}`;
-    document.getElementById('stat-real').textContent = formatCurrency(final.real);
+    if (elTax) {
+      elTax.textContent = `-${formatShort(final.taxLost)} ${taxDragText}`;
+      elTax.title = `-${formatFullCurrency(final.taxLost)} ${taxDragText}`;
+    }
+    if (elReal) {
+      elReal.textContent = formatCurrency(final.real);
+      elReal.title = formatFullCurrency(final.real);
+    }
 
     const roi = final.deposited > 0 ? (final.profit / final.deposited) * 100 : 0;
     const profitSign = final.profit >= 0 ? '+' : '';
     const roiSign = roi >= 0 ? '+' : '';
-    document.getElementById('stat-profit').textContent = `${profitSign}${formatCurrency(final.profit)} (${roiSign}${roi.toFixed(0)}%)`;
-    document.getElementById('stat-lost').textContent = `-${formatCurrency(final.inflationLost)}`;
+    if (elProf) {
+      elProf.textContent = `${profitSign}${formatShort(final.profit)} (${roiSign}${roi.toFixed(0)}%)`;
+      elProf.title = `${profitSign}${formatFullCurrency(final.profit)} (${roiSign}${roi.toFixed(2)}%)`;
+    }
+    if (elLost) {
+      elLost.textContent = `-${formatCurrency(final.inflationLost)}`;
+      elLost.title = `-${formatFullCurrency(final.inflationLost)}`;
+    }
 
     // Psychological Milestone Celebrations ($100k, $250k, $500k, $1M, $5M, $10M)
     const MILESTONES = [
@@ -2724,32 +2790,48 @@
     playTactileClick();
     state.compound.chartView = view;
     const isLine = view === 'line';
+    const isBar = view === 'bar';
+    const isDonut = view === 'donut';
 
     const btnLine = document.getElementById('btn-chart-line');
+    const btnBar = document.getElementById('btn-chart-bar');
     const btnDonut = document.getElementById('btn-chart-donut');
-    if (btnLine && btnDonut) {
-      btnLine.classList.toggle('text-white', isLine);
-      btnLine.classList.toggle('bg-zinc-700', isLine);
-      btnLine.classList.toggle('text-zinc-400', !isLine);
-      btnLine.setAttribute('aria-pressed', isLine ? 'true' : 'false');
 
-      btnDonut.classList.toggle('text-white', !isLine);
-      btnDonut.classList.toggle('bg-zinc-700', !isLine);
-      btnDonut.classList.toggle('text-zinc-400', isLine);
-      btnDonut.setAttribute('aria-pressed', !isLine ? 'true' : 'false');
+    [btnLine, btnBar, btnDonut].forEach(b => {
+      if (!b) return;
+      b.classList.remove('text-white', 'bg-zinc-700');
+      b.classList.add('text-zinc-400');
+      b.setAttribute('aria-pressed', 'false');
+    });
+
+    if (isLine && btnLine) {
+      btnLine.classList.add('text-white', 'bg-zinc-700');
+      btnLine.classList.remove('text-zinc-400');
+      btnLine.setAttribute('aria-pressed', 'true');
+    } else if (isBar && btnBar) {
+      btnBar.classList.add('text-white', 'bg-zinc-700');
+      btnBar.classList.remove('text-zinc-400');
+      btnBar.setAttribute('aria-pressed', 'true');
+    } else if (isDonut && btnDonut) {
+      btnDonut.classList.add('text-white', 'bg-zinc-700');
+      btnDonut.classList.remove('text-zinc-400');
+      btnDonut.setAttribute('aria-pressed', 'true');
     }
 
     const lineContainer = document.getElementById('compound-line-container');
     const donutContainer = document.getElementById('compound-donut-container');
     const lineLegend = document.getElementById('compound-line-legend');
+    const barLegend = document.getElementById('compound-bar-legend');
     const donutLegend = document.getElementById('compound-donut-legend');
     const volBtn = document.getElementById('btn-toggle-volatility');
     const volRange = document.getElementById('volatility-range-box');
 
-    if (lineContainer) lineContainer.classList.toggle('hidden', !isLine);
-    if (donutContainer) donutContainer.classList.toggle('hidden', isLine);
+    // lineContainer houses canvas#compoundChart, which renders both the Line chart and the Stacked Bar chart
+    if (lineContainer) lineContainer.classList.toggle('hidden', isDonut);
+    if (donutContainer) donutContainer.classList.toggle('hidden', !isDonut);
     if (lineLegend) lineLegend.classList.toggle('hidden', !isLine);
-    if (donutLegend) donutLegend.classList.toggle('hidden', isLine);
+    if (barLegend) barLegend.classList.toggle('hidden', !isBar);
+    if (donutLegend) donutLegend.classList.toggle('hidden', !isDonut);
     if (volBtn) volBtn.classList.toggle('hidden', !isLine);
     if (volRange) {
       if (!isLine) volRange.classList.add('hidden');
