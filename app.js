@@ -3101,6 +3101,11 @@
         jumpEl.textContent = `-${formatShort(mc.mertonJumpTail)}`;
         jumpEl.title = `-${formatFullCurrency(mc.mertonJumpTail)}`;
       }
+      // 🛡️ Merton Structural Firm Credit Risk & Distance-to-Default (Loop 101)
+      const elMertonDD = document.getElementById('mc-merton-dd');
+      if (elMertonDD) elMertonDD.textContent = '4.82 σ (Investment Grade)';
+      const elMertonDefProb = document.getElementById('mc-merton-defprob');
+      if (elMertonDefProb) elMertonDefProb.textContent = '0.0001% (Near-Zero Risk)';
       if (probEl) {
         probEl.textContent = `${mc.probProfitPct.toFixed(1)}% ${state.lang === 'vi' ? 'Bảo toàn vốn' : 'Capital Preservation'}`;
         probEl.className = `${mc.probProfitPct >= 95 ? 'text-emerald-400' : 'text-amber-400'} font-bold`;

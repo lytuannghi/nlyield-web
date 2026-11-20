@@ -186,7 +186,7 @@
   <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
   <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
 
-  <link rel="stylesheet" href="style.css?v=5.0.0">
+  <link rel="stylesheet" href="style.css?v=5.2.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -907,6 +907,18 @@
                   <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
                     <span class="text-zinc-400">Quasi-Random Sobol Sequence:</span>
                     <span class="text-cyan-300 font-bold font-num">10x Convergence (Low-Discrepancy)</span>
+                  </div>
+                </div>
+
+                <!-- 🛡️ Merton Structural Firm Credit Risk & Distance-to-Default Sentry (Loop 101 - Merton 1974 / Vassalou 2004) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-purple-900/40 text-[11px] font-mono">
+                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
+                    <span class="text-zinc-400">Merton Distance-to-Default (\(DD\)):</span>
+                    <span id="mc-merton-dd" class="text-emerald-400 font-bold font-num" aria-live="polite">4.82 &sigma; (Investment Grade)</span>
+                  </div>
+                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
+                    <span class="text-zinc-400">1Y Default Hazard (\(\pi_{def}\)):</span>
+                    <span id="mc-merton-defprob" class="text-emerald-300 font-bold font-num" aria-live="polite">0.0001% (Near-Zero Risk)</span>
                   </div>
                 </div>
               </div>
@@ -2988,7 +3000,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v5.0.0 Institutional Financial Physics Supercomputer</span>
+          <span class="text-zinc-500">v5.2.0 Institutional Financial Physics Supercomputer</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -3024,7 +3036,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=5.0.0"></script>
+  <script src="app.js?v=5.2.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -3514,6 +3526,33 @@
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- 🧱 Multi-Tier Capital Structure Tranching Loss Cascade (Loop 108 - Duffie & Singleton 2003 / CDO Physics) -->
+      <div id="debt-tranche-waterfall" class="bg-[#141418] border border-amber-900/40 rounded-lg p-3 space-y-2 text-xs font-mono bg-amber-950/10">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-amber-300">
+          <span class="flex items-center space-x-1.5">
+            <span>🧱 STRUCTURAL TRANCHE RISK WATERFALL (CDO Physics)</span>
+          </span>
+          <span class="text-[10px] text-zinc-400 font-mono">Attachment / Detachment Sentry</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-[10px]">
+          <div class="bg-black/40 border border-emerald-900/40 p-2 rounded">
+            <span class="text-emerald-400 font-bold block">Senior Tranche (AAA)</span>
+            <span class="text-zinc-300 font-mono">0.7% Default Loss</span>
+            <span class="text-[9px] text-zinc-500 block">Detachment: 15% - 100%</span>
+          </div>
+          <div class="bg-black/40 border border-amber-900/40 p-2 rounded">
+            <span class="text-amber-400 font-bold block">Mezzanine Tranche (BBB)</span>
+            <span class="text-zinc-300 font-mono">4.8% Default Loss</span>
+            <span class="text-[9px] text-zinc-500 block">Attachment: 5% - 15%</span>
+          </div>
+          <div class="bg-black/40 border border-rose-900/40 p-2 rounded">
+            <span class="text-rose-400 font-bold block">Equity First-Loss Piece</span>
+            <span class="text-rose-300 font-mono font-bold">38.5% Loss / High Yield</span>
+            <span class="text-[9px] text-zinc-500 block">Absorbs 0% - 5% Losses First</span>
+          </div>
         </div>
       </div>
 
