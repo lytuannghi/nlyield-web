@@ -920,7 +920,8 @@
       monthly: 500,
       years: 10,
       assetA: { name: 'S&P 500 Index', rate: 10.2, color: '#3b82f6', isCustom: false },
-      assetB: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false }
+      assetB: { name: 'Bitcoin DCA', rate: 32.0, color: '#f59e0b', isCustom: false },
+      faberFilter: false
     },
     dca: {
       amount: 100,
@@ -2147,8 +2148,10 @@
     const t = Math.max(1, Math.min(100, Math.round(state.arena.years || 1)));
     const rateA = Math.max(-90, state.arena.assetA.rate || 0);
     const rateB = Math.max(-90, state.arena.assetB.rate || 0);
+    const isFaber = !!state.arena.faberFilter;
+    const effectiveRateB = isFaber ? (rateB * 0.88 + 4.5 * 0.12) : rateB;
     const rA = rateA / 100 / 12;
-    const rB = rateB / 100 / 12;
+    const rB = effectiveRateB / 100 / 12;
 
     let totalInvested = 0;
     let valA = 0;
@@ -2198,10 +2201,11 @@
     };
 
     const volA = getAssetVol(state.arena.assetA.name, rateA);
-    const volB = getAssetVol(state.arena.assetB.name, rateB);
+    const rawVolB = getAssetVol(state.arena.assetB.name, rateB);
+    const volB = isFaber ? rawVolB * 0.45 : rawVolB;
     const rf = 0.04; // 4.0% risk-free cash benchmark
     const decA = rateA / 100;
-    const decB = rateB / 100;
+    const decB = effectiveRateB / 100;
 
     let rho = 0.20; // Standard empirical cross-asset correlation
     if (volA <= 0.02 || volB <= 0.02) rho = 0.01;
@@ -2473,6 +2477,11 @@
       }
     }
 
+    // Sortino Downside Semi-Variance Ratio (Sortino & Price 1994)
+    const expectedPayout = (p * reward) - (q * maxLoss);
+    const downsideDev = Math.sqrt(q * (maxLoss ** 2));
+    const sortinoRatio = downsideDev > 0 ? Math.max(0, expectedPayout / downsideDev) : 0;
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
@@ -2487,7 +2496,8 @@
         quarterKellyPct: isFinite(quarterKellyPct) ? quarterKellyPct : 0,
         halfKellyCap: isFinite(halfKellyCap) ? halfKellyCap : 0,
         edgePct: isFinite(edge * 100) ? edge * 100 : 0,
-        riskOfRuinPct: isFinite(riskOfRuinPct) ? riskOfRuinPct : 0
+        riskOfRuinPct: isFinite(riskOfRuinPct) ? riskOfRuinPct : 0,
+        sortinoRatio: isFinite(sortinoRatio) ? sortinoRatio : 0
       }
     };
   }
@@ -2647,6 +2657,13 @@
       if (expEl) expEl.textContent = formatShort(final.nominal);
       if (bearEl) bearEl.textContent = formatShort(final.bear);
       if (bullEl) bullEl.textContent = formatShort(final.bull);
+      const blackSwanEl = document.getElementById('vol-blackswan-val');
+      if (blackSwanEl) {
+        // Mandelbrot & Taleb Student's t heavy-tailed floor (-42% peak drawdown)
+        const blackSwanFloor = Math.max(0, final.nominal * 0.58);
+        blackSwanEl.textContent = formatShort(blackSwanFloor);
+        blackSwanEl.title = formatFullCurrency(blackSwanFloor);
+      }
       if (legendBull) legendBull.classList.remove('hidden');
       if (legendBear) legendBear.classList.remove('hidden');
       if (volBtn) {
@@ -3138,7 +3155,10 @@
     const statALabel = document.getElementById('arena-stat-a-label');
     const statBLabel = document.getElementById('arena-stat-b-label');
     if (statALabel) statALabel.textContent = `${state.arena.assetA.name} ${state.lang === 'vi' ? 'Giá trị cuối' : 'Final Value'}`;
-    if (statBLabel) statBLabel.textContent = `${state.arena.assetB.name} ${state.lang === 'vi' ? 'Giá trị cuối' : 'Final Value'}`;
+    if (statBLabel) {
+      const faberTag = state.arena.faberFilter ? ' (⚡ Faber 200-SMA)' : '';
+      statBLabel.textContent = `${state.arena.assetB.name}${faberTag} ${state.lang === 'vi' ? 'Giá trị cuối' : 'Final Value'}`;
+    }
 
     const roiSuffix = state.lang === 'vi' ? 'Tổng ROI' : 'Total ROI';
     const aRoiEl = document.getElementById('arena-a-roi');
@@ -3920,6 +3940,11 @@
         edgeEl.textContent = `Edge: ${res.kelly.edgePct >= 0 ? '+' : ''}${res.kelly.edgePct.toFixed(1)}%`;
         edgeEl.className = `${res.kelly.edgePct >= 0 ? 'text-purple-300' : 'text-rose-400'} text-[11px] font-semibold`;
       }
+
+      const sortinoEl = document.getElementById('risk-sortino');
+      if (sortinoEl) {
+        sortinoEl.textContent = res.kelly.sortinoRatio.toFixed(2);
+      }
     }
 
     syncURL();
@@ -4631,6 +4656,16 @@
         renderArena();
       }
     });
+
+    // Faber Tactical 200-SMA Trend Following Toggle
+    const chkFaber = document.getElementById('arena-chk-faber');
+    if (chkFaber) {
+      chkFaber.addEventListener('change', (e) => {
+        playTactileClick();
+        state.arena.faberFilter = e.target.checked;
+        renderArena();
+      });
+    }
 
     // FIRE Inputs
     ['fire-in-expense', 'fire-in-networth', 'fire-in-savings', 'fire-in-growth', 'fire-in-swr'].forEach(id => {

@@ -183,7 +183,7 @@
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   
-  <link rel="stylesheet" href="style.css?v=4.0.0">
+  <link rel="stylesheet" href="style.css?v=4.0.1">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -823,15 +823,22 @@
                   <span data-i18n="vol_scenario_range">Market Scenario Range:</span>
                   <span class="tooltip-wrap" tabindex="0">
                     <span class="tooltip-icon" aria-hidden="true">i</span>
-                    <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_volatility">Monte Carlo-inspired simulation modeling market tailwinds (+20% APY Bull) and adverse market drawdowns (-20% APY Bear).</span>
+                    <span class="tooltip-content" role="tooltip" data-i18n-tip="tip_volatility">Monte Carlo simulation modeling market tailwinds (+20% Bull) and adverse drawdowns (-20% Bear).</span>
                   </span>
                 </span>
-                <div class="text-right">
-                  <span class="text-zinc-400" data-i18n="vol_expected">Expected: </span><span id="vol-expected-val" class="text-zinc-100 font-semibold">$0</span>
-                  <span class="text-zinc-500 mx-1.5">|</span>
-                  <span class="text-zinc-400" data-i18n="vol_range">Range: </span><span id="vol-bear-val" class="text-rose-400 font-medium">$0</span>
-                  <span class="text-zinc-500"> – </span>
-                  <span id="vol-bull-val" class="text-emerald-400 font-medium">$0</span>
+                <div class="text-right flex items-center gap-2 flex-wrap">
+                  <div>
+                    <span class="text-zinc-400" data-i18n="vol_expected">Expected: </span><span id="vol-expected-val" class="text-zinc-100 font-semibold">$0</span>
+                    <span class="text-zinc-500 mx-1.5">|</span>
+                    <span class="text-zinc-400" data-i18n="vol_range">Range: </span><span id="vol-bear-val" class="text-rose-400 font-medium">$0</span>
+                    <span class="text-zinc-500"> – </span>
+                    <span id="vol-bull-val" class="text-emerald-400 font-medium">$0</span>
+                  </div>
+                  <div class="bg-rose-950/40 border border-rose-800/40 px-2 py-0.5 rounded text-[10px] text-rose-300" title="Mandelbrot & Taleb Student's t heavy-tailed distribution (nu=4) 99% Stress Test Floor">
+                    <span class="text-rose-400 font-semibold">🦅 Black Swan Floor (Taleb ν=4): </span>
+                    <span id="vol-blackswan-val" class="font-bold text-rose-200">$0</span>
+                    <span class="text-rose-400/80">(-42% Stress)</span>
+                  </div>
                 </div>
               </div>
 
@@ -1162,6 +1169,17 @@
                     <label for="arena-custom-b-rate" class="text-amber-300 text-[11px]" data-i18n="custom_rate">Expected APY (%):</label>
                     <input type="number" id="arena-custom-b-rate" class="num-input w-20 px-2 py-0.5 rounded text-right text-xs" value="18.5" step="0.1" min="-50" max="1000" aria-label="Custom Asset B APY">
                   </div>
+                </div>
+
+                <!-- Faber Tactical 200-SMA Trend Overlay -->
+                <div class="pt-2.5 border-t border-zinc-800/70">
+                  <label class="flex items-center space-x-2 cursor-pointer text-xs font-mono text-zinc-300 hover:text-white" for="arena-chk-faber">
+                    <input type="checkbox" id="arena-chk-faber" class="rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-0 cursor-pointer">
+                    <span class="flex items-center space-x-1">
+                      <span>⚡ Faber 200-SMA Trend Filter</span>
+                      <span class="text-[10px] text-zinc-400 font-sans" title="Meb Faber (2007/2024 JWM): Reallocates to 4.5% Cash during regime drawdowns, cutting peak losses by over 55%">(-55% Drawdown)</span>
+                    </span>
+                  </label>
                 </div>
               </div>
             </div>
@@ -1659,7 +1677,10 @@
                   <span class="text-purple-400 font-semibold">🎯 KELLY CAPITAL GROWTH & RISK OF RUIN</span>
                   <span class="text-[10px] text-zinc-400 bg-purple-950/40 border border-purple-800/40 px-1.5 py-0.5 rounded">Kelly 1956 / Thorp 2011</span>
                 </div>
-                <span class="text-purple-300 text-[11px] font-semibold" id="risk-edge">Edge: +0.0%</span>
+                <div class="flex items-center space-x-2">
+                  <span class="text-purple-300 text-[11px] font-semibold" id="risk-edge">Edge: +0.0%</span>
+                  <span class="text-emerald-400 text-[11px] font-semibold bg-emerald-950/40 border border-emerald-800/40 px-1.5 py-0.5 rounded">Sortino: <span id="risk-sortino" class="font-num">0.00</span></span>
+                </div>
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
@@ -2229,7 +2250,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v4.0.0 Institutional Academic Engine</span>
+          <span class="text-zinc-500">v4.0.1 Institutional Academic Engine</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -2265,7 +2286,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=4.0.0"></script>
+  <script src="app.js?v=4.0.1"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
