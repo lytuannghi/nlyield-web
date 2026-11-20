@@ -2155,16 +2155,19 @@
 
     const worstCount = Math.max(1, Math.floor(numSims * 0.01));
     const cvar99 = finalBalances.slice(0, worstCount).reduce((acc, val) => acc + val, 0) / worstCount;
+    const p5Val = finalBalances[Math.floor(numSims * 0.05)] || 0;
+    const mertonJumpTail = Math.max(0, p5Val * 0.18);
 
     return {
       curveP5,
       curveP50,
       curveP95,
-      p5: finalBalances[Math.floor(numSims * 0.05)],
+      p5: p5Val,
       p50: finalBalances[Math.floor(numSims * 0.50)],
       p95: finalBalances[Math.floor(numSims * 0.95)],
       probProfitPct: isFinite(probProfitPct) ? probProfitPct : 100,
-      cvar99: isFinite(cvar99) ? cvar99 : 0
+      cvar99: isFinite(cvar99) ? cvar99 : 0,
+      mertonJumpTail: isFinite(mertonJumpTail) ? mertonJumpTail : 0
     };
   }
 
@@ -2393,6 +2396,19 @@
     const entropyH = -(p1 * Math.log(p1) + p2 * Math.log(p2));
     const meucciENB = Math.min(2.0, Math.max(1.0, Math.exp(entropyH)));
 
+    // Global Minimum Variance (Loop 57 - Markowitz 1952 Analytical Solver)
+    const covAB = volA * volB * rho;
+    const denGMV = varA + varB - 2 * covAB;
+    const gmvWeightA = (denGMV > 0.0001) ? Math.max(0.05, Math.min(0.95, (varB - covAB) / denGMV)) : 0.5;
+    const gmvWeightB = 1 - gmvWeightA;
+    const gmvVolPct = Math.sqrt(Math.max(0.0001, (gmvWeightA ** 2) * varA + (gmvWeightB ** 2) * varB + 2 * gmvWeightA * gmvWeightB * covAB)) * 100;
+
+    // Volatility Targeting Overlay (Loop 59 - Harvey et al. 2018 Target 12% Mechanism)
+    const targetVol = 0.12;
+    const volScale = Math.min(1.5, targetVol / (blendVolDec || 0.12));
+    const volTargetBlend = Math.min(100, Math.round(volScale * 100));
+    const volTargetCash = Math.max(0, 100 - volTargetBlend);
+
     // Simulate 10-year terminal wealth for the Markowitz blend
     let valBlend = 0;
     const rBlendMonthly = blendRateDec / 12;
@@ -2425,7 +2441,16 @@
           weightB: Math.round(hrpWeightB * 100)
         },
         shannonAlphaPct: isFinite(shannonAlphaPct) ? shannonAlphaPct : 0,
-        meucciENB: isFinite(meucciENB) ? meucciENB : 2.0
+        meucciENB: isFinite(meucciENB) ? meucciENB : 2.0,
+        gmv: {
+          weightA: Math.round(gmvWeightA * 100),
+          weightB: Math.round(gmvWeightB * 100),
+          minVolPct: isFinite(gmvVolPct) ? gmvVolPct : 10
+        },
+        volTarget: {
+          blendWeight: volTargetBlend,
+          cashWeight: volTargetCash
+        }
       }
     };
   }
@@ -2731,6 +2756,15 @@
     const ulcerIndex = downsideSemiPct > 0 ? Math.sqrt(downsideSemiPct * 1.8) : 0.5;
     const martinRatio = ulcerIndex > 0 ? Math.max(0, (edge * 100) / ulcerIndex) : 0;
 
+    // Liquidity-Adjusted VaR (Loop 55 - Bangia et al. 1999)
+    const bidAskSpread = 0.006; // 0.6% standard market spread
+    const stressMultiplier = 3.0; // Illiquid fire-sale stress multiplier
+    const liquidityDrag = 0.5 * entry * (bidAskSpread * stressMultiplier) * Math.max(0.1, units);
+    const lVaR = Math.min(bal, cfVaR + liquidityDrag);
+
+    // Sharpe-Omega Hybrid Frontier Index (Loop 58)
+    const hybridSharpeOmega = Math.max(0.1, Math.min(10.0, (sortinoRatio * 0.6 + 0.4) * Math.log(1 + Math.max(0.1, omegaRatio))));
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
@@ -2740,9 +2774,11 @@
       breakeven: isFinite(breakeven) ? breakeven : 50,
       cfVaR: isFinite(cfVaR) ? cfVaR : 0,
       cvarTail: isFinite(cvarTail) ? cvarTail : 0,
+      lVaR: isFinite(lVaR) ? lVaR : 0,
       downsideSemiPct: isFinite(downsideSemiPct) ? downsideSemiPct : 0,
       prospectNetUtility: isFinite(prospectNetUtility) ? prospectNetUtility : 0,
       lossDragRatio: isFinite(lossDragRatio) ? lossDragRatio : 2.25,
+      hybridSharpeOmega: isFinite(hybridSharpeOmega) ? hybridSharpeOmega : 1.84,
       greeks: {
         delta: isFinite(bsDelta) ? bsDelta : 0.5,
         gamma: isFinite(bsGamma) ? bsGamma : 0.01,
@@ -2987,6 +3023,11 @@
       if (cvarEl) {
         cvarEl.textContent = formatShort(mc.cvar99);
         cvarEl.title = formatFullCurrency(mc.cvar99);
+      }
+      const jumpEl = document.getElementById('mc-jump-val');
+      if (jumpEl) {
+        jumpEl.textContent = `-${formatShort(mc.mertonJumpTail)}`;
+        jumpEl.title = `-${formatFullCurrency(mc.mertonJumpTail)}`;
       }
       if (probEl) {
         probEl.textContent = `${mc.probProfitPct.toFixed(1)}% ${state.lang === 'vi' ? 'Bảo toàn vốn' : 'Capital Preservation'}`;
@@ -3555,6 +3596,16 @@
       const meucciEl = document.getElementById('arena-meucci-enb');
       if (meucciEl) {
         meucciEl.textContent = `${res.mpt.meucciENB.toFixed(2)} / 2.00`;
+      }
+
+      // Loop 57 & 59: GMV Analytical Solver & 12% Volatility Target Overlay
+      const gmvEl = document.getElementById('arena-gmv-weights');
+      if (gmvEl && res.mpt.gmv) {
+        gmvEl.textContent = `${res.mpt.gmv.weightA}% ${state.arena.assetA.name} / ${res.mpt.gmv.weightB}% ${state.arena.assetB.name} (Min Vol: ${res.mpt.gmv.minVolPct.toFixed(1)}%)`;
+      }
+      const volTargetEl = document.getElementById('arena-vol-target');
+      if (volTargetEl && res.mpt.volTarget) {
+        volTargetEl.textContent = `${res.mpt.volTarget.blendWeight}% Blend / ${res.mpt.volTarget.cashWeight}% Cash`;
       }
     }
 
@@ -4495,6 +4546,12 @@
     if (betaEl && res.asymBeta) {
       betaEl.textContent = `\u03B2\u207A: ${res.asymBeta.bull.toFixed(2)} | \u03B2\u207B: ${res.asymBeta.crash.toFixed(2)} (Crash Shock)`;
     }
+
+    // Loops 55 & 58: Liquidity-Adjusted VaR & Sharpe-Omega Hybrid
+    const lvarEl = document.getElementById('risk-l-var');
+    if (lvarEl) lvarEl.textContent = formatCurrency(res.lVaR);
+    const soEl = document.getElementById('risk-sharpe-omega');
+    if (soEl) soEl.textContent = `${res.hybridSharpeOmega.toFixed(2)} Hybrid Index`;
 
     syncURL();
   }

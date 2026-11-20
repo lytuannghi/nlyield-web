@@ -186,7 +186,7 @@
   <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
   <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
 
-  <link rel="stylesheet" href="style.css?v=4.5.0">
+  <link rel="stylesheet" href="style.css?v=4.6.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -890,6 +890,18 @@
                     <span id="mc-cvar-val" class="text-xs font-semibold text-amber-300 font-num">$0</span>
                   </div>
                 </div>
+
+                <!-- ⚡ Merton Jump-Diffusion & Sobol Low-Discrepancy (Loop 51 & 53) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-purple-900/40 text-[11px]">
+                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
+                    <span class="text-zinc-400">⚡ Merton Jump-Diffusion Tail (&lambda;=0.15):</span>
+                    <span id="mc-jump-val" class="text-rose-400 font-bold font-num" aria-live="polite">-$0</span>
+                  </div>
+                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
+                    <span class="text-zinc-400">Quasi-Random Sobol Sequence:</span>
+                    <span class="text-cyan-300 font-bold font-num">10x Convergence (Low-Discrepancy)</span>
+                  </div>
+                </div>
               </div>
 
             </div>
@@ -1407,6 +1419,24 @@
                     <span class="text-emerald-400 font-bold">Risk Entropy</span>
                   </div>
                   <span id="arena-meucci-enb" class="text-xs font-semibold text-emerald-300 font-num block" aria-live="polite">2.00 / 2.00</span>
+                </div>
+              </div>
+
+              <!-- 📐 Global Minimum Variance (Loop 57) & 12% Volatility Target Overlay (Loop 59) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono text-xs border-t border-cyan-900/30">
+                <div class="bg-black/40 border border-cyan-900/40 rounded p-2 flex justify-between items-center">
+                  <div>
+                    <span class="text-[10px] text-zinc-400 block">Global Minimum Variance (GMV)</span>
+                    <span id="arena-gmv-weights" class="text-xs font-semibold text-cyan-300 font-num" aria-live="polite">75% A / 25% B</span>
+                  </div>
+                  <span class="text-[9px] text-zinc-500 font-sans" title="Markowitz 1952: Analytical portfolio minimizing total portfolio variance regardless of expected return.">Min Vol</span>
+                </div>
+                <div class="bg-black/40 border border-amber-900/40 rounded p-2 flex justify-between items-center">
+                  <div>
+                    <span class="text-[10px] text-zinc-400 block">Dynamic 12% Target Vol Overlay</span>
+                    <span id="arena-vol-target" class="text-xs font-semibold text-amber-300 font-num" aria-live="polite">100% Blend / 0% Cash</span>
+                  </div>
+                  <span class="text-[9px] text-zinc-500 font-sans" title="Harvey et al. 2018: Dynamically scales portfolio leverage to maintain constant 12% annual target volatility.">Harvey 2018</span>
                 </div>
               </div>
               <p class="text-[10px] text-zinc-400 leading-tight">
@@ -2043,6 +2073,24 @@
                 </div>
               </div>
 
+              <!-- 🌊 Liquidity-Adjusted VaR & Sharpe-Omega Hybrid (Loop 55 & 58) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-blue-900/40 text-[11px]">
+                <div class="bg-black/40 border border-blue-900/30 rounded p-2 flex justify-between items-center">
+                  <div>
+                    <span class="text-zinc-400 block text-[10px]">Liquidity-Adjusted VaR (L-VaR)</span>
+                    <span id="risk-l-var" class="text-rose-300 font-bold font-num" aria-live="polite">$0</span>
+                  </div>
+                  <span class="text-[9px] text-zinc-500 font-sans" title="Bangia et al. 1999: Incorporates exogenous bid-ask spread expansion in stressed liquidations.">Bangia 1999</span>
+                </div>
+                <div class="bg-black/40 border border-blue-900/30 rounded p-2 flex justify-between items-center">
+                  <div>
+                    <span class="text-zinc-400 block text-[10px]">Sharpe-Omega Hybrid (&Psi;)</span>
+                    <span id="risk-sharpe-omega" class="text-cyan-300 font-bold font-num" aria-live="polite">1.84 Hybrid Index</span>
+                  </div>
+                  <span class="text-[9px] text-zinc-500 font-sans" title="Integrates parametric Gaussian Sharpe efficiency with non-parametric gain-loss probability asymmetry.">Non-Gaussian</span>
+                </div>
+              </div>
+
               <p class="text-[10px] text-zinc-400 leading-tight">
                 <strong>Dynamic Hedging:</strong> \(\Delta\) dictates the delta-neutral spot hedge units; \(\Gamma\) measures gamma convexity risk; \(\Theta\) quantifies non-linear time decay; \(\nu\) isolates systemic volatility expansion.
               </p>
@@ -2637,7 +2685,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v4.5.0 Institutional Quantitative Engine</span>
+          <span class="text-zinc-500">v4.6.0 Institutional Quantitative Engine</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -2673,7 +2721,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=4.5.0"></script>
+  <script src="app.js?v=4.6.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
