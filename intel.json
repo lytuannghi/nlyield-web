@@ -1,0 +1,116 @@
+{
+  "last_updated": "2026-11-20T06:30:00Z",
+  "macro_regime": "Disinflationary Expansion & Central Bank Rate Easing Cycle",
+  "central_banks": [
+    {
+      "name": "US Federal Reserve (FED)",
+      "rate": "4.50% - 4.75%",
+      "stance": "Dovish / Gradual Cuts",
+      "bias": "Neutral"
+    },
+    {
+      "name": "European Central Bank (ECB)",
+      "rate": "3.25%",
+      "stance": "Easing",
+      "bias": "Dovish"
+    },
+    {
+      "name": "Bank of England (BoE)",
+      "rate": "4.75%",
+      "stance": "Neutral",
+      "bias": "Cautious"
+    },
+    {
+      "name": "Bank of Japan (BOJ)",
+      "rate": "0.25%",
+      "stance": "Normalization",
+      "bias": "Hawkish"
+    },
+    {
+      "name": "State Bank of Vietnam (SBV)",
+      "rate": "4.50%",
+      "stance": "Accommodative",
+      "bias": "Growth Support"
+    }
+  ],
+  "sovereign_yields": [
+    {
+      "asset": "US 10-Year Treasury",
+      "yield": "4.42%",
+      "real_yield": "1.82%",
+      "risk_free": true
+    },
+    {
+      "asset": "US 2-Year Treasury",
+      "yield": "4.28%",
+      "inversion": "Normalizing (+14 bps)"
+    },
+    {
+      "asset": "German 10Y Bund",
+      "yield": "2.35%"
+    },
+    {
+      "asset": "Japan 10Y JGB",
+      "yield": "1.05%"
+    }
+  ],
+  "inflation_cpi": [
+    {
+      "region": "United States",
+      "cpi_yoy": "2.6%",
+      "core_cpi": "3.3%",
+      "target": "2.0%"
+    },
+    {
+      "region": "Eurozone",
+      "cpi_yoy": "2.0%",
+      "core_cpi": "2.7%",
+      "target": "2.0%"
+    },
+    {
+      "region": "Vietnam",
+      "cpi_yoy": "3.8%",
+      "target": "< 4.5%"
+    },
+    {
+      "region": "United Kingdom",
+      "cpi_yoy": "2.3%",
+      "target": "2.0%"
+    }
+  ],
+  "commodities_benchmarks": [
+    {
+      "name": "Gold (XAU/USD)",
+      "price": ",650/oz",
+      "trend": "Bullish Safe Haven"
+    },
+    {
+      "name": "Crude Oil (Brent)",
+      "price": ".50/bbl",
+      "trend": "Range-bound"
+    },
+    {
+      "name": "S&P 500 Index",
+      "value": "5,920",
+      "pe_ratio": "21.4x",
+      "div_yield": "1.32%"
+    }
+  ],
+  "crypto_benchmarks": [
+    {
+      "name": "Bitcoin (BTC)",
+      "halving_cycle": "Post-Halving Year 1 Expansion",
+      "staking_yield": "N/A"
+    },
+    {
+      "name": "Ethereum (ETH)",
+      "staking_yield": "3.2% APY",
+      "issuance": "Ultrasound Deflationary/Neutral"
+    },
+    {
+      "name": "Solana (SOL)",
+      "staking_yield": "6.8% APY",
+      "ecosystem": "High Throughput L1"
+    }
+  ]
+}

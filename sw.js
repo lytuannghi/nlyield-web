@@ -1,16 +1,17 @@
-// NLYield Service Worker v12 — Network-First Precision Workstation
-const CACHE_NAME = 'nlyield-cache-v12';
+// NLYield Service Worker v13 — Network-First Precision Workstation
+const CACHE_NAME = 'nlyield-cache-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
   './style.css',
-  './app.js?v=3.6.0',
+  './app.js?v=3.7.0',
   './manifest.json',
   './icon.svg',
   './vietqr.jpg',
-  './og-image.png'
+  './og-image.png',
+  './intel.json'
 ];
 
 self.addEventListener('install', (e) => {
