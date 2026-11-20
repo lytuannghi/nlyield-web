@@ -4624,15 +4624,16 @@
         btn.classList.remove('text-zinc-400');
 
         const yrs = btn.dataset.years;
-        const yearsSlider = document.getElementById('years');
-        const yearsIn = document.getElementById('years-in');
-        if (yrs === 'all') {
-          if (yearsSlider) yearsSlider.value = 30;
-          if (yearsIn) yearsIn.value = 30;
-        } else {
-          const val = parseInt(yrs, 10);
-          if (yearsSlider) yearsSlider.value = val;
-          if (yearsIn) yearsIn.value = val;
+        const yearsSlider = document.getElementById('rng-years');
+        const yearsIn = document.getElementById('in-years');
+        const val = (yrs === 'all') ? 30 : parseInt(yrs, 10);
+        if (yearsIn) {
+          yearsIn.value = val;
+          yearsIn.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (yearsSlider) {
+          yearsSlider.value = val;
+          yearsSlider.dispatchEvent(new Event('input', { bubbles: true }));
         }
         if (typeof computeCompound === 'function') computeCompound();
         playTactileClick();
@@ -4686,11 +4687,11 @@
         btn.classList.add('bg-emerald-500/20', 'text-emerald-300', 'font-semibold', 'border', 'border-emerald-500/40');
         btn.classList.remove('text-zinc-400');
 
-        const m = parseInt(btn.dataset.months, 10);
-        const dcaMonthsIn = document.getElementById('dca-months');
-        if (dcaMonthsIn) {
-          dcaMonthsIn.value = m;
-          dcaMonthsIn.dispatchEvent(new Event('input', { bubbles: true }));
+        const yrs = parseInt(btn.dataset.years, 10) || 1;
+        const dcaYearsIn = document.getElementById('dca-in-years');
+        if (dcaYearsIn) {
+          dcaYearsIn.value = yrs;
+          dcaYearsIn.dispatchEvent(new Event('input', { bubbles: true }));
         }
         if (typeof computeDca === 'function') computeDca();
         playTactileClick();
