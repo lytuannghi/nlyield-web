@@ -1,5 +1,5 @@
-// NLYield Service Worker v8 — Network-First Precision Workstation
-const CACHE_NAME = 'nlyield-cache-v8';
+// NLYield Service Worker v9 — Network-First Precision Workstation
+const CACHE_NAME = 'nlyield-cache-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,10 @@ const CORE_ASSETS = [
   './terms.html',
   './style.css',
   './app.js?v=3.5.4',
+  './manifest.json',
+  './icon.svg',
+  './vietqr.jpg'
+];
   './manifest.json',
   './icon.svg'
 ];
