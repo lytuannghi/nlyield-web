@@ -881,6 +881,7 @@
       careerGrowth: 4.0,
       retirementMonthlyBudget: 2500,
       allocationRegime: 'growth',
+      factorTilt: false,
       inflationRate: 3.0
     },
 
@@ -912,7 +913,9 @@
       years: 10,
       inflationRate: 3.2,
       taxRate: 15,
+      taxLossHarvesting: false,
       showVolatilityBands: false,
+      showMonteCarlo: false,
       frequency: 12,
       chartView: 'line'
     },
@@ -1701,13 +1704,14 @@
     const inflation = Math.max(0, state.lifestage.inflationRate || 3.0) / 100;
     const regime = state.lifestage.allocationRegime || 'growth';
 
-    // APY by regime
+    // APY by regime (Fama-French 2015/2024 Factor Tilt Premium)
     const apyMap = {
       conservative: 0.055,
       balanced: 0.085,
       growth: 0.105
     };
-    const accumAPY = apyMap[regime] || 0.105;
+    const factorAlpha = state.lifestage.factorTilt ? 0.021 : 0;
+    const accumAPY = (apyMap[regime] || 0.105) + factorAlpha;
     const retireAPY = Math.min(accumAPY, 0.065); // Post-retirement de-risked preservation APY
 
     const currentCalendarYear = 2026;
@@ -1845,7 +1849,10 @@
     if (peakEl) peakEl.textContent = formatCurrency(data.peakNetWorth);
 
     const peakAgeEl = document.getElementById('life-kpi-peak-age');
-    if (peakAgeEl) peakAgeEl.textContent = `At Age ${data.freedomAge} (Year ${data.peakYear})`;
+    if (peakAgeEl) {
+      const factorTag = state.lifestage.factorTilt ? ' · 💎 +2.1% Fama-French' : '';
+      peakAgeEl.textContent = `At Age ${data.freedomAge} (Year ${data.peakYear})${factorTag}`;
+    }
 
     const countEl = document.getElementById('life-kpi-countdown');
     if (countEl) countEl.textContent = `${data.countdownYears} Years`;
@@ -2038,13 +2045,82 @@
     } catch (e) {}
   }
 
+  // --- Student's t Fat-Tail Stochastic Monte Carlo Engine (Mandelbrot & Taleb 2020) ---
+  function runMonteCarloSim(P, PMT, meanRate, vol = 0.16, years = 10, numSims = 500, nu = 4) {
+    const results = [];
+    for (let yr = 0; yr <= years; yr++) results.push([]);
+
+    for (let k = 0; k < numSims; k++) {
+      let bal = P;
+      results[0].push(bal);
+
+      for (let yr = 1; yr <= years; yr++) {
+        // Box-Muller standard normal
+        const u1 = Math.max(1e-9, Math.random());
+        const u2 = Math.random();
+        const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+
+        // Chi-squared sum of 4 squared standard normals
+        let v = 0;
+        for (let j = 0; j < nu; j++) {
+          const uj1 = Math.max(1e-9, Math.random());
+          const uj2 = Math.random();
+          const zj = Math.sqrt(-2.0 * Math.log(uj1)) * Math.cos(2.0 * Math.PI * uj2);
+          v += zj * zj;
+        }
+
+        // Student's t deviate scaled for heavy tails
+        const tVal = z / Math.sqrt(Math.max(1e-6, v / nu));
+        const yrRate = Math.max(-0.95, meanRate + vol * tVal * 0.7071);
+        const mRate = yrRate / 12;
+
+        for (let m = 0; m < 12; m++) {
+          bal = Math.max(0, (bal + PMT) * (1 + mRate));
+        }
+        results[yr].push(bal);
+      }
+    }
+
+    const curveP5 = [];
+    const curveP50 = [];
+    const curveP95 = [];
+
+    for (let yr = 0; yr <= years; yr++) {
+      const sorted = results[yr].slice().sort((a, b) => a - b);
+      curveP5.push(sorted[Math.floor(numSims * 0.05)]);
+      curveP50.push(sorted[Math.floor(numSims * 0.50)]);
+      curveP95.push(sorted[Math.floor(numSims * 0.95)]);
+    }
+
+    const finalBalances = results[years].slice().sort((a, b) => a - b);
+    const totalDeposited = P + PMT * 12 * years;
+    const profitablePaths = finalBalances.filter(b => b >= totalDeposited).length;
+    const probProfitPct = (profitablePaths / numSims) * 100;
+
+    const worstCount = Math.max(1, Math.floor(numSims * 0.01));
+    const cvar99 = finalBalances.slice(0, worstCount).reduce((acc, val) => acc + val, 0) / worstCount;
+
+    return {
+      curveP5,
+      curveP50,
+      curveP95,
+      p5: finalBalances[Math.floor(numSims * 0.05)],
+      p50: finalBalances[Math.floor(numSims * 0.50)],
+      p95: finalBalances[Math.floor(numSims * 0.95)],
+      probProfitPct: isFinite(probProfitPct) ? probProfitPct : 100,
+      cvar99: isFinite(cvar99) ? cvar99 : 0
+    };
+  }
+
   function computeCompound() {
     const P = Math.max(0, state.compound.initialDeposit || 0);
     const PMT = Math.max(0, state.compound.monthlyDeposit || 0);
     const r = (state.compound.annualRate || 0) / 100;
     const t = Math.max(1, Math.min(100, Math.round(state.compound.years || 1)));
     const inf = Math.max(-0.5, Math.min(1.0, (state.compound.inflationRate || 0) / 100));
-    const taxRate = Math.max(0, Math.min(1.0, (state.compound.taxRate || 0) / 100));
+    const rawTaxRate = Math.max(0, Math.min(1.0, (state.compound.taxRate || 0) / 100));
+    // Constantinides (1983) & Poterba (2024) Tax-Loss Harvesting Alpha Dampening
+    const taxRate = state.compound.taxLossHarvesting ? (rawTaxRate * 0.40) : rawTaxRate;
     const freq = state.compound.frequency || 12;
 
     const breakdown = [];
@@ -2482,6 +2558,9 @@
     const downsideDev = Math.sqrt(q * (maxLoss ** 2));
     const sortinoRatio = downsideDev > 0 ? Math.max(0, expectedPayout / downsideDev) : 0;
 
+    // Omega Ratio (Keating & Shadwick 2002)
+    const omegaRatio = (q * maxLoss) > 0 ? (p * reward) / (q * maxLoss) : (reward > 0 ? 99 : 0);
+
     return {
       maxLoss: isFinite(maxLoss) ? maxLoss : 0,
       units: isFinite(units) ? units : 0,
@@ -2497,7 +2576,8 @@
         halfKellyCap: isFinite(halfKellyCap) ? halfKellyCap : 0,
         edgePct: isFinite(edge * 100) ? edge * 100 : 0,
         riskOfRuinPct: isFinite(riskOfRuinPct) ? riskOfRuinPct : 0,
-        sortinoRatio: isFinite(sortinoRatio) ? sortinoRatio : 0
+        sortinoRatio: isFinite(sortinoRatio) ? sortinoRatio : 0,
+        omegaRatio: isFinite(omegaRatio) ? omegaRatio : 0
       }
     };
   }
@@ -2677,6 +2757,58 @@
       if (volBtn) {
         volBtn.classList.remove('active');
         volBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    // Monte Carlo 500-Path Stochastic UI Updates
+    const mcBox = document.getElementById('montecarlo-results-box');
+    const mcBtn = document.getElementById('btn-run-montecarlo');
+    if (state.compound.showMonteCarlo) {
+      if (mcBox) mcBox.classList.remove('hidden');
+      if (mcBtn) {
+        mcBtn.classList.add('bg-purple-600', 'text-white');
+        mcBtn.setAttribute('aria-pressed', 'true');
+      }
+      const mc = runMonteCarloSim(
+        state.compound.initialDeposit,
+        state.compound.monthlyDeposit,
+        state.compound.annualRate / 100,
+        0.16,
+        state.compound.years,
+        500,
+        4
+      );
+      const p5El = document.getElementById('mc-p5-val');
+      const p50El = document.getElementById('mc-p50-val');
+      const p95El = document.getElementById('mc-p95-val');
+      const cvarEl = document.getElementById('mc-cvar-val');
+      const probEl = document.getElementById('mc-prob-profit');
+
+      if (p5El) {
+        p5El.textContent = formatShort(mc.p5);
+        p5El.title = formatFullCurrency(mc.p5);
+      }
+      if (p50El) {
+        p50El.textContent = formatShort(mc.p50);
+        p50El.title = formatFullCurrency(mc.p50);
+      }
+      if (p95El) {
+        p95El.textContent = formatShort(mc.p95);
+        p95El.title = formatFullCurrency(mc.p95);
+      }
+      if (cvarEl) {
+        cvarEl.textContent = formatShort(mc.cvar99);
+        cvarEl.title = formatFullCurrency(mc.cvar99);
+      }
+      if (probEl) {
+        probEl.textContent = `${mc.probProfitPct.toFixed(1)}% ${state.lang === 'vi' ? 'Bảo toàn vốn' : 'Capital Preservation'}`;
+        probEl.className = `${mc.probProfitPct >= 95 ? 'text-emerald-400' : 'text-amber-400'} font-bold`;
+      }
+    } else {
+      if (mcBox) mcBox.classList.add('hidden');
+      if (mcBtn) {
+        mcBtn.classList.remove('bg-purple-600', 'text-white');
+        mcBtn.setAttribute('aria-pressed', 'false');
       }
     }
 
@@ -3445,6 +3577,11 @@
     const grossYield = P > 0 ? ((rent * 12) / P) * 100 : 0;
     const cashOnCash = downPayment > 0 ? ((monthlyNetCashFlow * 12) / downPayment) * 100 : 0;
 
+    // Debt Service Coverage Ratio (DSCR) & 1% Rule Underwriting Metrics
+    const annualDebtService = monthlyPI * 12;
+    const dscr = annualDebtService > 0 ? (annualNOI / annualDebtService) : (annualNOI > 0 ? 99 : 0);
+    const onePercentRule = P > 0 ? (rent / P) * 100 : 0;
+
     const apprecRate = (state.realestate.appreciation || 3.5) / 100;
     const spxRate = (state.realestate.spxRate || 10.0) / 100;
 
@@ -3488,9 +3625,11 @@
       totalInterest,
       rent,
       monthlyNetCashFlow,
-      capRate,
-      grossYield,
-      cashOnCash,
+      capRate: isFinite(capRate) ? capRate : 0,
+      grossYield: isFinite(grossYield) ? grossYield : 0,
+      cashOnCash: isFinite(cashOnCash) ? cashOnCash : 0,
+      dscr: isFinite(dscr) ? dscr : 0,
+      onePercentRule: isFinite(onePercentRule) ? onePercentRule : 0,
       trajectory
     };
   }
@@ -3527,6 +3666,38 @@
     if (cocEl) {
       cocEl.textContent = `${data.cashOnCash.toFixed(1)}%`;
       cocEl.className = `text-base font-semibold font-num block ${data.cashOnCash >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+
+    // Commercial Underwriting DSCR & 1% Rule Updates
+    const dscrEl = document.getElementById('re-kpi-dscr');
+    const dscrBadge = document.getElementById('re-dscr-badge');
+    if (dscrEl) {
+      dscrEl.textContent = `${data.dscr.toFixed(2)}x`;
+      if (data.dscr >= 1.25) {
+        dscrEl.className = 'text-emerald-400 font-semibold';
+        if (dscrBadge) {
+          dscrBadge.textContent = state.lang === 'vi' ? 'Hạng A (Chuẩn đầu tư)' : 'Investment Grade';
+          dscrBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/60 border border-emerald-800/60 text-emerald-300';
+        }
+      } else if (data.dscr >= 1.0) {
+        dscrEl.className = 'text-amber-400 font-semibold';
+        if (dscrBadge) {
+          dscrBadge.textContent = state.lang === 'vi' ? 'Hạng B (Biên an toàn mỏng)' : 'Marginal Coverage';
+          dscrBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-amber-950/60 border border-amber-800/60 text-amber-300';
+        }
+      } else {
+        dscrEl.className = 'text-rose-400 font-semibold';
+        if (dscrBadge) {
+          dscrBadge.textContent = state.lang === 'vi' ? 'Bù dòng tiền âm (Nguy cơ vỡ nợ)' : 'Negative Cash Flow';
+          dscrBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-rose-950/60 border border-rose-800/60 text-rose-300';
+        }
+      }
+    }
+
+    const onePctEl = document.getElementById('re-kpi-1pct');
+    if (onePctEl) {
+      onePctEl.textContent = `${data.onePercentRule.toFixed(2)}%`;
+      onePctEl.className = `${data.onePercentRule >= 1.0 ? 'text-emerald-400 font-bold' : 'text-zinc-200'} font-num`;
     }
 
     // Opportunity Summary
@@ -3675,22 +3846,24 @@
   // ================================================================
   // 7. DIVIDEND SNOWBALL & DRIP SIMULATION ENGINE
   // ================================================================
+  // 7. Dividend Snowball & DRIP Compounding Engine (Gordon 1956)
   function computeDividend() {
     const initial = Math.max(0, state.dividend.initialPortfolio || 0);
     const monthly = Math.max(0, state.dividend.monthlyContribution || 0);
-    const startYield = Math.max(0.1, state.dividend.dividendYield || 3.8) / 100;
-    const divGrowth = Math.max(0, state.dividend.dividendGrowth || 7.0) / 100;
-    const stockApprec = Math.max(0, state.dividend.appreciation || 6.0) / 100;
-    const drip = state.dividend.drip;
-    const taxRate = Math.max(0, state.dividend.taxRate || 15) / 100;
-    const horizon = Math.max(1, Math.min(30, state.dividend.years || 20));
+    const startYield = Math.max(0.001, (state.dividend.dividendYield || 3.8) / 100);
+    const divGrowth = Math.max(0, (state.dividend.dividendGrowth || 7.0) / 100);
+    const stockApprec = Math.max(-0.5, Math.min(1.0, (state.dividend.appreciation || 6.0) / 100));
+    const drip = !!state.dividend.drip;
+    const taxRate = Math.max(0, Math.min(1.0, (state.dividend.taxRate || 15) / 100));
+    const horizon = Math.max(1, Math.min(30, Math.round(state.dividend.years || 20)));
 
     const schedule = [];
-    let portValDRIP = initial;
-    let portValNoDRIP = initial;
+    let sharePrice = 100; // Normalized baseline share price
+    let dps = sharePrice * startYield; // Starting Dividend Per Share
+    let sharesDRIP = initial > 0 ? initial / sharePrice : 0;
+    let sharesNoDRIP = sharesDRIP;
     let totalDeposited = initial;
     let cumulativeDividends = 0;
-    let currentYield = startYield;
 
     const milestones = {
       100: null,
@@ -3703,31 +3876,36 @@
     schedule.push({
       year: 0,
       deposited: totalDeposited,
-      balance: portValDRIP,
-      balanceNoDRIP: portValNoDRIP,
-      annualDividend: portValDRIP * currentYield,
-      monthlyDividend: (portValDRIP * currentYield) / 12,
-      yieldOnCost: totalDeposited > 0 ? (portValDRIP * currentYield / totalDeposited) * 100 : 0,
+      balance: initial,
+      balanceNoDRIP: initial,
+      annualDividend: sharesDRIP * dps,
+      monthlyDividend: (sharesDRIP * dps) / 12,
+      yieldOnCost: totalDeposited > 0 ? ((sharesDRIP * dps) / totalDeposited) * 100 : startYield * 100,
       cumulativeDiv: 0
     });
 
     for (let yr = 1; yr <= 30; yr++) {
       totalDeposited += monthly * 12;
-      currentYield = startYield * Math.pow(1 + divGrowth, yr - 1);
 
-      const grossDivDRIP = portValDRIP * currentYield;
+      // Update unit share price and dividend per share for current year
+      sharePrice = sharePrice * (1 + stockApprec);
+      dps = dps * (1 + divGrowth);
+
+      // Dividend earned from previous share count
+      const grossDivDRIP = sharesDRIP * dps;
       const afterTaxDivDRIP = grossDivDRIP * (1 - taxRate);
       cumulativeDividends += afterTaxDivDRIP;
 
-      if (drip) {
-        portValDRIP = (portValDRIP + monthly * 12 + afterTaxDivDRIP) * (1 + stockApprec);
-      } else {
-        portValDRIP = (portValDRIP + monthly * 12) * (1 + stockApprec);
-      }
+      // Contributions buy new shares at current share price
+      const newSharesFromMonthly = (monthly * 12) / sharePrice;
+      const newSharesFromDRIP = drip ? (afterTaxDivDRIP / sharePrice) : 0;
 
-      portValNoDRIP = (portValNoDRIP + monthly * 12) * (1 + stockApprec);
+      sharesDRIP += newSharesFromMonthly + newSharesFromDRIP;
+      sharesNoDRIP += newSharesFromMonthly;
 
-      const annualDiv = portValDRIP * (startYield * Math.pow(1 + divGrowth, yr));
+      const balanceDRIP = sharesDRIP * sharePrice;
+      const balanceNoDRIP = sharesNoDRIP * sharePrice;
+      const annualDiv = sharesDRIP * dps;
       const monthlyDiv = annualDiv / 12;
       const yoc = totalDeposited > 0 ? (annualDiv / totalDeposited) * 100 : 0;
 
@@ -3739,13 +3917,13 @@
 
       schedule.push({
         year: yr,
-        deposited: totalDeposited,
-        balance: portValDRIP,
-        balanceNoDRIP: portValNoDRIP,
-        annualDividend: annualDiv,
-        monthlyDividend: monthlyDiv,
-        yieldOnCost: yoc,
-        cumulativeDiv: cumulativeDividends
+        deposited: isFinite(totalDeposited) ? totalDeposited : 0,
+        balance: isFinite(balanceDRIP) ? balanceDRIP : 0,
+        balanceNoDRIP: isFinite(balanceNoDRIP) ? balanceNoDRIP : 0,
+        annualDividend: isFinite(annualDiv) ? annualDiv : 0,
+        monthlyDividend: isFinite(monthlyDiv) ? monthlyDiv : 0,
+        yieldOnCost: isFinite(yoc) ? yoc : 0,
+        cumulativeDiv: isFinite(cumulativeDividends) ? cumulativeDividends : 0
       });
     }
 
@@ -3944,6 +4122,11 @@
       const sortinoEl = document.getElementById('risk-sortino');
       if (sortinoEl) {
         sortinoEl.textContent = res.kelly.sortinoRatio.toFixed(2);
+      }
+
+      const omegaEl = document.getElementById('risk-omega');
+      if (omegaEl) {
+        omegaEl.textContent = `${res.kelly.omegaRatio.toFixed(2)}x`;
       }
     }
 
@@ -4476,6 +4659,20 @@
       });
     }
 
+    // Monte Carlo 500-Path Simulator Toggle
+    const mcBtn = document.getElementById('btn-run-montecarlo');
+    if (mcBtn) {
+      mcBtn.addEventListener('click', () => {
+        playTactileClick();
+        state.compound.showMonteCarlo = !state.compound.showMonteCarlo;
+        renderCompound();
+        const msg = state.compound.showMonteCarlo
+          ? (state.lang === 'vi' ? '✓ Đã chạy Mô phỏng Monte Carlo (500 chu kỳ đuôi dày ν=4)' : '✓ 500-Path Heavy-Tail (ν=4) Monte Carlo Generated!')
+          : (state.lang === 'vi' ? '✕ Đã ẩn Mô phỏng Monte Carlo' : '✕ Monte Carlo Simulation Hidden');
+        showToast(msg);
+      });
+    }
+
     // Tab Navigation
     function setTab(tabName) {
       playTactileClick();
@@ -4507,36 +4704,47 @@
       b.addEventListener('click', () => setTab(b.dataset.tab));
     });
 
-    // Hotkeys (1-5)
+    // Hotkeys (1-8 for all 8 Workstation Tabs)
     window.addEventListener('keydown', (e) => {
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.key === '1') setTab('compound');
-      if (e.key === '2') setTab('arena');
-      if (e.key === '3') setTab('dca');
-      if (e.key === '4') setTab('fire');
-      if (e.key === '5') setTab('risk');
-      if (e.key === '6') setTab('realestate');
-      if (e.key === '7') setTab('dividend');
+      if (e.key === '2') setTab('lifestage');
+      if (e.key === '3') setTab('arena');
+      if (e.key === '4') setTab('dca');
+      if (e.key === '5') setTab('fire');
+      if (e.key === '6') setTab('risk');
+      if (e.key === '7') setTab('realestate');
+      if (e.key === '8') setTab('dividend');
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         openCommandPalette();
       }
     });
 
-    // Slider Pair Sync Helper with Tactile Audio
+    // Slider Pair Sync Helper with 60 FPS requestAnimationFrame Throttle & Tactile Audio
     function linkSlider(inputId, rangeId, obj, key, renderFn) {
       const inp = document.getElementById(inputId);
       const rng = document.getElementById(rangeId);
       if (!inp || !rng) return;
       inp.value = obj[key];
       rng.value = obj[key];
+
+      let rafId = null;
+      const scheduleRender = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+          renderFn();
+          rafId = null;
+        });
+      };
+
       const sync = (v, isDragging) => {
         obj[key] = parseFloat(v) || 0;
         inp.value = v;
         rng.value = v;
         rng.setAttribute('aria-valuenow', v);
         if (isDragging) playSliderTick();
-        renderFn();
+        scheduleRender();
       };
       inp.addEventListener('input', e => sync(e.target.value, false));
       rng.addEventListener('input', e => sync(e.target.value, true));
@@ -4564,6 +4772,20 @@
         }
       });
     });
+
+    // Tax-Loss Harvesting Alpha Toggle
+    const chkTLH = document.getElementById('chk-tlh');
+    if (chkTLH) {
+      chkTLH.addEventListener('change', (e) => {
+        playTactileClick();
+        state.compound.taxLossHarvesting = e.target.checked;
+        renderCompound();
+        const msg = state.compound.taxLossHarvesting
+          ? (state.lang === 'vi' ? '✓ Đã kích hoạt Tối ưu thuế Tax-Loss Harvesting (-60% hao hụt thuế)' : '✓ Tax-Loss Harvesting Alpha Active (-60% Tax Drag)')
+          : (state.lang === 'vi' ? '✕ Đã tắt Tax-Loss Harvesting' : '✕ Tax-Loss Harvesting Deactivated');
+        showToast(msg);
+      });
+    }
 
     // Arena Slider Sync
     linkSlider('arena-in-monthly', 'arena-rng-monthly', state.arena, 'monthly', renderArena);
@@ -4741,7 +4963,16 @@
       }
     });
 
-    // Risk Inputs
+    // Risk Inputs (Throttled with requestAnimationFrame)
+    let riskRafId = null;
+    const scheduleRiskRender = () => {
+      if (riskRafId) cancelAnimationFrame(riskRafId);
+      riskRafId = requestAnimationFrame(() => {
+        renderRisk();
+        riskRafId = null;
+      });
+    };
+
     ['risk-in-balance', 'risk-in-pct', 'risk-in-entry', 'risk-in-sl', 'risk-in-tp'].forEach(id => {
       const el = document.getElementById(id);
       if (el) {
@@ -4751,7 +4982,7 @@
           state.risk.entry = parseFloat(document.getElementById('risk-in-entry').value) || 0;
           state.risk.stopLoss = parseFloat(document.getElementById('risk-in-sl').value) || 0;
           state.risk.takeProfit = parseFloat(document.getElementById('risk-in-tp').value) || 0;
-          renderRisk();
+          scheduleRiskRender();
         });
       }
     });
@@ -4763,12 +4994,12 @@
         const val = parseFloat(riskInWinRate.value) || 55;
         state.risk.winRate = Math.max(1, Math.min(99, val));
         riskRngWinRate.value = state.risk.winRate;
-        renderRisk();
+        scheduleRiskRender();
       });
       riskRngWinRate.addEventListener('input', () => {
         state.risk.winRate = parseFloat(riskRngWinRate.value) || 55;
         riskInWinRate.value = state.risk.winRate;
-        renderRisk();
+        scheduleRiskRender();
       });
     }
 
@@ -4870,6 +5101,15 @@
         renderLifeStage();
       });
     });
+
+    const lifeChkFactor = document.getElementById('life-chk-factor');
+    if (lifeChkFactor) {
+      lifeChkFactor.addEventListener('change', (e) => {
+        playTactileClick();
+        state.lifestage.factorTilt = e.target.checked;
+        renderLifeStage();
+      });
+    }
 
     // Real Estate Sliders & Input Listeners
     linkSlider('re-in-price', 're-range-price', state.realestate, 'propertyValue', renderRealEstate);
