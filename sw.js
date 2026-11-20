@@ -1,8 +1,10 @@
-// YieldLens Service Worker v3 — Complete Offline Workstation Performance
-const CACHE_NAME = 'yieldlens-cache-v3';
+// NLYield Service Worker v4 — Complete Offline Workstation Performance
+const CACHE_NAME = 'nlyield-cache-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './privacy.html',
+  './terms.html',
   './style.css',
   './app.js',
   './manifest.json',
@@ -39,7 +41,6 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Only handle GET requests
   if (e.request.method !== 'GET') return;
 
   // Let live pricing APIs pass through with graceful fallback
@@ -51,7 +52,6 @@ self.addEventListener('fetch', (e) => {
     caches.match(e.request).then((cached) => {
       if (cached) return cached;
       return fetch(e.request).then((networkRes) => {
-        // Cache dynamic external resources (fonts gstatic, cdns)
         if (networkRes && networkRes.status === 200) {
           const resClone = networkRes.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));

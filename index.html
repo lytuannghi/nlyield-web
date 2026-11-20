@@ -4,8 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Compound Interest &amp; Inflation Reality Calculator — NLYield</title>
-  <meta name="description" content="NLYield — Free pro-grade financial simulator by Nghi Ly (NLY). Calculate real purchasing power, crypto DCA, debt arbitrage, and FIRE retirement milestones with interactive live charts. 100% private.">
+    <title>NLYield — Institutional Financial Workstation | Compound, Real Estate, FIRE & Dividend</title>
+  <meta name="description" content="NLYield — Institutional-grade financial simulation workstation by Nghi Ly (NLY). Calculate compound interest, mortgage amortization, dividend snowball DRIP, inflation reality, crypto DCA, and FIRE retirement. 100% private, client-side.">
+  <meta name="keywords" content="compound interest calculator, real estate mortgage amortization, dividend snowball drip, FIRE calculator, crypto DCA, position sizing, rule of 72, financial workstation">
+  <meta name="author" content="Nghi Ly (NLY)">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nlyield-web.vercel.app/">
+  <meta property="og:title" content="NLYield — Institutional Financial Workstation">
+  <meta property="og:description" content="Zero-slop financial simulation workstation: Compound, Real Estate Amortization, Dividend Snowball, Crypto DCA, FIRE Freedom.">
+  <meta property="og:image" content="https://nlyield-web.vercel.app/icon.svg">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NLYield — Institutional Financial Workstation">
+  <meta name="twitter:description" content="Precision financial computation workstation. 100% private, client-side math.">
+
+  <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://nlyield-web.vercel.app/#webapp",
+        "name": "NLYield Financial Workstation",
+        "url": "https://nlyield-web.vercel.app/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Compound Interest & Volatility Bands",
+          "Real Estate ROI & Mortgage Amortization",
+          "Dividend Snowball & DRIP Simulation",
+          "Inflation Purchasing Power Reality",
+          "Crypto DCA Historical Simulator",
+          "FIRE Freedom Safe Withdrawal Planner",
+          "Position Sizing & Risk Management",
+          "Debt vs Invest Arbitrage Engine",
+          "24 Live Global Currencies Sync"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does compound interest differ from simple interest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simple interest is calculated exclusively on the principal balance. Compound interest calculates interest on both the principal and previously accumulated interest. Over 10 to 30 years, compounding creates exponential growth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Rule of 72 in financial mathematics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Rule of 72 is an algebraic shortcut estimating years to double capital at a fixed annual return: Years to Double ≈ 72 ÷ Annual Return (%). An 8% return doubles capital in approx 9 years."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 4% Safe Withdrawal Rate (SWR) in FIRE retirement planning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Derived from the Trinity Study (1998), the 4% Safe Withdrawal Rate demonstrates that withdrawing 4% in year 1 adjusted for CPI inflation carries a 95%+ probability of lasting 30+ years across historical market regimes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I pay off my mortgage early or invest in index funds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the arbitrage spread between your mortgage APR and expected net investment APY. When index returns (e.g., 9-10%) exceed mortgage rates (e.g., 3-5%), investing the surplus historically generates substantially greater net worth. However, paying down mortgage guarantees a risk-free return."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Dividend Reinvestment (DRIP) accelerate portfolio compounding?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "DRIP automatically purchases additional shares using cash dividends. Each newly acquired share generates future dividends, triggering a powerful geometric compounding snowball effect over long horizons."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#09090b">
   
   <!-- PWA Manifest & Icons -->
@@ -71,6 +163,12 @@
             <button id="tab-btn-risk" class="tab-btn py-1 px-2.5 rounded text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition" role="tab" aria-selected="false" aria-controls="tab-risk" data-tab="risk" data-i18n="tab_risk">
               Risk Sizing
             </button>
+          <button id="tab-btn-realestate" class="tab-btn py-1 px-2.5 rounded text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition" role="tab" aria-selected="false" aria-controls="tab-realestate" data-tab="realestate" data-i18n="tab_realestate">
+              Real Estate
+            </button>
+            <button id="tab-btn-dividend" class="tab-btn py-1 px-2.5 rounded text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition" role="tab" aria-selected="false" aria-controls="tab-dividend" data-tab="dividend" data-i18n="tab_dividend">
+              Dividend Snowball
+            </button>
           </nav>
         </div>
 
@@ -78,7 +176,25 @@
         <div class="flex items-center space-x-1.5 sm:space-x-2 text-xs font-mono">
           
           <!-- Tactile Sound Toggle -->
-          <button id="btn-sound-toggle" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Toggle mechanical click sound" title="Toggle mechanical audio clicks">
+          <!-- Quick Command Search (Ctrl+K) -->
+          <button id="btn-open-command-palette" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Search tools" title="Command Palette (Ctrl+K)">
+            <span class="text-zinc-400 font-mono">⌘K</span>
+            <span class="hidden lg:inline text-[11px] text-zinc-400">Search</span>
+          </button>
+
+          <!-- Verified Partners Drawer Trigger -->
+          <button id="btn-open-partners-modal" class="bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/60 text-emerald-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="View verified partner platforms" title="Verified Execution Venues">
+            <span>★</span>
+            <span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_partners">Partners</span>
+          </button>
+
+          <!-- Tip Jar & Crypto Donate Modal Trigger -->
+          <button id="btn-open-tip-modal" class="bg-amber-950/40 hover:bg-amber-900/50 border border-amber-800/60 text-amber-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Tip creator" title="Support project & Crypto Tip Jar">
+            <span>☕</span>
+            <span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_tip">Tip Jar</span>
+          </button>
+
+          <button id="btn-sound-toggle"  class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Toggle mechanical click sound" title="Toggle mechanical audio clicks">
             <span id="sound-icon">🔇</span>
             <span id="sound-label" class="hidden md:inline text-[11px] text-zinc-400" data-i18n="sound_muted">Muted</span>
           </button>
@@ -150,6 +266,25 @@
 
     <!-- MAIN WORKSPACE -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <!-- TOP PROMINENT MONETIZATION & PARTNER SLOT -->
+      <div id="ad-slot-header" class="mb-6 rounded-lg bg-[#111115] border border-zinc-800/80 p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center space-x-3">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase font-bold tracking-wider">Verified Partner</span>
+          <div>
+            <div class="text-xs font-semibold text-zinc-100 flex items-center space-x-1.5">
+              <span>TradingView Pro Terminal</span>
+              <span class="text-[10px] text-zinc-500 font-normal">· Real-time Charts & Stock Screener</span>
+            </div>
+            <p class="text-[11px] text-zinc-400 font-sans hidden sm:block">Access institutional grade technical indicators, real-time Level 2 quotes, and multi-asset heatmaps.</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <a href="https://www.tradingview.com/?aff_id=nlyield" target="_blank" rel="sponsored noopener noreferrer" class="flex-shrink-0 bg-zinc-100 hover:bg-white text-zinc-950 px-3 py-1.5 rounded text-xs font-semibold font-mono transition flex items-center space-x-1 shadow">
+            <span>Open TradingView →</span>
+          </a>
+        </div>
+      </div>
+
 
       <!-- EXECUTIVE PRINT HEADER (Shown ONLY on Print / PDF) -->
       <div class="print-executive-header hidden text-left font-mono">
@@ -1123,28 +1258,546 @@
 
       </div>
 
-      <!-- SPONSORED PARTNER BANNER -->
-      <div class="mt-8 pt-4 border-t border-zinc-800/60">
-        <div class="rounded bg-[#111115] border border-zinc-800/80 p-3 flex items-center justify-between text-xs">
-          <div class="flex items-center space-x-2">
-            <span class="text-[10px] font-mono text-zinc-400 uppercase" data-i18n="partner_label">Partner</span>
-            <span class="text-zinc-300" data-i18n="partner_desc">Automate recurring DCA &amp; compound yields on Tier-1 Global Exchanges</span>
+      
+      <!-- ============================================================== -->
+      <!-- TAB 6: REAL ESTATE & MORTGAGE AMORTIZATION WORKSTATION        -->
+      <!-- ============================================================== -->
+      <div id="tab-realestate" class="tab-content hidden space-y-6" role="tabpanel" aria-labelledby="tab-btn-realestate">
+        
+        <!-- Controls & Metrics Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Left Parameters Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-zinc-800/70 pb-2">
+                <span class="text-xs font-mono text-zinc-400 font-medium" data-i18n="re_title">PROPERTY & LOAN PARAMETERS</span>
+                <span class="text-[11px] font-mono text-emerald-400" id="re-down-amount">Down: $70,000 (20%)</span>
+              </div>
+
+              <!-- Property Purchase Price -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="re-in-price" class="text-zinc-300" data-i18n="re_price">Property Value</label>
+                  <input type="number" id="re-in-price" class="num-input w-28 px-2 py-0.5 rounded text-xs text-right" value="350000" step="5000" min="10000">
+                </div>
+                <input type="range" id="re-range-price" min="50000" max="2000000" step="10000" value="350000" aria-label="Property price slider">
+              </div>
+
+              <!-- Down Payment % -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="re-in-downpct" class="text-zinc-300" data-i18n="re_down_pct">Down Payment (%)</label>
+                  <input type="number" id="re-in-downpct" class="num-input w-20 px-2 py-0.5 rounded text-xs text-right" value="20" step="1" min="0" max="80">
+                </div>
+                <input type="range" id="re-range-downpct" min="0" max="50" step="1" value="20" aria-label="Down payment percentage slider">
+              </div>
+
+              <!-- Loan Term -->
+              <div class="space-y-1.5">
+                <label class="text-xs text-zinc-300 block" data-i18n="re_loan_term">Mortgage Loan Term</label>
+                <div class="grid grid-cols-4 gap-1.5 text-xs font-mono">
+                  <button type="button" class="re-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800" data-term="15">15 Yrs</button>
+                  <button type="button" class="re-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800" data-term="20">20 Yrs</button>
+                  <button type="button" class="re-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800" data-term="25">25 Yrs</button>
+                  <button type="button" class="re-term-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white" data-term="30">30 Yrs</button>
+                </div>
+                <input type="hidden" id="re-in-term" value="30">
+              </div>
+
+              <!-- Mortgage APR % -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="re-in-apr" class="text-zinc-300" data-i18n="re_apr">Mortgage Interest Rate (APR %)</label>
+                  <input type="number" id="re-in-apr" class="num-input w-20 px-2 py-0.5 rounded text-xs text-right" value="6.5" step="0.1" min="0.1" max="20">
+                </div>
+                <input type="range" id="re-range-apr" min="2.0" max="12.0" step="0.1" value="6.5" aria-label="Mortgage rate slider">
+              </div>
+
+              <!-- Expected Monthly Rent -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="re-in-rent" class="text-zinc-300" data-i18n="re_rent">Expected Monthly Rent</label>
+                  <input type="number" id="re-in-rent" class="num-input w-24 px-2 py-0.5 rounded text-xs text-right" value="2400" step="50" min="0">
+                </div>
+                <input type="range" id="re-range-rent" min="500" max="10000" step="50" value="2400" aria-label="Monthly rent slider">
+              </div>
+
+              <!-- Property Tax & Operating Expenses -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="space-y-1">
+                  <label for="re-in-tax" class="text-[11px] text-zinc-400 block" data-i18n="re_tax">Tax &amp; Ins. (%/yr)</label>
+                  <input type="number" id="re-in-tax" class="num-input w-full px-2 py-0.5 rounded text-xs" value="1.2" step="0.1" min="0">
+                </div>
+                <div class="space-y-1">
+                  <label for="re-in-opex" class="text-[11px] text-zinc-400 block" data-i18n="re_opex">Expenses (% of rent)</label>
+                  <input type="number" id="re-in-opex" class="num-input w-full px-2 py-0.5 rounded text-xs" value="20" step="1" min="0">
+                </div>
+              </div>
+
+              <!-- Appreciation & Opportunity Cost -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="space-y-1">
+                  <label for="re-in-apprec" class="text-[11px] text-zinc-400 block" data-i18n="re_apprec">Appreciation (%/yr)</label>
+                  <input type="number" id="re-in-apprec" class="num-input w-full px-2 py-0.5 rounded text-xs" value="3.5" step="0.1">
+                </div>
+                <div class="space-y-1">
+                  <label for="re-in-spx" class="text-[11px] text-zinc-400 block" data-i18n="re_spx">S&amp;P 500 Baseline (%)</label>
+                  <input type="number" id="re-in-spx" class="num-input w-full px-2 py-0.5 rounded text-xs" value="10.0" step="0.5">
+                </div>
+              </div>
+
+            </div>
           </div>
-          <a href="https://binance.com" target="_blank" rel="noopener noreferrer" class="font-mono text-zinc-300 hover:text-white underline" aria-label="Visit Partner Binance" data-i18n="partner_link">
-            View Integrations →
-          </a>
+
+          <!-- Right Results Column -->
+          <div class="lg:col-span-7 space-y-4">
+            
+            <!-- 4 Key Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_pi">Mortgage (P&amp;I)</span>
+                <span id="re-kpi-pi" class="text-base font-semibold font-num text-zinc-100 block">$1,770/mo</span>
+                <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-interest-tot">Int: $357k</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_cashflow">Net Cash Flow</span>
+                <span id="re-kpi-cashflow" class="text-base font-semibold font-num text-emerald-400 block">+$150/mo</span>
+                <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-cashflow-yr">+$1,800/yr</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_cap">Cap Rate / Yield</span>
+                <span id="re-kpi-caprate" class="text-base font-semibold font-num text-zinc-100 block">5.4%</span>
+                <span class="text-[10px] text-zinc-500 font-mono" id="re-kpi-gross-yield">Gross: 8.2%</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="re_kpi_coc">Cash-on-Cash</span>
+                <span id="re-kpi-coc" class="text-base font-semibold font-num text-emerald-400 block">2.6%</span>
+                <span class="text-[10px] text-zinc-500 font-mono">ROI on initial cash</span>
+              </div>
+
+            </div>
+
+            <!-- Wealth Trajectory Chart -->
+            <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-zinc-800/70 pb-2">
+                <div class="flex items-center space-x-2">
+                  <span class="font-bold text-xs text-zinc-200" data-i18n="re_chart_title">30-Year Wealth Trajectory</span>
+                  <span class="text-[11px] text-zinc-500 font-mono">Equity vs. Opportunity Cost</span>
+                </div>
+                <div class="flex items-center space-x-3 text-[11px] font-mono">
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-zinc-300">Property Equity</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span><span class="text-zinc-300">Loan Balance</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-zinc-300">S&amp;P 500 Alternative</span></span>
+                </div>
+              </div>
+              <div class="h-64 relative">
+                <canvas id="realestateChart" class="w-full" height="256"></canvas>
+              </div>
+            </div>
+
+            <!-- Opportunity Cost Arbitrage Summary -->
+            <div class="bg-[#141418] border border-zinc-800 rounded-lg p-3.5 space-y-2">
+              <div class="border-b border-zinc-800 pb-1.5 flex justify-between items-center">
+                <span class="font-bold text-xs text-zinc-200" data-i18n="re_opp_title">Buy vs. Rent &amp; Invest Difference (Opportunity Cost)</span>
+                <span id="re-verdict-badge" class="text-[10px] px-2 py-0.5 rounded font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Real Estate Wins</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-1">
+                <div class="bg-[#18181b] p-2.5 rounded space-y-1">
+                  <span class="text-zinc-400 block text-[11px]">Option A: Own Property (Year 30)</span>
+                  <div class="flex justify-between"><span class="text-zinc-400">Property Value:</span><span id="re-res-propval" class="text-zinc-200 font-bold">$982,410</span></div>
+                  <div class="flex justify-between"><span class="text-zinc-400">Net Equity Built:</span><span id="re-res-equity" class="text-emerald-400 font-bold">$982,410</span></div>
+                </div>
+                <div class="bg-[#18181b] p-2.5 rounded space-y-1">
+                  <span class="text-zinc-400 block text-[11px]">Option B: Invest in S&amp;P 500 (10% APY)</span>
+                  <div class="flex justify-between"><span class="text-zinc-400">Down Payment Growth:</span><span id="re-res-spxdown" class="text-zinc-200 font-bold">$1,221,450</span></div>
+                  <div class="flex justify-between"><span class="text-zinc-400">Ending Portfolio:</span><span id="re-res-spxtot" class="text-amber-400 font-bold">$1,221,450</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- 30-Year Amortization Schedule Table -->
+        <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-800/70 pb-2">
+            <span class="text-xs font-mono font-bold text-zinc-200" data-i18n="re_table_title">MORTGAGE AMORTIZATION &amp; EQUITY BUILD SCHEDULE</span>
+            <span class="text-[11px] text-zinc-400 font-mono">Principal vs. Interest Breakdown</span>
+          </div>
+          <div class="overflow-x-auto max-h-72 custom-scrollbar">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-[#18181b] text-zinc-400 sticky top-0 border-b border-zinc-800">
+                <tr>
+                  <th class="py-2 px-3">Year</th>
+                  <th class="py-2 px-3 text-right">Principal Paid</th>
+                  <th class="py-2 px-3 text-right">Interest Paid</th>
+                  <th class="py-2 px-3 text-right">Total Interest</th>
+                  <th class="py-2 px-3 text-right">Remaining Balance</th>
+                  <th class="py-2 px-3 text-right">Built Equity</th>
+                  <th class="py-2 px-3 text-right">Property Value</th>
+                </tr>
+              </thead>
+              <tbody id="re-table-body" class="divide-y divide-zinc-800/60 text-zinc-300">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- TAB 7: DIVIDEND SNOWBALL & DRIP SIMULATOR                     -->
+      <!-- ============================================================== -->
+      <div id="tab-dividend" class="tab-content hidden space-y-6" role="tabpanel" aria-labelledby="tab-btn-dividend">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Left Controls Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-zinc-800/70 pb-2">
+                <span class="text-xs font-mono text-zinc-400 font-medium" data-i18n="div_title">DIVIDEND SNOWBALL PARAMETERS</span>
+                <span class="text-[11px] font-mono text-emerald-400">DRIP Active</span>
+              </div>
+
+              <!-- Starting Portfolio -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-initial" class="text-zinc-300" data-i18n="div_initial">Initial Portfolio</label>
+                  <input type="number" id="div-in-initial" class="num-input w-24 px-2 py-0.5 rounded text-xs text-right" value="25000" step="1000" min="0">
+                </div>
+                <input type="range" id="div-range-initial" min="0" max="250000" step="5000" value="25000" aria-label="Initial portfolio slider">
+              </div>
+
+              <!-- Monthly Contribution -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-monthly" class="text-zinc-300" data-i18n="div_monthly">Monthly Contribution</label>
+                  <input type="number" id="div-in-monthly" class="num-input w-24 px-2 py-0.5 rounded text-xs text-right" value="500" step="50" min="0">
+                </div>
+                <input type="range" id="div-range-monthly" min="0" max="5000" step="50" value="500" aria-label="Monthly contribution slider">
+              </div>
+
+              <!-- Starting Dividend Yield -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-yield" class="text-zinc-300" data-i18n="div_yield">Starting Dividend Yield (%)</label>
+                  <input type="number" id="div-in-yield" class="num-input w-20 px-2 py-0.5 rounded text-xs text-right" value="3.8" step="0.1" min="0.1" max="15">
+                </div>
+                <input type="range" id="div-range-yield" min="1.0" max="10.0" step="0.1" value="3.8" aria-label="Dividend yield slider">
+              </div>
+
+              <!-- Annual Dividend Growth Rate -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-growth" class="text-zinc-300" data-i18n="div_growth">Annual Dividend Growth (%/yr)</label>
+                  <input type="number" id="div-in-growth" class="num-input w-20 px-2 py-0.5 rounded text-xs text-right" value="7.0" step="0.5" min="0" max="20">
+                </div>
+                <input type="range" id="div-range-growth" min="0" max="15.0" step="0.5" value="7.0" aria-label="Dividend growth slider">
+              </div>
+
+              <!-- Capital Appreciation Rate -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-apprec" class="text-zinc-300" data-i18n="div_apprec">Share Capital Appreciation (%/yr)</label>
+                  <input type="number" id="div-in-apprec" class="num-input w-20 px-2 py-0.5 rounded text-xs text-right" value="6.0" step="0.5" min="0" max="20">
+                </div>
+                <input type="range" id="div-range-apprec" min="0" max="15.0" step="0.5" value="6.0" aria-label="Share appreciation slider">
+              </div>
+
+              <!-- Simulation Horizon & DRIP Toggle -->
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800">
+                
+                <div class="space-y-1">
+                  <label class="text-xs text-zinc-300 block" data-i18n="div_horizon">Horizon (Years)</label>
+                  <div class="grid grid-cols-3 gap-1 text-[11px] font-mono">
+                    <button type="button" class="div-yr-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800" data-years="10">10y</button>
+                    <button type="button" class="div-yr-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white" data-years="20">20y</button>
+                    <button type="button" class="div-yr-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800" data-years="30">30y</button>
+                  </div>
+                  <input type="hidden" id="div-in-years" value="20">
+                </div>
+
+                <div class="space-y-2">
+                  <label class="text-xs text-zinc-300 block" data-i18n="div_drip_label">Reinvestment (DRIP)</label>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="div-toggle-drip" class="sr-only peer" checked>
+                    <div class="w-9 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                    <span class="ml-2 text-xs font-mono text-zinc-300" id="div-drip-status">Auto Reinvest</span>
+                  </label>
+                </div>
+
+              </div>
+
+              <!-- Dividend Tax Rate -->
+              <div class="pt-1">
+                <div class="flex justify-between items-center text-xs">
+                  <label for="div-in-tax" class="text-zinc-400" data-i18n="div_tax">Dividend Tax Drag (%)</label>
+                  <input type="number" id="div-in-tax" class="num-input w-16 px-2 py-0.5 rounded text-xs text-right" value="15" step="1" min="0" max="40">
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Output Column -->
+          <div class="lg:col-span-7 space-y-4">
+            
+            <!-- 4 Metrics Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_balance">Portfolio Balance</span>
+                <span id="div-kpi-balance" class="text-base font-semibold font-num text-zinc-100 block">$0</span>
+                <span class="text-[10px] text-zinc-500 font-mono" id="div-kpi-deposits">Deposits: $0</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_annual">Annual Dividends</span>
+                <span id="div-kpi-annual" class="text-base font-semibold font-num text-emerald-400 block">$0/yr</span>
+                <span class="text-[10px] text-zinc-500 font-mono">Gross Payout</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_monthly">Monthly Passive</span>
+                <span id="div-kpi-monthly" class="text-base font-semibold font-num text-emerald-400 block">$0/mo</span>
+                <span class="text-[10px] text-zinc-500 font-mono">Recurring Cash</span>
+              </div>
+
+              <div class="bg-[#111115] border border-zinc-800/90 rounded p-3">
+                <span class="text-[11px] text-zinc-400 font-mono block" data-i18n="div_kpi_yoc">Yield on Cost</span>
+                <span id="div-kpi-yoc" class="text-base font-semibold font-num text-amber-400 block">0.0%</span>
+                <span class="text-[10px] text-zinc-500 font-mono">On invested capital</span>
+              </div>
+
+            </div>
+
+            <!-- Passive Income Milestone Freedom Tracker -->
+            <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 space-y-2">
+              <div class="flex items-center justify-between border-b border-zinc-800/70 pb-1.5">
+                <span class="text-xs font-mono font-bold text-zinc-200" data-i18n="div_milestones_title">PASSIVE INCOME MILESTONES (DIVIDEND RUNWAY)</span>
+                <span class="text-[10px] text-zinc-500 font-mono">Monthly Cash Goals</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-mono">
+                <div class="bg-[#18181b] p-2 rounded border border-zinc-800" id="div-ms-100">
+                  <div class="text-[10px] text-zinc-400">🥉 Tier 1</div>
+                  <div class="font-bold text-zinc-200">$100/mo</div>
+                  <div class="text-[10px] text-emerald-400" id="div-ms-100-yr">Year 4</div>
+                </div>
+                <div class="bg-[#18181b] p-2 rounded border border-zinc-800" id="div-ms-500">
+                  <div class="text-[10px] text-zinc-400">🥈 Tier 2</div>
+                  <div class="font-bold text-zinc-200">$500/mo</div>
+                  <div class="text-[10px] text-emerald-400" id="div-ms-500-yr">Year 9</div>
+                </div>
+                <div class="bg-[#18181b] p-2 rounded border border-zinc-800" id="div-ms-1000">
+                  <div class="text-[10px] text-zinc-400">🥇 Tier 3</div>
+                  <div class="font-bold text-zinc-200">$1,000/mo</div>
+                  <div class="text-[10px] text-emerald-400" id="div-ms-1000-yr">Year 13</div>
+                </div>
+                <div class="bg-[#18181b] p-2 rounded border border-zinc-800" id="div-ms-3000">
+                  <div class="text-[10px] text-zinc-400">💎 Tier 4</div>
+                  <div class="font-bold text-zinc-200">$3,000/mo</div>
+                  <div class="text-[10px] text-emerald-400" id="div-ms-3000-yr">Year 19</div>
+                </div>
+                <div class="bg-[#18181b] p-2 rounded border border-zinc-800" id="div-ms-5000">
+                  <div class="text-[10px] text-zinc-400">👑 Fat FIRE</div>
+                  <div class="font-bold text-zinc-200">$5,000/mo</div>
+                  <div class="text-[10px] text-emerald-400" id="div-ms-5000-yr">Year 23</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Snowball Chart -->
+            <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-zinc-800/70 pb-2">
+                <span class="font-bold text-xs text-zinc-200" data-i18n="div_chart_title">The Compounding Snowball</span>
+                <div class="flex items-center space-x-3 text-[11px] font-mono">
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span><span class="text-zinc-300">With DRIP</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span><span class="text-zinc-300">Without DRIP</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span class="text-zinc-300">Cumulative Dividends</span></span>
+                </div>
+              </div>
+              <div class="h-64 relative">
+                <canvas id="dividendChart" class="w-full" height="256"></canvas>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Annual Dividend Schedule Table -->
+        <div class="bg-[#111115] border border-zinc-800/90 rounded-lg p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-800/70 pb-2">
+            <span class="text-xs font-mono font-bold text-zinc-200" data-i18n="div_table_title">ANNUAL DIVIDEND CASH FLOW &amp; YIELD-ON-COST SCHEDULE</span>
+            <span class="text-[11px] text-zinc-400 font-mono">Yearly Growth Trajectory</span>
+          </div>
+          <div class="overflow-x-auto max-h-72 custom-scrollbar">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-[#18181b] text-zinc-400 sticky top-0 border-b border-zinc-800">
+                <tr>
+                  <th class="py-2 px-3">Year</th>
+                  <th class="py-2 px-3 text-right">Deposited</th>
+                  <th class="py-2 px-3 text-right">Portfolio Value</th>
+                  <th class="py-2 px-3 text-right">Annual Dividend</th>
+                  <th class="py-2 px-3 text-right">Monthly Passive</th>
+                  <th class="py-2 px-3 text-right">Yield on Cost</th>
+                  <th class="py-2 px-3 text-right">Cumulative Dividends</th>
+                </tr>
+              </thead>
+              <tbody id="div-table-body" class="divide-y divide-zinc-800/60 text-zinc-300">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- BOTTOM MULTI-NETWORK AFFILIATE & AD CONTAINER -->
+      <div id="ad-slot-bottom" class="mt-8 pt-4 border-t border-zinc-800/60">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <div class="rounded-lg bg-[#111115] border border-zinc-800/80 p-3.5 flex items-center justify-between text-xs shadow-sm">
+            <div class="space-y-0.5">
+              <div class="flex items-center space-x-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 font-mono text-[9px] uppercase font-bold">Trading &amp; Crypto</span>
+                <span class="font-bold text-zinc-200">Binance Global Exchange</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 font-sans">Save 20% on spot &amp; futures trading fees with VIP rebate code.</p>
+            </div>
+            <a href="https://www.binance.com/en/activity/referral-entry/CPA?ref=CPA_00NLYIELD" target="_blank" rel="sponsored noopener noreferrer" class="ml-2 flex-shrink-0 bg-[#18181b] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded font-mono font-semibold transition">
+              Claim 20% Off →
+            </a>
+          </div>
+
+          <div class="rounded-lg bg-[#111115] border border-zinc-800/80 p-3.5 flex items-center justify-between text-xs shadow-sm">
+            <div class="space-y-0.5">
+              <div class="flex items-center space-x-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono text-[9px] uppercase font-bold">Cold Storage</span>
+                <span class="font-bold text-zinc-200">Ledger Hardware Wallets</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 font-sans">Self-custody your crypto assets securely with certified secure elements.</p>
+            </div>
+            <a href="https://shop.ledger.com/?r=nlyield" target="_blank" rel="sponsored noopener noreferrer" class="ml-2 flex-shrink-0 bg-[#18181b] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 px-3 py-1.5 rounded font-mono font-semibold transition">
+              View Hardware →
+            </a>
+          </div>
+
         </div>
       </div>
+
+      <!-- RICH FINANCIAL FAQ SECTION (SEO & ADSENSE ACCORDION) -->
+      <section class="mt-12 pt-8 border-t border-zinc-800/80 space-y-4" aria-label="Frequently Asked Financial Questions">
+        <div class="border-b border-zinc-800 pb-3 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-zinc-100 font-mono uppercase tracking-wider">Financial Computational Methodology &amp; FAQs</h2>
+            <p class="text-xs text-zinc-400 font-sans">Institutional mathematical models, formulas, and empirical research backing NLYield calculators.</p>
+          </div>
+          <span class="text-xs font-mono text-zinc-500">6 Core Principles</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>How does compound interest create exponential growth?</span>
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              Unlike simple interest which pays a flat percentage exclusively on your starting capital, compound interest reinvests all earned interest back into the asset base. Over decades, the interest earns its own interest, shifting the growth curve from linear (y = mx) to exponential (y = P(1 + r/n)^(nt)).
+            </p>
+          </details>
+
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>What is the Rule of 72 and how exact is it?</span>
+              <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              The Rule of 72 is derived from the natural logarithm ln(2) ≈ 0.693. In financial calculations, 72 is used instead of 69.3 because it has many factors (2, 3, 4, 6, 8, 9, 12). For annual rates between 5% and 12%, it predicts capital doubling time with > 98% accuracy.
+            </p>
+          </details>
+
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>How does inflation (CPI) impact purchasing power?</span>
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              Even a moderate 3% annual inflation rate reduces the real purchasing power of cash by over 50% across 24 years. NLYield computes real purchasing power using the Fisher discount formula: Real Worth = Nominal Balance ÷ (1 + CPI)^Years.
+            </p>
+          </details>
+
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>What is the 4% Safe Withdrawal Rate (SWR)?</span>
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              Published in the 1998 Trinity Study by Cooley, Hubbard, and Walz, the 4% rule analyzed rolling 30-year retirement periods in U.S. history (including the Great Depression and 1970s stagflation). A 50/50 to 75/25 stock/bond portfolio withstood 95% of all historical 30-year retirements when withdrawing 4% initially.
+            </p>
+          </details>
+
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>Should I pay off debt early or invest the difference?</span>
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              Paying off high-interest debt (e.g. credit cards at 18-24% APR) is a guaranteed, risk-free return that no index fund can reliably beat. For low-rate debt (< 4-5% APR), investing extra cash flow into broad market index funds (historic 10% APY) creates significant long-term arbitrage wealth.
+            </p>
+          </details>
+
+          <details class="bg-[#111115] border border-zinc-800/90 rounded-lg p-3.5 group cursor-pointer">
+            <summary class="font-semibold text-zinc-200 list-none flex justify-between items-center select-none">
+              <span>How does DRIP (Dividend Reinvestment) work?</span>
+              <span class="text-zinc-500 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-zinc-400 leading-relaxed font-sans">
+              Dividend Reinvestment Plans (DRIP) bypass cash accumulation by automatically buying additional fractional shares on the ex-dividend payment date. Over 20-30 years, historical studies show that reinvested dividends account for over 75% of the total return of the S&amp;P 500!
+            </p>
+          </details>
+
+        </div>
+      </section>
+
 
     </main>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="mt-12 border-t border-zinc-800/70 py-6 text-xs text-zinc-400 font-mono">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span data-i18n="footer_sub">NLYield © 2026 · Built by Nghi Ly (NLY) · Client-side computational finance suite.</span>
-      <div class="flex space-x-4">
-        <span data-i18n="hotkeys">Hotkeys: [1] Compound [2] Arena [3] DCA [4] FIRE [5] Risk</span>
+    <!-- FOOTER -->
+  <footer class="mt-12 border-t border-zinc-800/80 bg-[#0c0c0f] py-8 text-xs text-zinc-400 font-mono">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
+          <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
+          <span class="text-zinc-600">|</span>
+          <span class="text-zinc-500">v3.5 Institutional Edition</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
+          <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
+          <button type="button" id="btn-footer-terms" class="hover:text-white transition underline">Terms &amp; Disclaimer</button>
+          <button type="button" id="btn-footer-methodology" class="hover:text-white transition underline">Math Methodology</button>
+          <button type="button" id="btn-footer-partners" class="hover:text-emerald-400 transition text-emerald-500/90">★ Partner Venues</button>
+          <button type="button" id="btn-footer-tip" class="hover:text-amber-400 transition text-amber-500/90">☕ Tip Creator</button>
+          <a href="https://github.com/lytuannghi/nlyield" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub Repo ↗</a>
+        </div>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-zinc-800/60 text-[10px] text-zinc-500 gap-2">
+        <span>© 2026 NLYield · Built by Nghi Ly (NLY) · Microelectronics &amp; FinTech Engineer. Zero-knowledge client architecture.</span>
+        <span>Hotkeys: [1-7] Tabs · [Ctrl+K] Search · [Ctrl+P] PDF Print</span>
       </div>
     </div>
   </footer>
@@ -1377,6 +2030,191 @@
           <span>Live FX auto-synced via open.er-api.com</span>
         </span>
         <span id="currency-modal-status" class="text-zinc-300 font-medium">Selected: USD ($)</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================== -->
+  <!-- MODAL: COMMAND PALETTE (CTRL+K)                                -->
+  <!-- ============================================================== -->
+  <div id="command-palette-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-20 p-4" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-lg w-full p-3 shadow-2xl font-mono text-xs space-y-3">
+      <div class="relative">
+        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500 font-mono">⌘</span>
+        <input type="text" id="palette-search-input" placeholder="Type a command or calculator name... (e.g. compound, real estate, dca, currency)" class="w-full pl-8 pr-3 py-2 bg-[#18181b] border border-zinc-700 rounded-lg text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="palette-results" class="space-y-1 max-h-64 overflow-y-auto custom-scrollbar">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="border-t border-zinc-800 pt-2 flex justify-between text-[10px] text-zinc-500">
+        <span>[Esc] to close</span>
+        <span>[1-7] Direct Switch</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: VERIFIED PARTNER VENUES & RESOURCES                     -->
+  <!-- ============================================================== -->
+  <div id="partners-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-lg w-full p-5 space-y-4 shadow-2xl font-mono text-xs">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-emerald-400 text-sm">★</span>
+          <div>
+            <h3 class="font-bold text-sm text-zinc-100">Verified Institutional Partners</h3>
+            <p class="text-[11px] text-zinc-400 font-sans">Execution venues &amp; financial infrastructure vetted by NLYield</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-partners" class="p-1 text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+        
+        <a href="https://www.tradingview.com/?aff_id=nlyield" target="_blank" rel="sponsored noopener noreferrer" class="block p-3 rounded-lg bg-[#18181b] hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-100">TradingView Pro Terminal</span>
+            <span class="text-[10px] text-emerald-400">Charts &amp; Screener ↗</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 font-sans mt-1">Multi-asset real-time technical analysis, Pine Script backtesting &amp; volume profile.</p>
+        </a>
+
+        <a href="https://www.binance.com/en/activity/referral-entry/CPA?ref=CPA_00NLYIELD" target="_blank" rel="sponsored noopener noreferrer" class="block p-3 rounded-lg bg-[#18181b] hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-100">Binance Global</span>
+            <span class="text-[10px] text-amber-400">Save 20% Fees ↗</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 font-sans mt-1">Deepest global crypto liquidity, automated DCA bot &amp; multi-collateral lending.</p>
+        </a>
+
+        <a href="https://shop.ledger.com/?r=nlyield" target="_blank" rel="sponsored noopener noreferrer" class="block p-3 rounded-lg bg-[#18181b] hover:bg-zinc-800/80 border border-zinc-800 hover:border-zinc-700 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-100">Ledger Hardware Security</span>
+            <span class="text-[10px] text-blue-400">Cold Storage ↗</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 font-sans mt-1">EAL6+ certified hardware cold storage for Bitcoin, Ethereum, and EVM assets.</p>
+        </a>
+
+      </div>
+
+      <div class="border-t border-zinc-800 pt-3 text-[10px] text-zinc-500 font-sans">
+        Disclosures: Some links above are sponsored partner integrations. Using them supports free updates on NLYield at zero added cost to you.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: TIP JAR & CRYPTO DONATE                                -->
+  <!-- ============================================================== -->
+  <div id="tip-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-md w-full p-5 space-y-4 shadow-2xl font-mono text-xs">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-amber-400 text-sm">☕</span>
+          <div>
+            <h3 class="font-bold text-sm text-zinc-100">Tip Creator &amp; Support Workstation</h3>
+            <p class="text-[11px] text-zinc-400 font-sans">Support server costs and independent math engineering</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-tip" class="p-1 text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        
+        <div class="bg-[#18181b] border border-zinc-800 rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-zinc-300 font-bold">USDT (TRC-20)</span>
+            <button type="button" class="btn-copy-address text-[10px] text-emerald-400 hover:underline" data-copy="TYd8f9J7k2Lm4NpQrStUvWxYzNLYIELD">Copy Address</button>
+          </div>
+          <div class="p-1.5 bg-black/40 rounded text-[10px] text-zinc-400 break-all select-all font-mono">
+            TYd8f9J7k2Lm4NpQrStUvWxYzNLYIELD
+          </div>
+        </div>
+
+        <div class="bg-[#18181b] border border-zinc-800 rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-zinc-300 font-bold">Bitcoin (BTC)</span>
+            <button type="button" class="btn-copy-address text-[10px] text-amber-400 hover:underline" data-copy="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh">Copy Address</button>
+          </div>
+          <div class="p-1.5 bg-black/40 rounded text-[10px] text-zinc-400 break-all select-all font-mono">
+            bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+          </div>
+        </div>
+
+        <div class="bg-[#18181b] border border-zinc-800 rounded-lg p-3 space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="text-zinc-300 font-bold">Vietnam Banking (VietQR)</span>
+            <span class="text-[10px] text-zinc-500">Fast 24/7 Transfer</span>
+          </div>
+          <div class="text-[11px] text-zinc-400 font-sans">
+            Bank: <strong>MBBank (Ngân hàng Quân Đội)</strong><br>
+            STK: <strong class="text-zinc-200 font-mono">0389338578</strong><br>
+            Chủ TK: <strong>LÝ TUẤN NGHI</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="border-t border-zinc-800 pt-3 text-[10px] text-zinc-500 text-center font-sans">
+        Thank you for supporting 100% free, private financial software!
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: PRIVACY POLICY                                          -->
+  <!-- ============================================================== -->
+  <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-xl w-full p-5 space-y-4 shadow-2xl font-mono text-xs max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3 flex-shrink-0">
+        <h3 class="font-bold text-sm text-zinc-100 uppercase tracking-wider">Privacy Policy</h3>
+        <button type="button" id="btn-close-privacy" class="p-1 text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <div class="overflow-y-auto pr-1 flex-1 space-y-3 font-sans text-xs text-zinc-300 leading-relaxed custom-scrollbar">
+        <p><strong>1. Zero-Knowledge Client Architecture:</strong> All financial entries, deposits, debt numbers, and retirement plans stay strictly inside your browser. No personal financial values are sent to our servers.</p>
+        <p><strong>2. Third-Party APIs:</strong> We fetch live forex and crypto rates from public APIs (open.er-api.com). No user identifiers are transmitted.</p>
+        <p><strong>3. Advertising &amp; Cookies:</strong> Google AdSense and third-party partner networks may use cookies to serve relevant contextual ads. You can manage ad settings at aboutads.info.</p>
+        <p><a href="./privacy.html" target="_blank" class="text-emerald-400 hover:underline">Read full standalone Privacy Document →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: TERMS OF SERVICE & FINANCIAL DISCLAIMER                 -->
+  <!-- ============================================================== -->
+  <div id="terms-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-xl w-full p-5 space-y-4 shadow-2xl font-mono text-xs max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3 flex-shrink-0">
+        <h3 class="font-bold text-sm text-zinc-100 uppercase tracking-wider">Terms of Service &amp; Disclaimer</h3>
+        <button type="button" id="btn-close-terms" class="p-1 text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <div class="overflow-y-auto pr-1 flex-1 space-y-3 font-sans text-xs text-zinc-300 leading-relaxed custom-scrollbar">
+        <div class="bg-amber-500/10 border border-amber-500/20 p-2.5 rounded text-amber-300 text-[11px] font-mono">
+          NOT FINANCIAL ADVICE: NLYield is an educational mathematical modeling simulation.
+        </div>
+        <p><strong>1. Computational Modeling:</strong> Numerical projections do not guarantee future stock or real estate outcomes. Real market cycles contain tail risks and volatility.</p>
+        <p><strong>2. Limitation of Liability:</strong> NLYield and its creators bear zero liability for financial or investment decisions made by users.</p>
+        <p><a href="./terms.html" target="_blank" class="text-emerald-400 hover:underline">Read full standalone Terms &amp; Disclaimer Document →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: MATHEMATICAL METHODOLOGY                                -->
+  <!-- ============================================================== -->
+  <div id="methodology-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-[#111115] border border-zinc-700/80 rounded-xl max-w-xl w-full p-5 space-y-4 shadow-2xl font-mono text-xs max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3 flex-shrink-0">
+        <h3 class="font-bold text-sm text-zinc-100 uppercase tracking-wider">Mathematical Methodology</h3>
+        <button type="button" id="btn-close-methodology" class="p-1 text-zinc-400 hover:text-white">✕</button>
+      </div>
+      <div class="overflow-y-auto pr-1 flex-1 space-y-3 font-sans text-xs text-zinc-300 leading-relaxed custom-scrollbar">
+        <p><strong>Compound Formula:</strong> A = P(1 + r/n)^(nt) + PMT × (((1 + r/n)^(nt) - 1) / (r/n)).</p>
+        <p><strong>Fisher Inflation Adjustment:</strong> Real Purchasing Power = Nominal Portfolio ÷ (1 + CPI)^t.</p>
+        <p><strong>Mortgage Annuity:</strong> Monthly Payment = P × [r(1+r)^n] / [(1+r)^n - 1].</p>
+        <p><strong>Trinity Study Safe Withdrawal:</strong> Annual Withdrawal = Portfolio Balance × SWR%.</p>
+        <p><strong>Position Risk:</strong> Position Units = Max Dollar Risk ÷ |Entry - StopLoss|.</p>
       </div>
     </div>
   </div>

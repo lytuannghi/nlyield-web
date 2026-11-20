@@ -9,6 +9,43 @@
   // --- Translation Dictionary (English & Tiếng Việt) ---
   const I18N = {
     en: {
+      tab_realestate: "Real Estate",
+      tab_dividend: "Dividend Snowball",
+      btn_partners: "Partners",
+      btn_tip: "Tip Jar",
+      re_title: "PROPERTY & LOAN PARAMETERS",
+      re_price: "Property Value",
+      re_down_pct: "Down Payment (%)",
+      re_loan_term: "Mortgage Loan Term",
+      re_apr: "Mortgage Interest Rate (APR %)",
+      re_rent: "Expected Monthly Rent",
+      re_tax: "Tax & Ins. (%/yr)",
+      re_opex: "Expenses (% of rent)",
+      re_apprec: "Appreciation (%/yr)",
+      re_spx: "S&P 500 Baseline (%)",
+      re_kpi_pi: "Mortgage (P&I)",
+      re_kpi_cashflow: "Net Cash Flow",
+      re_kpi_cap: "Cap Rate / Yield",
+      re_kpi_coc: "Cash-on-Cash",
+      re_chart_title: "30-Year Wealth Trajectory",
+      re_opp_title: "Buy vs. Rent & Invest Difference (Opportunity Cost)",
+      re_table_title: "MORTGAGE AMORTIZATION & EQUITY BUILD SCHEDULE",
+      div_title: "DIVIDEND SNOWBALL PARAMETERS",
+      div_initial: "Initial Portfolio",
+      div_monthly: "Monthly Contribution",
+      div_yield: "Starting Dividend Yield (%)",
+      div_growth: "Annual Dividend Growth (%/yr)",
+      div_apprec: "Share Capital Appreciation (%/yr)",
+      div_horizon: "Horizon (Years)",
+      div_drip_label: "Reinvestment (DRIP)",
+      div_tax: "Dividend Tax Drag (%)",
+      div_kpi_balance: "Portfolio Balance",
+      div_kpi_annual: "Annual Dividends",
+      div_kpi_monthly: "Monthly Passive",
+      div_kpi_yoc: "Yield on Cost",
+      div_milestones_title: "PASSIVE INCOME MILESTONES (DIVIDEND RUNWAY)",
+      div_chart_title: "The Compounding Snowball",
+      div_table_title: "ANNUAL DIVIDEND CASH FLOW & YIELD-ON-COST SCHEDULE",
       tab_compound: "Compound",
       tab_arena: "Asset Arena",
       tab_dca: "Crypto DCA",
@@ -205,6 +242,43 @@
       tip_be_win: "The mathematical minimum percentage of trades you must win at this Risk:Reward ratio to avoid capital loss (1 ÷ (1 + R:R))."
     },
     vi: {
+      tab_realestate: "Bất động sản & Vay",
+      tab_dividend: "Tuyết lăn Cổ tức",
+      btn_partners: "Đối tác",
+      btn_tip: "Ủng hộ",
+      re_title: "THÔNG SỐ BẤT ĐỘNG SẢN & GÓI VAY",
+      re_price: "Giá trị Bất động sản",
+      re_down_pct: "Tỷ lệ Trả trước (%)",
+      re_loan_term: "Kỳ hạn vay thế chấp",
+      re_apr: "Lãi suất vay (APR %)",
+      re_rent: "Tiền thuê hàng tháng dự kiến",
+      re_tax: "Thuế & Bảo hiểm (%/năm)",
+      re_opex: "Chi phí bảo trì, trống nhà (% thuê)",
+      re_apprec: "Tốc độ tăng giá nhà (%/năm)",
+      re_spx: "Tỷ suất S&P 500 so sánh (%)",
+      re_kpi_pi: "Gốc & Lãi vay/tháng",
+      re_kpi_cashflow: "Dòng tiền ròng/tháng",
+      re_kpi_cap: "Tỷ suất Cap Rate",
+      re_kpi_coc: "Lợi nhuận tiền mặt (CoC)",
+      re_chart_title: "Biểu đồ Tài sản Tích lũy 30 Năm",
+      re_opp_title: "So sánh Mua Nhà vs. Thuê & Đầu tư S&P 500 (Chi phí cơ hội)",
+      re_table_title: "LỊCH TRẢ NỢ GỐC LÃI & TÍCH LŨY TÀI SẢN 30 NĂM",
+      div_title: "THÔNG SỐ TUYẾT LĂN CỔ TỨC (DRIP)",
+      div_initial: "Danh mục Ban đầu",
+      div_monthly: "Tích lũy định kỳ/tháng",
+      div_yield: "Tỷ suất Cổ tức Hiện tại (%)",
+      div_growth: "Tốc độ Tăng trưởng Cổ tức (%/năm)",
+      div_apprec: "Tăng giá Cổ phiếu (%/năm)",
+      div_horizon: "Khung thời gian (Năm)",
+      div_drip_label: "Tái đầu tư Cổ tức (DRIP)",
+      div_tax: "Thuế Cổ tức (%)",
+      div_kpi_balance: "Tổng Tài sản Cuối kỳ",
+      div_kpi_annual: "Cổ tức Thu về/năm",
+      div_kpi_monthly: "Thu nhập Thụ động/tháng",
+      div_kpi_yoc: "Lợi suất trên Vốn gốc (YoC)",
+      div_milestones_title: "CỘT MỐC TỰ DO TÀI CHÍNH TỪ CỔ TỨC THỤ ĐỘNG",
+      div_chart_title: "Hiệu ứng Tuyết lăn Tích sản",
+      div_table_title: "LỊCH TRÌNH DÒNG TIỀN CỔ TỨC & LỢI SUẤT HÀNG NĂM",
       tab_compound: "Lãi kép",
       tab_arena: "Đấu trường tài sản",
       tab_dca: "Tích lũy DCA",
@@ -785,7 +859,29 @@
       entry: 94500,
       stopLoss: 91000,
       takeProfit: 108000
-    }
+    },
+    realestate: {
+      propertyValue: 350000,
+      downPaymentPct: 20,
+      termYears: 30,
+      apr: 6.5,
+      monthlyRent: 2400,
+      taxRate: 1.2,
+      opexPct: 20,
+      appreciation: 3.5,
+      spxRate: 10.0
+    },
+    dividend: {
+      initialPortfolio: 25000,
+      monthlyContribution: 500,
+      dividendYield: 3.8,
+      dividendGrowth: 7.0,
+      appreciation: 6.0,
+      years: 20,
+      drip: true,
+      taxRate: 15
+    },
+
   };
 
   const CURRENCIES = {
@@ -821,6 +917,8 @@
   let arenaChart = null;
   let dcaChart = null;
   let fireChart = null;
+  let realestateChart = null;
+  let dividendChart = null;
   let deferredInstallPrompt = null;
   let audioCtx = null;
   let lastSliderTick = 0;
@@ -1421,6 +1519,212 @@
     if (ethEl) ethEl.textContent = `$${Math.round(state.prices.ETH.price).toLocaleString()}`;
     if (solEl) solEl.textContent = `$${Math.round(state.prices.SOL.price).toLocaleString()}`;
   }
+
+  
+    // Real Estate Sliders & Input Listeners
+    linkSlider('re-in-price', 're-range-price', state.realestate, 'propertyValue', renderRealEstate);
+    linkSlider('re-in-downpct', 're-range-downpct', state.realestate, 'downPaymentPct', renderRealEstate);
+    linkSlider('re-in-apr', 're-range-apr', state.realestate, 'apr', renderRealEstate);
+    linkSlider('re-in-rent', 're-range-rent', state.realestate, 'monthlyRent', renderRealEstate);
+
+    ['re-in-tax', 're-in-opex', 're-in-apprec', 're-in-spx'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          if (id === 're-in-tax') state.realestate.taxRate = parseFloat(el.value) || 0;
+          if (id === 're-in-opex') state.realestate.opexPct = parseFloat(el.value) || 0;
+          if (id === 're-in-apprec') state.realestate.appreciation = parseFloat(el.value) || 0;
+          if (id === 're-in-spx') state.realestate.spxRate = parseFloat(el.value) || 0;
+          renderRealEstate();
+        });
+      }
+    });
+
+    document.querySelectorAll('.re-term-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        state.realestate.termYears = parseInt(btn.dataset.term, 10);
+        document.querySelectorAll('.re-term-btn').forEach(b => {
+          b.className = 're-term-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
+        });
+        btn.className = 're-term-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
+        renderRealEstate();
+      });
+    });
+
+    // Dividend Sliders & Input Listeners
+    linkSlider('div-in-initial', 'div-range-initial', state.dividend, 'initialPortfolio', renderDividend);
+    linkSlider('div-in-monthly', 'div-range-monthly', state.dividend, 'monthlyContribution', renderDividend);
+    linkSlider('div-in-yield', 'div-range-yield', state.dividend, 'dividendYield', renderDividend);
+    linkSlider('div-in-growth', 'div-range-growth', state.dividend, 'dividendGrowth', renderDividend);
+    linkSlider('div-in-apprec', 'div-range-apprec', state.dividend, 'appreciation', renderDividend);
+
+    const divTaxEl = document.getElementById('div-in-tax');
+    if (divTaxEl) {
+      divTaxEl.addEventListener('input', () => {
+        state.dividend.taxRate = parseFloat(divTaxEl.value) || 0;
+        renderDividend();
+      });
+    }
+
+    const divDripToggle = document.getElementById('div-toggle-drip');
+    if (divDripToggle) {
+      divDripToggle.addEventListener('change', () => {
+        playTactileClick();
+        state.dividend.drip = divDripToggle.checked;
+        const statusEl = document.getElementById('div-drip-status');
+        if (statusEl) statusEl.textContent = state.dividend.drip ? 'Auto Reinvest' : 'Cash Payout';
+        renderDividend();
+      });
+    }
+
+    document.querySelectorAll('.div-yr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTactileClick();
+        state.dividend.years = parseInt(btn.dataset.years, 10);
+        document.querySelectorAll('.div-yr-btn').forEach(b => {
+          b.className = 'div-yr-btn py-1 rounded bg-[#18181b] hover:bg-zinc-800 text-zinc-300 border border-zinc-800';
+        });
+        btn.className = 'div-yr-btn py-1 rounded bg-zinc-200 text-zinc-950 font-bold border border-white';
+        renderDividend();
+      });
+    });
+
+    // Command Palette Events
+    const btnCmd = document.getElementById('btn-open-command-palette');
+    const cmdModal = document.getElementById('command-palette-modal');
+    const cmdInput = document.getElementById('palette-search-input');
+    const cmdResults = document.getElementById('palette-results');
+
+    function openCommandPalette() {
+      if (!cmdModal) return;
+      playTactileClick();
+      cmdModal.classList.remove('hidden');
+      if (cmdInput) {
+        cmdInput.value = '';
+        renderPaletteResults('');
+        cmdInput.focus();
+      }
+    }
+
+    function closeCommandPalette() {
+      if (cmdModal) cmdModal.classList.add('hidden');
+    }
+
+    if (btnCmd) btnCmd.addEventListener('click', openCommandPalette);
+    if (cmdModal) {
+      cmdModal.addEventListener('click', (e) => {
+        if (e.target === cmdModal) closeCommandPalette();
+      });
+    }
+
+    const COMMANDS = [
+      { id: 'compound', name: 'Compound Interest & Inflation Calculator', icon: '📈', cat: 'Workstation' },
+      { id: 'arena', name: 'Asset Arena (Head-to-Head Comparison)', icon: '⚔️', cat: 'Workstation' },
+      { id: 'dca', name: 'Crypto DCA Accumulation Simulator', icon: '💎', cat: 'Workstation' },
+      { id: 'fire', name: 'FIRE Freedom Retirement Planner', icon: '🔥', cat: 'Workstation' },
+      { id: 'risk', name: 'Position Sizing & Risk Management', icon: '🎯', cat: 'Workstation' },
+      { id: 'realestate', name: 'Real Estate ROI & Mortgage Amortization', icon: '🏠', cat: 'Workstation' },
+      { id: 'dividend', name: 'Dividend Snowball & DRIP Simulator', icon: '❄️', cat: 'Workstation' },
+      { id: 'arbitrage', name: 'Debt Payoff vs. Invest Arbitrage Tool', icon: '⚖️', cat: 'Tool' },
+      { id: 'currency', name: 'Change Global Currency (24 Supported)', icon: '💱', cat: 'Setting' },
+      { id: 'partners', name: 'Verified Partner Venues (Binance, TradingView)', icon: '★', cat: 'Partner' },
+      { id: 'tip', name: 'Tip Creator / Crypto Tip Jar', icon: '☕', cat: 'Support' }
+    ];
+
+    function renderPaletteResults(query) {
+      if (!cmdResults) return;
+      const q = query.toLowerCase().trim();
+      const filtered = COMMANDS.filter(c => c.name.toLowerCase().includes(q) || c.id.includes(q) || c.cat.toLowerCase().includes(q));
+      cmdResults.innerHTML = '';
+      if (filtered.length === 0) {
+        cmdResults.innerHTML = '<div class="p-3 text-zinc-500 text-center font-sans">No matching command found</div>';
+        return;
+      }
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'p-2 rounded hover:bg-zinc-800 cursor-pointer flex items-center justify-between text-xs transition';
+        div.innerHTML = `
+          <div class="flex items-center space-x-2">
+            <span>${item.icon}</span>
+            <span class="text-zinc-200">${item.name}</span>
+          </div>
+          <span class="text-[10px] text-zinc-500 font-mono">${item.cat}</span>
+        `;
+        div.addEventListener('click', () => {
+          closeCommandPalette();
+          if (['compound', 'arena', 'dca', 'fire', 'risk', 'realestate', 'dividend'].includes(item.id)) {
+            setTab(item.id);
+          } else if (item.id === 'arbitrage') {
+            openDebtModal();
+          } else if (item.id === 'currency') {
+            openCurrencyModal();
+          } else if (item.id === 'partners') {
+            openModal('partners-modal');
+          } else if (item.id === 'tip') {
+            openModal('tip-modal');
+          }
+        });
+        cmdResults.appendChild(div);
+      });
+    }
+
+    if (cmdInput) {
+      cmdInput.addEventListener('input', () => renderPaletteResults(cmdInput.value));
+      cmdInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCommandPalette();
+      });
+    }
+
+    // Generic Modal Helper
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        playTactileClick();
+        el.classList.remove('hidden');
+      }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // Modal triggers and close buttons
+    const modalPairs = [
+      { trigger: 'btn-open-partners-modal', modal: 'partners-modal', close: 'btn-close-partners' },
+      { trigger: 'btn-footer-partners', modal: 'partners-modal', close: 'btn-close-partners' },
+      { trigger: 'btn-open-tip-modal', modal: 'tip-modal', close: 'btn-close-tip' },
+      { trigger: 'btn-footer-tip', modal: 'tip-modal', close: 'btn-close-tip' },
+      { trigger: 'btn-footer-privacy', modal: 'privacy-modal', close: 'btn-close-privacy' },
+      { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' },
+      { trigger: 'btn-footer-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' }
+    ];
+
+    modalPairs.forEach(p => {
+      const trg = document.getElementById(p.trigger);
+      const cls = document.getElementById(p.close);
+      const mdl = document.getElementById(p.modal);
+      if (trg) trg.addEventListener('click', () => openModal(p.modal));
+      if (cls) cls.addEventListener('click', () => closeModal(p.modal));
+      if (mdl) {
+        mdl.addEventListener('click', (e) => {
+          if (e.target === mdl) closeModal(p.modal);
+        });
+      }
+    });
+
+    // Copy Crypto Address buttons
+    document.querySelectorAll('.btn-copy-address').forEach(b => {
+      b.addEventListener('click', () => {
+        const txt = b.dataset.copy;
+        if (txt) {
+          navigator.clipboard.writeText(txt).then(() => {
+            showToast('✓ Address copied to clipboard!');
+            playTactileClick();
+          });
+        }
+      });
+    });
 
   // --- URL State Management ---
   function syncURL() {
@@ -2471,6 +2775,492 @@
     });
   }
 
+  
+  // ================================================================
+  // 6. REAL ESTATE ROI & MORTGAGE AMORTIZATION ENGINE
+  // ================================================================
+  function computeRealEstate() {
+    const P = Math.max(1000, state.realestate.propertyValue || 350000);
+    const downPct = Math.max(0, Math.min(100, state.realestate.downPaymentPct || 20));
+    const downPayment = P * (downPct / 100);
+    const loanPrincipal = Math.max(0, P - downPayment);
+    const termYears = state.realestate.termYears || 30;
+    const apr = Math.max(0.01, state.realestate.apr || 6.5) / 100;
+    const monthlyRate = apr / 12;
+    const numPayments = termYears * 12;
+
+    const factor = Math.pow(1 + monthlyRate, numPayments);
+    const monthlyPI = loanPrincipal > 0 ? loanPrincipal * ((monthlyRate * factor) / (factor - 1)) : 0;
+    const totalLoanRepaid = monthlyPI * numPayments;
+    const totalInterest = Math.max(0, totalLoanRepaid - loanPrincipal);
+
+    const rent = Math.max(0, state.realestate.monthlyRent || 0);
+    const opexPct = Math.max(0, state.realestate.opexPct || 20) / 100;
+    const taxRate = Math.max(0, state.realestate.taxRate || 1.2) / 100;
+    const monthlyOpex = rent * opexPct;
+    const monthlyTaxIns = (P * taxRate) / 12;
+    const monthlyNetCashFlow = rent - monthlyOpex - monthlyTaxIns - monthlyPI;
+    const annualNOI = Math.max(0, (rent - monthlyOpex - monthlyTaxIns) * 12);
+
+    const capRate = P > 0 ? (annualNOI / P) * 100 : 0;
+    const grossYield = P > 0 ? ((rent * 12) / P) * 100 : 0;
+    const cashOnCash = downPayment > 0 ? ((monthlyNetCashFlow * 12) / downPayment) * 100 : 0;
+
+    const apprecRate = (state.realestate.appreciation || 3.5) / 100;
+    const spxRate = (state.realestate.spxRate || 10.0) / 100;
+
+    const trajectory = [];
+    let remainingBal = loanPrincipal;
+    let spxPortfolio = downPayment;
+
+    for (let yr = 0; yr <= 30; yr++) {
+      const propVal = P * Math.pow(1 + apprecRate, yr);
+      if (yr > 0 && yr <= termYears && loanPrincipal > 0) {
+        const mPaid = yr * 12;
+        const fPaid = Math.pow(1 + monthlyRate, mPaid);
+        remainingBal = Math.max(0, (loanPrincipal * factor - loanPrincipal * fPaid) / (factor - 1));
+      } else if (yr > termYears) {
+        remainingBal = 0;
+      }
+      const equity = Math.max(0, propVal - remainingBal);
+
+      if (yr > 0) {
+        const annualCashFlow = Math.max(0, monthlyNetCashFlow * 12);
+        spxPortfolio = spxPortfolio * (1 + spxRate) + annualCashFlow;
+      }
+
+      trajectory.push({
+        year: yr,
+        propertyValue: propVal,
+        loanBalance: remainingBal,
+        equity: equity,
+        spxAlternative: spxPortfolio
+      });
+    }
+
+    return {
+      propertyValue: P,
+      downPayment,
+      downPct,
+      loanPrincipal,
+      termYears,
+      apr: apr * 100,
+      monthlyPI,
+      totalInterest,
+      rent,
+      monthlyNetCashFlow,
+      capRate,
+      grossYield,
+      cashOnCash,
+      trajectory
+    };
+  }
+
+  function renderRealEstate() {
+    const data = computeRealEstate();
+
+    // DOM Updates
+    const downEl = document.getElementById('re-down-amount');
+    if (downEl) downEl.textContent = `Down: ${formatMoney(data.downPayment)} (${data.downPct}%)`;
+
+    const piEl = document.getElementById('re-kpi-pi');
+    if (piEl) piEl.textContent = `${formatMoney(data.monthlyPI)}/mo`;
+
+    const intTotEl = document.getElementById('re-kpi-interest-tot');
+    if (intTotEl) intTotEl.textContent = `Int: ${formatMoney(data.totalInterest)}`;
+
+    const cfEl = document.getElementById('re-kpi-cashflow');
+    if (cfEl) {
+      cfEl.textContent = `${data.monthlyNetCashFlow >= 0 ? '+' : ''}${formatMoney(data.monthlyNetCashFlow)}/mo`;
+      cfEl.className = `text-base font-semibold font-num block ${data.monthlyNetCashFlow >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+
+    const cfYrEl = document.getElementById('re-kpi-cashflow-yr');
+    if (cfYrEl) cfYrEl.textContent = `${data.monthlyNetCashFlow >= 0 ? '+' : ''}${formatMoney(data.monthlyNetCashFlow * 12)}/yr`;
+
+    const capEl = document.getElementById('re-kpi-caprate');
+    if (capEl) capEl.textContent = `${data.capRate.toFixed(1)}%`;
+
+    const grossEl = document.getElementById('re-kpi-gross-yield');
+    if (grossEl) grossEl.textContent = `Gross: ${data.grossYield.toFixed(1)}%`;
+
+    const cocEl = document.getElementById('re-kpi-coc');
+    if (cocEl) {
+      cocEl.textContent = `${data.cashOnCash.toFixed(1)}%`;
+      cocEl.className = `text-base font-semibold font-num block ${data.cashOnCash >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    }
+
+    // Opportunity Summary
+    const y30 = data.trajectory[30];
+    const resProp = document.getElementById('re-res-propval');
+    const resEq = document.getElementById('re-res-equity');
+    const resSpxDown = document.getElementById('re-res-spxdown');
+    const resSpxTot = document.getElementById('re-res-spxtot');
+    const verdictBadge = document.getElementById('re-verdict-badge');
+
+    if (resProp) resProp.textContent = formatMoney(y30.propertyValue);
+    if (resEq) resEq.textContent = formatMoney(y30.equity);
+    if (resSpxDown) resSpxDown.textContent = formatMoney(data.downPayment * Math.pow(1 + (state.realestate.spxRate/100), 30));
+    if (resSpxTot) resSpxTot.textContent = formatMoney(y30.spxAlternative);
+
+    if (verdictBadge) {
+      if (y30.equity >= y30.spxAlternative) {
+        verdictBadge.textContent = "Real Estate Outperforms";
+        verdictBadge.className = "text-[10px] px-2 py-0.5 rounded font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+      } else {
+        verdictBadge.textContent = "S&P 500 Outperforms";
+        verdictBadge.className = "text-[10px] px-2 py-0.5 rounded font-mono font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20";
+      }
+    }
+
+    // Render Table Body
+    const tbody = document.getElementById('re-table-body');
+    if (tbody) {
+      tbody.innerHTML = '';
+      let runningInt = 0;
+      let prevBal = data.loanPrincipal;
+      const aprM = (state.realestate.apr / 100) / 12;
+
+      for (let y = 1; y <= 30; y++) {
+        const rowData = data.trajectory[y];
+        const curBal = rowData.loanBalance;
+        let yrPrincipal = 0;
+        let yrInterest = 0;
+
+        if (prevBal > 0) {
+          const annualPayments = data.monthlyPI * 12;
+          yrPrincipal = Math.max(0, prevBal - curBal);
+          yrInterest = Math.max(0, annualPayments - yrPrincipal);
+          runningInt += yrInterest;
+          prevBal = curBal;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = y % 2 === 0 ? 'bg-zinc-900/30 hover:bg-zinc-800/40' : 'hover:bg-zinc-800/40';
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold text-zinc-200">Yr ${y}</td>
+          <td class="py-2 px-3 text-right text-emerald-400 font-num">${formatMoney(yrPrincipal)}</td>
+          <td class="py-2 px-3 text-right text-rose-400 font-num">${formatMoney(yrInterest)}</td>
+          <td class="py-2 px-3 text-right text-zinc-400 font-num">${formatMoney(runningInt)}</td>
+          <td class="py-2 px-3 text-right text-zinc-300 font-num">${formatMoney(curBal)}</td>
+          <td class="py-2 px-3 text-right text-emerald-400 font-bold font-num">${formatMoney(rowData.equity)}</td>
+          <td class="py-2 px-3 text-right text-zinc-200 font-num">${formatMoney(rowData.propertyValue)}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    renderRealEstateChart(data);
+  }
+
+  function renderRealEstateChart(data) {
+    const canvas = document.getElementById('realestateChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const labels = data.trajectory.map(d => `Y${d.year}`);
+    const equityData = data.trajectory.map(d => d.equity * state.currencyRate);
+    const loanData = data.trajectory.map(d => d.loanBalance * state.currencyRate);
+    const spxData = data.trajectory.map(d => d.spxAlternative * state.currencyRate);
+
+    if (realestateChart) {
+      realestateChart.data.labels = labels;
+      realestateChart.data.datasets[0].data = equityData;
+      realestateChart.data.datasets[1].data = loanData;
+      realestateChart.data.datasets[2].data = spxData;
+      realestateChart.update();
+      return;
+    }
+
+    realestateChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Property Equity',
+            data: equityData,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            borderWidth: 2.2,
+            tension: 0.15,
+            pointRadius: 0
+          },
+          {
+            label: 'Loan Balance',
+            data: loanData,
+            borderColor: '#3b82f6',
+            backgroundColor: 'transparent',
+            borderWidth: 1.8,
+            borderDash: [4, 4],
+            tension: 0.1,
+            pointRadius: 0
+          },
+          {
+            label: 'S&P 500 Alternative',
+            data: spxData,
+            borderColor: '#f59e0b',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            tension: 0.15,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181b',
+            borderColor: '#3f3f46',
+            borderWidth: 1,
+            titleColor: '#fafafa',
+            bodyColor: '#e4e4e7',
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${formatMoney(ctx.raw / state.currencyRate)}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 } } },
+          y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 }, callback: v => formatMoneyCompact(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
+  // ================================================================
+  // 7. DIVIDEND SNOWBALL & DRIP SIMULATION ENGINE
+  // ================================================================
+  function computeDividend() {
+    const initial = Math.max(0, state.dividend.initialPortfolio || 0);
+    const monthly = Math.max(0, state.dividend.monthlyContribution || 0);
+    const startYield = Math.max(0.1, state.dividend.dividendYield || 3.8) / 100;
+    const divGrowth = Math.max(0, state.dividend.dividendGrowth || 7.0) / 100;
+    const stockApprec = Math.max(0, state.dividend.appreciation || 6.0) / 100;
+    const drip = state.dividend.drip;
+    const taxRate = Math.max(0, state.dividend.taxRate || 15) / 100;
+    const horizon = Math.max(1, Math.min(30, state.dividend.years || 20));
+
+    const schedule = [];
+    let portValDRIP = initial;
+    let portValNoDRIP = initial;
+    let totalDeposited = initial;
+    let cumulativeDividends = 0;
+    let currentYield = startYield;
+
+    const milestones = {
+      100: null,
+      500: null,
+      1000: null,
+      3000: null,
+      5000: null
+    };
+
+    schedule.push({
+      year: 0,
+      deposited: totalDeposited,
+      balance: portValDRIP,
+      balanceNoDRIP: portValNoDRIP,
+      annualDividend: portValDRIP * currentYield,
+      monthlyDividend: (portValDRIP * currentYield) / 12,
+      yieldOnCost: totalDeposited > 0 ? (portValDRIP * currentYield / totalDeposited) * 100 : 0,
+      cumulativeDiv: 0
+    });
+
+    for (let yr = 1; yr <= 30; yr++) {
+      totalDeposited += monthly * 12;
+      currentYield = startYield * Math.pow(1 + divGrowth, yr - 1);
+
+      const grossDivDRIP = portValDRIP * currentYield;
+      const afterTaxDivDRIP = grossDivDRIP * (1 - taxRate);
+      cumulativeDividends += afterTaxDivDRIP;
+
+      if (drip) {
+        portValDRIP = (portValDRIP + monthly * 12 + afterTaxDivDRIP) * (1 + stockApprec);
+      } else {
+        portValDRIP = (portValDRIP + monthly * 12) * (1 + stockApprec);
+      }
+
+      portValNoDRIP = (portValNoDRIP + monthly * 12) * (1 + stockApprec);
+
+      const annualDiv = portValDRIP * (startYield * Math.pow(1 + divGrowth, yr));
+      const monthlyDiv = annualDiv / 12;
+      const yoc = totalDeposited > 0 ? (annualDiv / totalDeposited) * 100 : 0;
+
+      [100, 500, 1000, 3000, 5000].forEach(m => {
+        if (monthlyDiv >= m && milestones[m] === null) {
+          milestones[m] = yr;
+        }
+      });
+
+      schedule.push({
+        year: yr,
+        deposited: totalDeposited,
+        balance: portValDRIP,
+        balanceNoDRIP: portValNoDRIP,
+        annualDividend: annualDiv,
+        monthlyDividend: monthlyDiv,
+        yieldOnCost: yoc,
+        cumulativeDiv: cumulativeDividends
+      });
+    }
+
+    return {
+      horizon,
+      finalSchedule: schedule.slice(0, horizon + 1),
+      fullSchedule: schedule,
+      milestones,
+      currentData: schedule[horizon]
+    };
+  }
+
+  function renderDividend() {
+    const data = computeDividend();
+    const cur = data.currentData;
+
+    const balEl = document.getElementById('div-kpi-balance');
+    if (balEl) balEl.textContent = formatMoney(cur.balance);
+
+    const depEl = document.getElementById('div-kpi-deposits');
+    if (depEl) depEl.textContent = `Deposits: ${formatMoney(cur.deposited)}`;
+
+    const annEl = document.getElementById('div-kpi-annual');
+    if (annEl) annEl.textContent = `${formatMoney(cur.annualDividend)}/yr`;
+
+    const moEl = document.getElementById('div-kpi-monthly');
+    if (moEl) moEl.textContent = `${formatMoney(cur.monthlyDividend)}/mo`;
+
+    const yocEl = document.getElementById('div-kpi-yoc');
+    if (yocEl) yocEl.textContent = `${cur.yieldOnCost.toFixed(1)}%`;
+
+    // Milestones Display
+    [100, 500, 1000, 3000, 5000].forEach(m => {
+      const el = document.getElementById(`div-ms-${m}-yr`);
+      const card = document.getElementById(`div-ms-${m}`);
+      if (el && card) {
+        const yr = data.milestones[m];
+        if (yr !== null) {
+          el.textContent = `Year ${yr}`;
+          el.className = 'text-[10px] text-emerald-400 font-bold';
+          card.classList.add('border-emerald-500/50', 'bg-emerald-950/20');
+        } else {
+          el.textContent = '30y+';
+          el.className = 'text-[10px] text-zinc-500';
+          card.classList.remove('border-emerald-500/50', 'bg-emerald-950/20');
+        }
+      }
+    });
+
+    // Schedule Table
+    const tbody = document.getElementById('div-table-body');
+    if (tbody) {
+      tbody.innerHTML = '';
+      data.finalSchedule.forEach(row => {
+        if (row.year === 0) return;
+        const tr = document.createElement('tr');
+        tr.className = row.year % 2 === 0 ? 'bg-zinc-900/30 hover:bg-zinc-800/40' : 'hover:bg-zinc-800/40';
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold text-zinc-200">Yr ${row.year}</td>
+          <td class="py-2 px-3 text-right text-zinc-400 font-num">${formatMoney(row.deposited)}</td>
+          <td class="py-2 px-3 text-right text-zinc-100 font-bold font-num">${formatMoney(row.balance)}</td>
+          <td class="py-2 px-3 text-right text-emerald-400 font-num">${formatMoney(row.annualDividend)}</td>
+          <td class="py-2 px-3 text-right text-emerald-400 font-bold font-num">${formatMoney(row.monthlyDividend)}</td>
+          <td class="py-2 px-3 text-right text-amber-400 font-num">${row.yieldOnCost.toFixed(1)}%</td>
+          <td class="py-2 px-3 text-right text-zinc-400 font-num">${formatMoney(row.cumulativeDiv)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderDividendChart(data);
+  }
+
+  function renderDividendChart(data) {
+    const canvas = document.getElementById('dividendChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    const sched = data.finalSchedule;
+    const labels = sched.map(d => `Y${d.year}`);
+    const dripData = sched.map(d => d.balance * state.currencyRate);
+    const noDripData = sched.map(d => d.balanceNoDRIP * state.currencyRate);
+    const divPaidData = sched.map(d => d.cumulativeDiv * state.currencyRate);
+
+    if (dividendChart) {
+      dividendChart.data.labels = labels;
+      dividendChart.data.datasets[0].data = dripData;
+      dividendChart.data.datasets[1].data = noDripData;
+      dividendChart.data.datasets[2].data = divPaidData;
+      dividendChart.update();
+      return;
+    }
+
+    dividendChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'With DRIP (Reinvested)',
+            data: dripData,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+            fill: true,
+            borderWidth: 2.2,
+            tension: 0.15,
+            pointRadius: 0
+          },
+          {
+            label: 'Without DRIP',
+            data: noDripData,
+            borderColor: '#3b82f6',
+            backgroundColor: 'transparent',
+            borderWidth: 1.8,
+            borderDash: [4, 4],
+            tension: 0.1,
+            pointRadius: 0
+          },
+          {
+            label: 'Cumulative Dividends Paid',
+            data: divPaidData,
+            borderColor: '#f59e0b',
+            backgroundColor: 'transparent',
+            borderWidth: 2,
+            tension: 0.15,
+            pointRadius: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181b',
+            borderColor: '#3f3f46',
+            borderWidth: 1,
+            titleColor: '#fafafa',
+            bodyColor: '#e4e4e7',
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${formatMoney(ctx.raw / state.currencyRate)}`
+            }
+          }
+        },
+        scales: {
+          x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 } } },
+          y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#71717a', font: { size: 10 }, callback: v => formatMoneyCompact(v / state.currencyRate) } }
+        }
+      }
+    });
+  }
+
   function renderRisk() {
     const res = computeRisk();
     document.getElementById('risk-loss').textContent = formatCurrency(res.maxLoss);
@@ -2799,6 +3589,8 @@
       if (tabName === 'dca') renderDCA();
       if (tabName === 'fire') renderFIRE();
       if (tabName === 'risk') renderRisk();
+      if (tabName === 'realestate') renderRealEstate();
+      if (tabName === 'dividend') renderDividend();
       syncURL();
     }
 
@@ -2814,6 +3606,12 @@
       if (e.key === '3') setTab('dca');
       if (e.key === '4') setTab('fire');
       if (e.key === '5') setTab('risk');
+      if (e.key === '6') setTab('realestate');
+      if (e.key === '7') setTab('dividend');
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openCommandPalette();
+      }
     });
 
     // Slider Pair Sync Helper with Tactile Audio
