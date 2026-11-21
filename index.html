@@ -235,9 +235,80 @@
 
         <!-- Utilities & Action Buttons -->
         <div class="flex items-center space-x-1.5 sm:space-x-2 text-xs font-mono">
-          
-          <!-- ⚛️ Institutional Quantum Status Pill (v5.0.0 Master Release) -->
-          
+
+          <!-- Quick Command Search (Ctrl+K) -->
+          <button id="btn-open-command-palette" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Search tools" title="Command Palette (Ctrl+K)">
+            <span class="text-zinc-400 font-mono">⌘K</span>
+            <span class="hidden lg:inline text-[11px] text-zinc-400">Search</span>
+          </button>
+
+          <!-- Verified Partners Drawer Trigger -->
+          <button id="btn-open-partners-modal" class="bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/60 text-emerald-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="View verified partner platforms" title="Verified Execution Venues">
+            <svg class="w-3.5 h-3.5 text-emerald-400 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_partners">Partners</span>
+          </button>
+
+          <!-- Tip Jar & Crypto Donate Modal Trigger -->
+          <button id="btn-open-tip-modal" class="bg-amber-950/40 hover:bg-amber-900/50 border border-amber-800/60 text-amber-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Tip creator" title="Support project & Crypto Tip Jar">
+            <svg class="w-3.5 h-3.5 text-amber-400 inline-block mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg><span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_tip">Tip Jar</span>
+          </button>
+
+          <!-- Tactile Sound Toggle -->
+          <button id="btn-sound-toggle" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Toggle mechanical click sound" title="Toggle mechanical audio clicks">
+            <span id="sound-icon">🔇</span>
+            <span id="sound-label" class="hidden md:inline text-[11px] text-zinc-400" data-i18n="sound_muted">Muted</span>
+          </button>
+
+          <!-- Global Language Selector -->
+          <div class="relative flex items-center">
+            <select id="global-lang-select" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-200 text-xs rounded px-2.5 py-1 outline-none cursor-pointer font-mono font-medium transition shadow-sm" aria-label="Select global language">
+              <option value="en" selected>🌐 English (Default)</option>
+              <option value="vi">🇻🇳 Tiếng Việt</option>
+              <option value="zh-CN">🇨🇳 简体中文</option>
+              <option value="ja">🇯🇵 日本語</option>
+              <option value="ko">🇰🇷 한국어</option>
+              <option value="es">🇪🇸 Español</option>
+              <option value="fr">🇫🇷 Français</option>
+              <option value="de">🇩🇪 Deutsch</option>
+              <option value="ru">🇷🇺 Русский</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="id">🇮🇩 Bahasa Indonesia</option>
+              <option value="th">🇹🇭 ภาษาไทย</option>
+            </select>
+          </div>
+
+          <!-- High-Contrast Currency Selector Modal Trigger -->
+          <button id="currency-trigger-btn" type="button" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-emerald-500/80 text-zinc-100 px-2.5 py-1 rounded transition flex items-center space-x-1.5 font-mono text-xs font-semibold cursor-pointer shadow-sm group" aria-haspopup="dialog" aria-expanded="false" title="Change global currency (24 supported)">
+            <span class="text-zinc-400 text-[10px] uppercase font-bold" data-i18n="cur_label">CUR:</span>
+            <span id="currency-trigger-symbol" class="text-emerald-400 font-bold">$</span>
+            <span id="currency-trigger-code" class="text-zinc-100 font-semibold tracking-wide">USD</span>
+            <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+
+          <!-- PWA Install Button -->
+          <button id="btn-install-pwa" class="hidden bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800 text-emerald-400 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Install YieldLens Progressive Web App">
+            <span data-i18n="btn_install">+ Install App</span>
+          </button>
+
+          <!-- Export Social PNG Card -->
+          <button id="btn-export-png" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Export Summary Card as PNG image">
+            <span data-i18n="btn_export_png">Export Card (PNG)</span>
+          </button>
+
+          <!-- Executive PDF / Print Button -->
+          <button id="btn-print-report" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Print Executive Report as PDF" title="Generate 1-Page Executive PDF Briefing">
+            <span data-i18n="btn_print_pdf">🖨️ PDF Report</span>
+          </button>
+
+          <button id="btn-share" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition" aria-label="Copy shareable link to clipboard" data-i18n="btn_share">
+            Copy Link
+          </button>
+
+          <button id="btn-export" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition hidden lg:inline-block" aria-label="Export Schedule as CSV spreadsheet" data-i18n="btn_export_csv">
+            CSV
+          </button>
+        </div>
+
+      </div>
     </header>
 
     <!-- Smart Multi-Language Auto-Detection Prompt Banner (Top-Right) -->
