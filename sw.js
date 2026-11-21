@@ -1,12 +1,12 @@
-// NLYield Service Worker v36 — Institutional Financial Physics Supercomputer
-const CACHE_NAME = 'nlyield-cache-v36';
+// NLYield Service Worker v37 — Institutional Financial Workstation
+const CACHE_NAME = 'nlyield-cache-v37';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
-  './style.css?v=5.4.0',
-  './app.js?v=5.4.0',
+  './style.css?v=5.5.0',
+  './app.js?v=5.5.0',
   './manifest.json',
   './icon.svg',
   './vietqr.jpg',

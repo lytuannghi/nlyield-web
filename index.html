@@ -186,7 +186,7 @@
   <!-- Adsterra Social Bar (Site ID: 6214253, Tag: 32375041) -->
   <script type="text/javascript" src="//pl28045617.effectivegatecpm.com/38/54/10/38541097245b796440ad81dfbe250b71.js" async="async"></script>
 
-  <link rel="stylesheet" href="style.css?v=5.4.0">
+  <link rel="stylesheet" href="style.css?v=5.5.0">
 </head>
 <body class="bg-[#09090b] text-zinc-100 min-h-screen antialiased flex flex-col justify-between">
 
@@ -237,96 +237,7 @@
         <div class="flex items-center space-x-1.5 sm:space-x-2 text-xs font-mono">
           
           <!-- ⚛️ Institutional Quantum Status Pill (v5.0.0 Master Release) -->
-          <div id="quantum-status-pill" class="hidden md:flex items-center space-x-2 px-2.5 py-1 rounded bg-zinc-900/90 border border-zinc-800 text-[10px] font-mono text-zinc-400">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Covariance Fidelity: <strong id="header-quantum-fidelity" class="text-zinc-200">76.5%</strong></span>
-            <span class="text-zinc-700">|</span>
-            <span>Regime: <strong id="header-hmm-regime" class="text-emerald-400">Expansion (68%)</strong></span>
-          </div>
-
-          <!-- Tactile Sound Toggle -->
-          <!-- Quick Command Search (Ctrl+K) -->
-          <button id="btn-open-command-palette" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Search tools" title="Command Palette (Ctrl+K)">
-            <span class="text-zinc-400 font-mono">⌘K</span>
-            <span class="hidden lg:inline text-[11px] text-zinc-400">Search</span>
-          </button>
-
-          <!-- Verified Partners Drawer Trigger -->
-          <button id="btn-open-partners-modal" class="bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/60 text-emerald-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="View verified partner platforms" title="Verified Execution Venues">
-            <svg class="w-3.5 h-3.5 text-emerald-400 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg><span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_partners">Partners</span>
-          </button>
-
-          <!-- 20 Peer-Reviewed Academic Research Papers Trigger -->
-          <button id="btn-open-methodology" class="bg-blue-950/40 hover:bg-blue-900/50 border border-blue-800/60 text-blue-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Peer-Reviewed Academic Research Papers" title="20 Peer-Reviewed Financial Research Papers">
-            <span>📑</span>
-            <span class="hidden md:inline text-[11px] font-medium" data-i18n="btn_research">20 Papers</span>
-          </button>
-
-          <!-- Tip Jar & Crypto Donate Modal Trigger -->
-          <button id="btn-open-macro-radar" class="bg-indigo-950/40 hover:bg-indigo-900/50 border border-indigo-800/60 text-indigo-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Global Macro Radar" title="Global Macro Intelligence and Central Bank Rates">
-            <svg class="w-3.5 h-3.5 text-indigo-400 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg><span class="hidden sm:inline text-[11px] font-medium">Macro</span>
-          </button>
-
-          <button id="btn-open-tip-modal" class="bg-amber-950/40 hover:bg-amber-900/50 border border-amber-800/60 text-amber-300 hover:text-white px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Tip creator" title="Support project & Crypto Tip Jar">
-            <svg class="w-3.5 h-3.5 text-amber-400 inline-block mr-1" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg><span class="hidden sm:inline text-[11px] font-medium" data-i18n="btn_tip">Tip Jar</span>
-          </button>
-
-          <button id="btn-sound-toggle"  class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded transition flex items-center space-x-1" aria-label="Toggle mechanical click sound" title="Toggle mechanical audio clicks">
-            <span id="sound-icon">🔇</span>
-            <span id="sound-label" class="hidden md:inline text-[11px] text-zinc-400" data-i18n="sound_muted">Muted</span>
-          </button>
-
-          <!-- Global Language Selector -->
-          <div class="relative flex items-center">
-            <select id="global-lang-select" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-200 text-xs rounded px-2.5 py-1 outline-none cursor-pointer font-mono font-medium transition shadow-sm" aria-label="Select global language">
-              <option value="en" selected>🌐 English (Default)</option>
-              <option value="vi">🇻🇳 Tiếng Việt</option>
-              <option value="zh-CN">🇨🇳 简体中文</option>
-              <option value="ja">🇯🇵 日本語</option>
-              <option value="ko">🇰🇷 한국어</option>
-              <option value="es">🇪🇸 Español</option>
-              <option value="fr">🇫🇷 Français</option>
-              <option value="de">🇩🇪 Deutsch</option>
-              <option value="ru">🇷🇺 Русский</option>
-              <option value="pt">🇵🇹 Português</option>
-              <option value="id">🇮🇩 Bahasa Indonesia</option>
-              <option value="th">🇹🇭 ภาษาไทย</option>
-            </select>
-          </div>
-
-          <!-- High-Contrast Currency Selector Modal Trigger -->
-          <button id="currency-trigger-btn" type="button" class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-emerald-500/80 text-zinc-100 px-2.5 py-1 rounded transition flex items-center space-x-1.5 font-mono text-xs font-semibold cursor-pointer shadow-sm group" aria-haspopup="dialog" aria-expanded="false" title="Change global currency (24 supported)">
-            <span class="text-zinc-400 text-[10px] uppercase font-bold" data-i18n="cur_label">CUR:</span>
-            <span id="currency-trigger-symbol" class="text-emerald-400 font-bold">$</span>
-            <span id="currency-trigger-code" class="text-zinc-100 font-semibold tracking-wide">USD</span>
-            <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:text-emerald-400 transition transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </button>
-
-          <!-- PWA Install Button -->
-          <button id="btn-install-pwa" class="hidden bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800 text-emerald-400 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Install YieldLens Progressive Web App">
-            <span data-i18n="btn_install">+ Install App</span>
-          </button>
-
-          <!-- Export Social PNG Card -->
-          <button id="btn-export-png" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Export Summary Card as PNG image">
-            <span data-i18n="btn_export_png">Export Card (PNG)</span>
-          </button>
-
-          <!-- Executive PDF / Print Button -->
-          <button id="btn-print-report" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition flex items-center space-x-1" aria-label="Print Executive Report as PDF" title="Generate 1-Page Executive PDF Briefing">
-            <span data-i18n="btn_print_pdf">🖨️ PDF Report</span>
-          </button>
-
-          <button id="btn-share" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition" aria-label="Copy shareable link to clipboard" data-i18n="btn_share">
-            Copy Link
-          </button>
-
-          <button id="btn-export" class="bg-[#18181b] hover:bg-zinc-800 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded transition hidden lg:inline-block" aria-label="Export Schedule as CSV spreadsheet" data-i18n="btn_export_csv">
-            CSV
-          </button>
-        </div>
-
-      </div>
+          
     </header>
 
     <!-- Smart Multi-Language Auto-Detection Prompt Banner (Top-Right) -->
@@ -931,28 +842,7 @@
                 </div>
 
                 <!-- ⚡ Merton Jump-Diffusion & Sobol Low-Discrepancy (Loop 51 & 53) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-purple-900/40 text-[11px]">
-                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
-                    <span class="text-zinc-400">Merton Jump-Diffusion Tail (&lambda;=0.15):</span>
-                    <span id="mc-jump-val" class="text-rose-400 font-bold font-num" aria-live="polite">-$0</span>
-                  </div>
-                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
-                    <span class="text-zinc-400">Quasi-Random Sobol Sequence:</span>
-                    <span class="text-cyan-300 font-bold font-num">10x Convergence (Low-Discrepancy)</span>
-                  </div>
-                </div>
-
-                <!-- 🛡️ Merton Structural Firm Credit Risk & Distance-to-Default Sentry (Loop 101 - Merton 1974 / Vassalou 2004) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-purple-900/40 text-[11px] font-mono">
-                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
-                    <span class="text-zinc-400">Merton Distance-to-Default (\(DD\)):</span>
-                    <span id="mc-merton-dd" class="text-emerald-400 font-bold font-num" aria-live="polite">4.82 &sigma; (Investment Grade)</span>
-                  </div>
-                  <div class="bg-black/30 border border-purple-900/30 rounded p-1.5 flex justify-between items-center">
-                    <span class="text-zinc-400">1Y Default Hazard (\(\pi_{def}\)):</span>
-                    <span id="mc-merton-defprob" class="text-emerald-300 font-bold font-num" aria-live="polite">0.0001% (Near-Zero Risk)</span>
-                  </div>
-                </div>
+                
               </div>
 
             </div>
@@ -1297,8 +1187,8 @@
         <div id="life-dynastic-card" class="bg-[#111115] border border-amber-900/40 rounded-lg p-4 space-y-3 bg-amber-950/10 font-mono text-xs">
           <div class="flex items-center justify-between border-b border-amber-900/40 pb-2">
             <div class="flex items-center space-x-2">
-              <span class="text-amber-400 font-bold">🏛️ MULTI-GENERATIONAL DYNASTIC WEALTH TRUST PHYSICS</span>
-              <span class="text-[10px] text-zinc-400 bg-amber-950/60 border border-amber-800/40 px-1.5 py-0.5 rounded">IRS GST Exemption / 75-Yr Horizon</span>
+              <span class="text-amber-400 font-bold">INTERGENERATIONAL WEALTH &amp; LEGACY PLANNING</span>
+              <span class="text-[10px] text-zinc-400 bg-amber-950/60 border border-amber-800/40 px-1.5 py-0.5 rounded">Multi-Decade Horizon</span>
             </div>
             <span class="text-cyan-300 font-semibold text-[11px]" id="life-dynasty-pot">Gen 3 Pot: $18,450,000</span>
           </div>
@@ -1309,7 +1199,7 @@
                 <span>Generation 1 (Year 25)</span>
                 <span class="text-[10px] text-amber-400 font-mono" id="life-gen1-val">$1,240,000</span>
               </div>
-              <p class="text-[11px] text-zinc-300 font-sans">Accumulation &amp; irrevocable dynasty trust endowment under statutory GST exemption.</p>
+              <p class="text-[11px] text-zinc-300 font-sans">Accumulation &amp; Capital foundation, disciplined savings habit, and debt-free asset base.</p>
               <span class="text-[10px] text-zinc-500 block">Estate tax shield: 40% transfer penalty eliminated.</span>
             </div>
 
@@ -1318,7 +1208,7 @@
                 <span>Generation 2 (Year 50)</span>
                 <span class="text-[10px] text-blue-400 font-mono" id="life-gen2-val">$4,850,000</span>
               </div>
-              <p class="text-[11px] text-zinc-300 font-sans">Uninterrupted compounding across mid-century without forced estate probate liquidations.</p>
+              <p class="text-[11px] text-zinc-300 font-sans">Multi-decade compound growth preserving purchasing power for children.</p>
               <span class="text-[10px] text-zinc-500 block">Trustee discretionary distribution rule active.</span>
             </div>
 
@@ -1328,7 +1218,7 @@
                 <span class="text-[10px] text-emerald-400 font-mono" id="life-gen3-val">$18,450,000</span>
               </div>
               <p class="text-[11px] text-zinc-300 font-sans">Sovereign dynastic scale endowment capable of perpetual capital grantmaking &amp; legacy perpetuity.</p>
-              <span class="text-[10px] text-zinc-500 block">Asymptotic perpetual endowment velocity.</span>
+              <span class="text-[10px] text-zinc-500 block">Enduring intergenerational security.</span>
             </div>
           </div>
         </div>
@@ -1591,29 +1481,29 @@
             <div id="arena-quantum-pauli-card" class="bg-[#111115] border border-violet-900/50 rounded-lg p-4 space-y-3 bg-violet-950/10 font-mono text-xs">
               <div class="flex items-center justify-between border-b border-violet-900/40 pb-2">
                 <div class="flex items-center space-x-2">
-                  <span class="text-violet-400 font-semibold">QUANTUM PAULI COVARIANCE &amp; ROBUST UNCERTAINTY</span>
-                  <span class="text-[10px] text-zinc-400 bg-violet-950/40 border border-violet-800/40 px-1.5 py-0.5 rounded">Soloviev 2025 / Cerezo 2024</span>
+                  <span class="text-violet-400 font-semibold">MACRO REGIME ANALYSIS &amp; DOWNSIDE PROTECTION</span>
+                  <span class="text-[10px] text-zinc-400 bg-violet-950/40 border border-violet-800/40 px-1.5 py-0.5 rounded">Hamilton 1989 / Macro Parity</span>
                 </div>
                 <div class="flex items-center space-x-2">
-                  <span class="text-cyan-300 text-[11px] font-semibold" id="arena-quantum-fidelity">State Fidelity: 94.2%</span>
+                  <span class="text-cyan-300 text-[11px] font-semibold" id="arena-quantum-fidelity">Regime Stability: High</span>
                   <span class="text-emerald-400 text-[11px] font-semibold bg-emerald-950/40 border border-emerald-800/40 px-1.5 py-0.5 rounded" id="arena-robust-frontier">Robust Return: 10.8%</span>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                <div class="bg-black/30 border border-violet-900/30 rounded p-2">
-                  <span class="text-[10px] text-zinc-400 block">Pauli \(c_0\) (Trace/Mean Var)</span>
-                  <span id="arena-pauli-c0" class="text-xs font-semibold text-violet-300 font-num">0.0245</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
+                <div class="bg-black/30 border border-zinc-800 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Asset Correlation (\(\rho\))</span>
+                  <span id="arena-pauli-c1" class="text-xs font-semibold text-cyan-300 font-num">+0.24 (Diversified)</span>
                 </div>
-                <div class="bg-black/30 border border-violet-900/30 rounded p-2">
-                  <span class="text-[10px] text-zinc-400 block">Pauli \(c_1\) (\(\sigma_x\) Cross-Cov)</span>
-                  <span id="arena-pauli-c1" class="text-xs font-semibold text-cyan-300 font-num">0.0048</span>
+                <div class="bg-black/30 border border-zinc-800 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Combined Variance</span>
+                  <span id="arena-pauli-c0" class="text-xs font-semibold text-zinc-300 font-num">0.0245 (Low Drag)</span>
                 </div>
-                <div class="bg-black/30 border border-violet-900/30 rounded p-2">
-                  <span class="text-[10px] text-zinc-400 block">Pauli \(c_3\) (\(\sigma_z\) Asymmetry)</span>
-                  <span id="arena-pauli-c3" class="text-xs font-semibold text-amber-300 font-num">0.0162</span>
+                <div class="bg-black/30 border border-zinc-800 rounded p-2">
+                  <span class="text-[10px] text-zinc-400 block">Downside Covariance</span>
+                  <span id="arena-pauli-c3" class="text-xs font-semibold text-amber-300 font-num">0.0162 (Bounded)</span>
                 </div>
-                <div class="bg-black/30 border border-violet-900/30 rounded p-2">
+                <div class="bg-black/30 border border-zinc-800 rounded p-2">
                   <span class="text-[10px] text-zinc-400 block">Tail-Risk Parity (TRP)</span>
                   <span id="arena-trp-weights" class="text-xs font-semibold text-emerald-400 font-num">88% A / 12% B</span>
                 </div>
@@ -1641,36 +1531,9 @@
                 </div>
               </div>
 
-              <!-- 🌌 von Neumann Quantum Entropy & OU Cointegration Half-Life (Loops 91-93) -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10px] font-mono">
-                <div class="bg-black/40 border border-violet-900/30 p-2 rounded flex justify-between items-center">
-                  <div>
-                    <span class="text-zinc-400 block text-[9px]">von Neumann Entropy (\(S_{vN}\))</span>
-                    <span id="arena-quantum-entropy" class="text-violet-300 font-bold font-num">0.420 Nats (Coherent)</span>
-                  </div>
-                  <span class="text-[9px] text-zinc-500 font-sans" title="von Neumann 1932: Entanglement entropy of density matrix rho. Low entropy indicates coherent co-movement.">Quantum Decoupling</span>
-                </div>
-                <div class="bg-black/40 border border-cyan-900/30 p-2 rounded flex justify-between items-center">
-                  <div>
-                    <span class="text-zinc-400 block text-[9px]">OU Cointegration Half-Life (\(t_{1/2}\))</span>
-                    <span id="arena-ou-halflife" class="text-cyan-300 font-bold font-num">4.2 Months</span>
-                  </div>
-                  <span class="text-[9px] text-zinc-500 font-sans" title="Johansen 1991: Ornstein-Uhlenbeck mean-reversion speed of the asset pair spread.">Stat-Arb Velocity</span>
-                </div>
-              </div>
+              
 
-              <!-- Marchenko-Pastur RMT Covariance Denoising (Loop 126 - Laloux 1999 / Bouchaud 2024) -->
-              <div class="bg-black/40 border border-teal-900/40 p-2 rounded flex justify-between items-center text-[10px] font-mono">
-                <div>
-                  <span class="text-zinc-400 block text-[9px]">Marchenko-Pastur RMT Denoising (&lambda;<sub>+</sub> = 1.48)</span>
-                  <span id="arena-rmt-snr" class="text-teal-300 font-bold font-num">Signal-to-Noise: 4.8x (Pure Eigen-Signal)</span>
-                </div>
-                <span class="text-[9px] text-zinc-500 font-sans" title="Filters out non-systemic random matrix noise, retaining true macroeconomic market factor eigenvalues.">RMT Denoised</span>
-              </div>
-
-              <p class="text-[10px] text-zinc-400 leading-tight">
-                <strong>Quantum &amp; Robust Physics:</strong> Pauli spin-matrix decomposition \(\Sigma = c_0 I + c_1 \sigma_x + c_3 \sigma_z\) projects the correlation tensor onto the Bloch sphere. Ben-Tal robust optimization sets \(\|u\|_2 \le 1.96\), guaranteeing out-of-sample survival against black swan parameter shocks.
-              </p>
+              <p class="text-[10px] text-zinc-400 leading-tight"><strong>Macro Regime Sentry:</strong> Evaluates asset behavior across economic cycles. Downside protection dynamically re-weights portfolio assets to withstand stagflation or market drawdowns.</p>
             </div>
 
           </div>
@@ -2412,42 +2275,7 @@
               </p>
             </div>
 
-            <!-- 🔬 VPIN Order Flow Toxicity & Microstructure Slippage Sentry (Loop 95 - Easley et al. 2012 / Hasbrouck 2024) -->
-            <div id="risk-vpin-card" class="bg-[#111115] border border-cyan-900/50 rounded-lg p-3.5 space-y-2 bg-cyan-950/10 font-mono text-xs">
-              <div class="flex items-center justify-between border-b border-cyan-900/40 pb-1.5">
-                <div class="flex items-center space-x-2">
-                  <span class="text-cyan-400 font-bold">VPIN ORDER FLOW TOXICITY &amp; MICROSTRUCTURE</span>
-                  <span class="text-[10px] text-zinc-400 bg-cyan-950/60 border border-cyan-800/40 px-1.5 py-0.5 rounded">Easley 2012 / Kyle Lambda</span>
-                </div>
-                <span class="text-emerald-400 font-semibold text-[11px]" id="risk-vpin-status">VPIN: 0.18 (Normal Flow)</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
-                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
-                  <span class="text-zinc-400 block text-[10px]">Toxicity Metric (VPIN)</span>
-                  <span id="risk-vpin-val" class="text-xs font-semibold text-emerald-400 font-num">0.182</span>
-                  <span class="text-[9px] text-zinc-500 block">Flash-crash warning if &gt; 0.30</span>
-                </div>
-                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
-                  <span class="text-zinc-400 block text-[10px]">Kyle's Lambda (&lambda; Impact)</span>
-                  <span id="risk-kyle-lambda" class="text-xs font-semibold text-cyan-300 font-num">0.0042 bps/$k</span>
-                  <span class="text-[9px] text-zinc-500 block">Institutional price impact slope</span>
-                </div>
-                <div class="bg-black/40 border border-zinc-800 p-2 rounded space-y-0.5">
-                  <span class="text-zinc-400 block text-[10px]">Slippage Drag Mitigation</span>
-                  <span id="risk-slippage-drag" class="text-xs font-semibold text-amber-300 font-num">0.08% / trade</span>
-                  <span class="text-[9px] text-zinc-500 block">TWAP / VWAP execution buffer</span>
-                </div>
-              </div>
-
-              <!-- Almgren-Chriss Optimal Execution Trajectory (Loop 128 - Almgren 2000 / Hasbrouck 2024) -->
-              <div class="bg-black/50 border border-cyan-900/30 p-2 rounded flex justify-between items-center text-[10px] font-mono">
-                <div>
-                  <span class="text-zinc-400 block text-[9px]">Almgren-Chriss Optimal Horizon (\(\tau^* = 30\text{m}\))</span>
-                  <span id="risk-almgren-exec" class="text-cyan-300 font-bold font-num">TWAP Execution: 4 Blocks (Saves 62% Impact)</span>
-                </div>
-                <span class="text-[9px] text-zinc-500 font-sans" title="Calculates optimal trade execution slicing to balance transient market impact against inventory risk.">Execution Optimal</span>
-              </div>
-            </div>
+            
 
           </div>
 
@@ -3113,7 +2941,7 @@
           <div class="w-6 h-5 rounded bg-zinc-100 flex items-center justify-center text-zinc-950 font-bold text-[9px] font-mono">NLY</div>
           <span class="text-zinc-200 font-semibold font-sans">NLYield Workstation</span>
           <span class="text-zinc-600">|</span>
-          <span class="text-zinc-500">v5.4.0 Institutional Financial Physics Supercomputer</span>
+          <span class="text-zinc-500">v5.5.0 Institutional Financial Workstation</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-zinc-400">
           <button type="button" id="btn-footer-privacy" class="hover:text-white transition underline">Privacy Policy</button>
@@ -3149,7 +2977,7 @@
     Notification
   </div>
 
-  <script src="app.js?v=5.4.0"></script>
+  <script src="app.js?v=5.5.0"></script>
 
   <!-- ============================================================== -->
   <!-- MODAL: DEBT PAYOFF VS. INVESTING ARBITRAGE SUB-TOOL -->
@@ -3639,33 +3467,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- 🧱 Multi-Tier Capital Structure Tranching Loss Cascade (Loop 108 - Duffie & Singleton 2003 / CDO Physics) -->
-      <div id="debt-tranche-waterfall" class="bg-[#141418] border border-amber-900/40 rounded-lg p-3 space-y-2 text-xs font-mono bg-amber-950/10">
-        <div class="flex items-center justify-between text-[11px] font-semibold text-amber-300">
-          <span class="flex items-center space-x-1.5">
-            <span>STRUCTURAL TRANCHE RISK WATERFALL (CDO Physics)</span>
-          </span>
-          <span class="text-[10px] text-zinc-400 font-mono">Attachment / Detachment Sentry</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-[10px]">
-          <div class="bg-black/40 border border-emerald-900/40 p-2 rounded">
-            <span class="text-emerald-400 font-bold block">Senior Tranche (AAA)</span>
-            <span class="text-zinc-300 font-mono">0.7% Default Loss</span>
-            <span class="text-[9px] text-zinc-500 block">Detachment: 15% - 100%</span>
-          </div>
-          <div class="bg-black/40 border border-amber-900/40 p-2 rounded">
-            <span class="text-amber-400 font-bold block">Mezzanine Tranche (BBB)</span>
-            <span class="text-zinc-300 font-mono">4.8% Default Loss</span>
-            <span class="text-[9px] text-zinc-500 block">Attachment: 5% - 15%</span>
-          </div>
-          <div class="bg-black/40 border border-rose-900/40 p-2 rounded">
-            <span class="text-rose-400 font-bold block">Equity First-Loss Piece</span>
-            <span class="text-rose-300 font-mono font-bold">38.5% Loss / High Yield</span>
-            <span class="text-[9px] text-zinc-500 block">Absorbs 0% - 5% Losses First</span>
-          </div>
         </div>
       </div>
 

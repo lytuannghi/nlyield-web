@@ -5805,32 +5805,41 @@
     }
 
     // Export CSV
-    document.getElementById('btn-export').addEventListener('click', () => {
-      playTactileClick();
-      const data = computeCompound();
-      let csv = "Year,Deposited,Nominal,AfterTaxNet,RealValue,Profit,TaxDrag,InflationLost\n";
-      data.forEach(r => {
-        csv += `${r.year},${r.deposited.toFixed(2)},${r.nominal.toFixed(2)},${r.afterTax.toFixed(2)},${r.real.toFixed(2)},${r.profit.toFixed(2)},${r.taxLost.toFixed(2)},${r.inflationLost.toFixed(2)}\n`;
+    const btnExp = document.getElementById('btn-export');
+    if (btnExp) {
+      btnExp.addEventListener('click', () => {
+        playTactileClick();
+        const data = computeCompound();
+        let csv = "Year,Deposited,Nominal,AfterTaxNet,RealValue,Profit,TaxDrag,InflationLost\n";
+        data.forEach(r => {
+          csv += `${r.year},${r.deposited.toFixed(2)},${r.nominal.toFixed(2)},${r.afterTax.toFixed(2)},${r.real.toFixed(2)},${r.profit.toFixed(2)},${r.taxLost.toFixed(2)},${r.inflationLost.toFixed(2)}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `NLYield_Schedule_${state.compound.years}Y_Tax${state.compound.taxRate}pct.csv`;
+        link.click();
+        showToast(state.lang === 'vi' ? '✓ Đã tải file lịch trình (CSV)!' : '✓ Schedule CSV Downloaded!');
       });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `NLYield_Schedule_${state.compound.years}Y_Tax${state.compound.taxRate}pct.csv`;
-      link.click();
-      showToast(state.lang === 'vi' ? '✓ Đã tải file lịch trình (CSV)!' : '✓ Schedule CSV Downloaded!');
-    });
+    }
 
     // Copy Link
-    document.getElementById('btn-share').addEventListener('click', () => {
-      playTactileClick();
-      syncURL();
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        showToast(state.lang === 'vi' ? '✓ Đã sao chép liên kết vào clipboard!' : '✓ Shareable URL Copied!');
+    const btnShare = document.getElementById('btn-share');
+    if (btnShare) {
+      btnShare.addEventListener('click', () => {
+        playTactileClick();
+        syncURL();
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast(state.lang === 'vi' ? '✓ Đã sao chép liên kết vào clipboard!' : '✓ Shareable URL Copied!');
+        });
       });
-    });
+    }
 
     // Export PNG Social Card
-    document.getElementById('btn-export-png').addEventListener('click', exportSocialCardPNG);
+    const btnExpPng = document.getElementById('btn-export-png');
+    if (btnExpPng) {
+      btnExpPng.addEventListener('click', exportSocialCardPNG);
+    }
 
     // Mobile Tooltip tap toggle support
     document.querySelectorAll('.tooltip-wrap').forEach(wrap => {
