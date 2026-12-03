@@ -1,12 +1,12 @@
 // NLYield Service Worker v38 — Precision Financial Workstation v6.0.0
-const CACHE_NAME = 'nlyield-cache-v38';
+const CACHE_NAME = 'nlyield-cache-v39';
 const CORE_ASSETS = [
   './',
   './index.html',
   './privacy.html',
   './terms.html',
-  './style.css?v=6.0.0',
-  './app.js?v=6.0.0',
+  './style.css?v=6.0.1',
+  './app.js?v=6.0.1',
   './manifest.json',
   './icon.svg',
   './vietqr.jpg',
