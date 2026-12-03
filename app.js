@@ -1202,11 +1202,11 @@
     const toggleBtn = document.getElementById('btn-sound-toggle');
     if (!toggleBtn) return;
     if (state.soundEnabled) {
-      if (iconEl) iconEl.textContent = '🔊';
+      if (iconEl) iconEl.textContent = 'ON';
       if (labelEl) labelEl.textContent = t('sound_on');
       toggleBtn.classList.add('active');
     } else {
-      if (iconEl) iconEl.textContent = '🔇';
+      if (iconEl) iconEl.textContent = 'OFF';
       if (labelEl) labelEl.textContent = t('sound_muted');
       toggleBtn.classList.remove('active');
     }
@@ -1451,7 +1451,7 @@
         loadScenario(state.activeSlot || 1);
         showToast(t('toast_import_json'));
       } catch (err) {
-        alert(state.lang === 'vi' ? 'File JSON không đúng định dạng sao lưu YieldLens.' : 'Invalid YieldLens Scenarios JSON file format.');
+        alert(state.lang === 'vi' ? 'File JSON không đúng định dạng sao lưu NLYield.' : 'Invalid NLYield Scenarios JSON file format.');
       }
     };
     reader.readAsText(file);
@@ -4867,233 +4867,8 @@
   }
 
   // --- Bindings & Listeners ---
-  
-  // ==============================================================
-  // IN-APP AI FINANCIAL COPILOT & INTEL SENTINEL INTEGRATION
-  // ==============================================================
-  const INTEL_SENTINEL = {
-    fedRate: '4.50% - 4.75%',
-    ecbRate: '3.25%',
-    sbvRate: '4.50%',
-    us10y: '4.42%',
-    usCpi: '2.6%',
-    regime: 'Disinflationary Expansion & Central Bank Rate Easing Cycle',
-    gold: '$2,650/oz',
-    sp500: '5,920'
-  };
 
-  function escapeHtml(str) {
-    if (str == null) return '';
-    return String(str).replace(/[&<>'"]/g, tag => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      "'": '&#39;',
-      '"': '&quot;'
-    }[tag] || tag));
-  }
 
-  function appendAiMessage(role, text, chips = []) {
-    const container = document.getElementById('ai-copilot-messages');
-    if (!container) return;
-
-    const row = document.createElement('div');
-    row.className = 'flex gap-2.5 items-start ' + (role === 'user' ? 'justify-end' : '');
-
-    if (role === 'user') {
-      row.innerHTML = `
-        <div class="bg-emerald-600/20 border border-emerald-500/40 text-emerald-100 rounded-xl p-3 leading-relaxed max-w-[85%] text-xs font-sans">
-          ${escapeHtml(text)}
-        </div>
-        <div class="w-6 h-6 rounded bg-emerald-500/30 text-emerald-300 flex items-center justify-center shrink-0 text-xs font-mono font-bold">U</div>
-      `;
-    } else {
-      let chipsHtml = '';
-      if (chips && chips.length > 0) {
-        chipsHtml = `<div class="flex flex-wrap gap-1.5 mt-2">` + chips.map(c => `<span class="bg-emerald-950/80 text-emerald-300 border border-emerald-700/60 px-2 py-0.5 rounded text-[10px] font-mono">${escapeHtml(c)}</span>`).join('') + `</div>`;
-      }
-      row.innerHTML = `
-        <div class="w-6 h-6 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">🤖</div>
-        <div class="bg-[#15151c] border border-zinc-800 rounded-xl p-3 text-zinc-300 leading-relaxed max-w-[92%] text-xs font-sans">
-          ${text}
-          ${chipsHtml}
-        </div>
-      `;
-    }
-
-    container.appendChild(row);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function switchTab(tabName) {
-    const btn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-    if (btn) {
-      btn.click();
-    } else if (typeof setTab === 'function') {
-      setTab(tabName);
-    }
-  }
-
-  function showCopilotTyping() {
-    const container = document.getElementById('ai-copilot-messages');
-    if (!container) return;
-    const existing = document.getElementById('ai-copilot-typing-bubble');
-    if (existing) existing.remove();
-
-    const typingDiv = document.createElement('div');
-    typingDiv.id = 'ai-copilot-typing-bubble';
-    typingDiv.className = 'flex gap-2.5 items-center py-1';
-    typingDiv.innerHTML = `
-      <div class="w-6 h-6 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">🤖</div>
-      <div class="bg-[#15151c] border border-zinc-800 rounded-xl px-3 py-2 text-zinc-400 text-xs flex items-center gap-2">
-        <span class="flex gap-1">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 150ms"></span>
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="animation-delay: 300ms"></span>
-        </span>
-        <span class="text-[11px] font-mono text-zinc-500">Copilot analyzing...</span>
-      </div>
-    `;
-    container.appendChild(typingDiv);
-    container.scrollTop = container.scrollHeight;
-  }
-
-  function hideCopilotTyping() {
-    const existing = document.getElementById('ai-copilot-typing-bubble');
-    if (existing) existing.remove();
-  }
-
-  function processAiCopilotCommand(input) {
-    const raw = input.trim();
-    if (!raw) return;
-
-    appendAiMessage('user', raw);
-    showCopilotTyping();
-
-    // Async execution ensures zero lag & instant UI feedback
-    setTimeout(() => {
-      hideCopilotTyping();
-
-      const lower = raw.toLowerCase();
-    const actionsTaken = [];
-    let responseText = '';
-
-    // 1. Check for Macro / Intel inquiry
-    if (lower.includes('macro') || lower.includes('fed') || lower.includes('lãi suất') || lower.includes('cpi') || lower.includes('lạm phát') || lower.includes('intel')) {
-      responseText = `<strong>[Intel Sentinel Live Briefing]</strong><br>
-        Current Macro Regime: <span class="text-emerald-400 font-semibold">${INTEL_SENTINEL.regime}</span>.<br>
-        • <strong>US Federal Reserve Rate:</strong> ${INTEL_SENTINEL.fedRate} (Gradual cuts expected).<br>
-        • <strong>US 10Y Sovereign Yield:</strong> ${INTEL_SENTINEL.us10y} (Risk-Free hurdle rate).<br>
-        • <strong>US Headline CPI:</strong> ${INTEL_SENTINEL.usCpi} YoY (Target: 2.0%).<br>
-        • <strong>Gold:</strong> ${INTEL_SENTINEL.gold} · <strong>S&P 500:</strong> ${INTEL_SENTINEL.sp500}.<br>
-        <em>Implication:</em> Yield spreads favor equity compounding and selective real estate leverage as central banks ease liquidity.`;
-      actionsTaken.push('Macro Briefing Delivered');
-      appendAiMessage('ai', responseText, actionsTaken);
-      return;
-    }
-
-    // 2. Check for Life Navigator parameters (Age, Savings, Retirement Target)
-    const ageMatch = lower.match(/(?:i am|am|age|tuổi|tôi|mình|yo)\s*[:=]?\s*(\d{2})/) || lower.match(/(\d{2})\s*(?:tuổi|yo|years old)/);
-    const freedomMatch = lower.match(/(?:retire|nghỉ hưu|freedom|tự do|target)\s*(?:at|tuổi|năm)?\s*[:=]?\s*(\d{2})/);
-
-    let detectedAge = null;
-    let detectedFreedom = null;
-
-    if (ageMatch) {
-      const a = parseInt(ageMatch[1], 10);
-      if (a >= 15 && a <= 80) detectedAge = a;
-    }
-
-    if (freedomMatch) {
-      const f = parseInt(freedomMatch[1], 10);
-      if (f >= 30 && f <= 85) detectedFreedom = f;
-    }
-
-    // Heuristics for Life Navigator execution
-    if (detectedAge || detectedFreedom || lower.includes('life') || lower.includes('navigator') || lower.includes('cuộc đời') || lower.includes('1m') || lower.includes('triệu đô')) {
-      switchTab('lifestage');
-      actionsTaken.push('Switched to Life Navigator Tab');
-
-      const ageSlider = document.getElementById('life-range-age');
-      const ageIn = document.getElementById('life-in-age');
-      const freedomSlider = document.getElementById('life-range-freedom');
-      const freedomIn = document.getElementById('life-in-freedom');
-
-      if (detectedAge) {
-        if (ageSlider) {
-          ageSlider.value = detectedAge;
-          ageSlider.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        if (ageIn) ageIn.value = detectedAge;
-        if (state && state.lifestage) state.lifestage.currentAge = detectedAge;
-        actionsTaken.push(`Current Age set to ${detectedAge}`);
-      }
-      if (detectedFreedom) {
-        if (freedomSlider) {
-          freedomSlider.value = detectedFreedom;
-          freedomSlider.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-        if (freedomIn) freedomIn.value = detectedFreedom;
-        if (state && state.lifestage) state.lifestage.freedomAge = detectedFreedom;
-        actionsTaken.push(`Freedom Age Target set to ${detectedFreedom}`);
-      }
-
-      if (typeof computeLifeStage === 'function') {
-        computeLifeStage();
-      }
-
-      const curAge = (ageSlider ? parseInt(ageSlider.value, 10) : detectedAge) || 24;
-      const targetAge = (freedomSlider ? parseInt(freedomSlider.value, 10) : detectedFreedom) || 55;
-      const yearsLeft = Math.max(0, targetAge - curAge);
-
-      responseText = `<strong>[Autonomous Life Navigator Strategy Activated]</strong><br>
-        I have re-aligned your institutional life planning parameters:<br>
-        • <strong>Timeline:</strong> Age ${curAge} → Age ${targetAge} (${yearsLeft} years of prime accumulation).<br>
-        • <strong>Regime:</strong> 5-phase compounding model with real CPI inflation dampening and safe drawdown.<br>
-        • <strong>Result:</strong> Charts and 85-year annual cash-flow table have been recalculated dynamically on the screen.`;
-      
-      appendAiMessage('ai', responseText, actionsTaken);
-      return;
-    }
-
-    // 3. Real Estate vs Mortgage Arbitrage query
-    if (lower.includes('mortgage') || lower.includes('debt') || lower.includes('nợ') || lower.includes('nhà') || lower.includes('bất động sản') || lower.includes('real estate') || lower.includes('trả trước')) {
-      switchTab('realestate');
-      actionsTaken.push('Switched to Real Estate Module');
-      
-      responseText = `<strong>[Debt Arbitrage & Real Estate Analysis]</strong><br>
-        Comparing mortgage prepayment vs index investing:<br>
-        • <strong>Rule of Spread:</strong> If your mortgage APR is < 5.0%, historical broad market index returns (9-10% nominal) create <strong>positive leverage arbitrage</strong>.<br>
-        • <strong>Guaranteed Return:</strong> Prepaying high-interest debt (> 8%) yields a guaranteed, tax-free return that beats most equity risk premiums.<br>
-        • <strong>Workstation Action:</strong> Use the Arbitrage Sub-tool to test your specific spread.`;
-      actionsTaken.push('Arbitrage Guidance Ready');
-      appendAiMessage('ai', responseText, actionsTaken);
-      return;
-    }
-
-    // 4. Crypto DCA query
-    if (lower.includes('crypto') || lower.includes('bitcoin') || lower.includes('btc') || lower.includes('eth') || lower.includes('dca')) {
-      switchTab('dca');
-      actionsTaken.push('Switched to Crypto DCA Tab');
-      
-      responseText = `<strong>[Systematic DCA & Asymmetric Allocation]</strong><br>
-        • <strong>Post-Halving Dynamics:</strong> Historical Bitcoin 4-year halving cycles demonstrate diminishing returns but persistent structural asymmetry.<br>
-        • <strong>Institutional DCA Rule:</strong> Fixed-interval Dollar Cost Averaging eliminates emotional volatility, smoothing entry price across bear and bull regimes.<br>
-        • <strong>Workstation Action:</strong> Crypto DCA module updated with live Binance ticker rates.`;
-      appendAiMessage('ai', responseText, actionsTaken);
-      return;
-    }
-
-    // 5. Default General Financial Intelligence Advice
-    responseText = `<strong>[NLYield Advisory Engine]</strong><br>
-      Analyzed: <em>"${escapeHtml(raw)}"</em>.<br>
-      • To plan your complete lifespan: Type your age and target (e.g. <em>"Age 24, retire at 55"</em>).<br>
-      • To model compound growth: Select <strong>Compound</strong> tab or ask for target wealth.<br>
-      • All workstations are synchronized with live FX and Binance feeds.`;
-    actionsTaken.push('Heuristic Guidance');
-      appendAiMessage('ai', responseText, actionsTaken);
-    }, 120);
-  }
 
   
   // =========================================================================
@@ -5223,6 +4998,38 @@
   }
 
   function setupEvents() {
+
+    // Header Tools & Export Dropdown
+    const toolsBtn = document.getElementById('btn-tools-menu');
+    const toolsPanel = document.getElementById('tools-dropdown-panel');
+    if (toolsBtn && toolsPanel) {
+      toolsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = toolsPanel.classList.contains('hidden');
+        toolsPanel.classList.toggle('hidden');
+        toolsBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+      toolsPanel.addEventListener('click', (e) => {
+        if (e.target.closest('button') && !e.target.closest('#btn-sound-toggle')) {
+          toolsPanel.classList.add('hidden');
+          toolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!toolsPanel.classList.contains('hidden') && !toolsPanel.contains(e.target) && !toolsBtn.contains(e.target)) {
+          toolsPanel.classList.add('hidden');
+          toolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // Refine Chart.js Global Typography & Colors
+    if (typeof Chart !== 'undefined' && Chart.defaults) {
+      Chart.defaults.font.family = "'Plus Jakarta Sans', -apple-system, sans-serif";
+      Chart.defaults.color = '#94a3b8';
+      Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.1)';
+    }
+
     // Saved Planning Scenarios Listeners
     for (let s = 1; s <= 3; s++) {
       const sBtn = document.getElementById(`slot-btn-${s}`);
@@ -5328,9 +5135,9 @@
         updateSoundUI();
         if (state.soundEnabled) {
           playTactileClick();
-          showToast(state.lang === 'vi' ? '🔊 Đã bật âm thanh cơ học' : '🔊 Mechanical Audio Enabled');
+          showToast(state.lang === 'vi' ? 'Đã bật âm thanh cơ học' : 'Mechanical Audio Enabled');
         } else {
-          showToast(state.lang === 'vi' ? '🔇 Đã tắt âm thanh' : '🔇 Audio Muted');
+          showToast(state.lang === 'vi' ? 'Đã tắt âm thanh' : 'Audio Muted');
         }
       });
     }
@@ -6096,9 +5903,7 @@
       { trigger: 'btn-open-tip-modal', modal: 'tip-modal', close: 'btn-close-tip' },
       { trigger: 'btn-footer-tip', modal: 'tip-modal', close: 'btn-close-tip' },
       { trigger: 'btn-footer-privacy', modal: 'privacy-modal', close: 'btn-close-privacy' },
-      { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' },
-      { trigger: 'btn-open-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' },
-      { trigger: 'btn-footer-methodology', modal: 'methodology-modal', close: 'btn-close-methodology' }
+      { trigger: 'btn-footer-terms', modal: 'terms-modal', close: 'btn-close-terms' }
     ];
 
     modalPairs.forEach(p => {
@@ -6115,46 +5920,8 @@
     });
 
     // Copy Crypto Address buttons
+
     
-    // AI Copilot & Macro Radar Modals
-    const aiCopilotModal = document.getElementById('ai-copilot-modal');
-    const btnOpenAi = document.getElementById('btn-open-ai-copilot');
-    const btnCloseAi = document.getElementById('btn-close-ai-copilot');
-    const aiForm = document.getElementById('ai-copilot-form');
-    const aiInput = document.getElementById('ai-copilot-input');
-
-    if (btnOpenAi && aiCopilotModal) {
-      btnOpenAi.addEventListener('click', () => {
-        aiCopilotModal.classList.remove('hidden');
-        if (aiInput) aiInput.focus();
-        playTactileClick();
-      });
-    }
-
-    if (btnCloseAi && aiCopilotModal) {
-      btnCloseAi.addEventListener('click', () => {
-        aiCopilotModal.classList.add('hidden');
-        playTactileClick();
-      });
-    }
-
-    if (aiCopilotModal) {
-      aiCopilotModal.addEventListener('click', (e) => {
-        if (e.target === aiCopilotModal) aiCopilotModal.classList.add('hidden');
-      });
-    }
-
-    if (aiForm && aiInput) {
-      aiForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = aiInput.value.trim();
-        if (text) {
-          processAiCopilotCommand(text);
-          aiInput.value = '';
-          playTactileClick();
-        }
-      });
-    }
 
     
     // Investing.com Style Timeframe Horizon Buttons (Compound Tab)
@@ -6242,63 +6009,7 @@
       });
     });
 
-    // Clear AI Copilot Chat Button
-    const btnClearAi = document.getElementById('btn-clear-ai-copilot');
-    if (btnClearAi) {
-      btnClearAi.addEventListener('click', () => {
-        const container = document.getElementById('ai-copilot-messages');
-        if (container) {
-          container.innerHTML = `
-            <div class="flex gap-2.5 items-start">
-              <div class="w-6 h-6 rounded bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs">🤖</div>
-              <div class="bg-[#15151c] border border-zinc-800 rounded-xl p-3 text-zinc-300 leading-relaxed max-w-[92%]">
-                <p class="font-semibold text-zinc-100 mb-1">Conversation cleared.</p>
-                <p class="text-zinc-400 text-[11px]">Ready for new simulation commands or financial questions.</p>
-              </div>
-            </div>
-          `;
-          playTactileClick();
-        }
-      });
-    }
-
-    // AI Prompt Chips
-    document.querySelectorAll('.ai-prompt-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const text = chip.textContent.replace(/^[^\w\s]+/, '').trim();
-        if (aiInput) {
-          aiInput.value = text;
-          processAiCopilotCommand(text);
-          aiInput.value = '';
-          playTactileClick();
-        }
-      });
-    });
-
-    // Macro Radar Modal
-    const macroModal = document.getElementById('macro-radar-modal');
-    const btnOpenMacro = document.getElementById('btn-open-macro-radar');
-    const btnCloseMacro = document.getElementById('btn-close-macro-radar');
-
-    if (btnOpenMacro && macroModal) {
-      btnOpenMacro.addEventListener('click', () => {
-        macroModal.classList.remove('hidden');
-        playTactileClick();
-      });
-    }
-
-    if (btnCloseMacro && macroModal) {
-      btnCloseMacro.addEventListener('click', () => {
-        macroModal.classList.add('hidden');
-        playTactileClick();
-      });
-    }
-
-    if (macroModal) {
-      macroModal.addEventListener('click', (e) => {
-        if (e.target === macroModal) macroModal.classList.add('hidden');
-      });
-    }
+    
 
     document.querySelectorAll('.btn-copy-address').forEach(b => {
       b.addEventListener('click', () => {
